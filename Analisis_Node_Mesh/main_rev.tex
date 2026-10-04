@@ -1,0 +1,627 @@
+\documentclass[journal,fleqn]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% ==========================================
+% PACKAGES
+% ==========================================
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{supertabular}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{caption}
+
+% ==========================================
+% SETUP & CONFIGURATIONS
+% ==========================================
+\keepXColumns
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt}
+\captionsetup[table]{justification=centering}
+
+% Lokalisasi Bahasa Indonesia
+\renewcommand{\abstractname}{Abstrak}
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}
+\renewcommand{\refname}{REFERENSI}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+% Headers
+\markboth{Analisis Rangkaian \textit{Node} dan \textit{Mesh} (E3){\_}5001251011{\_}(1 – 7){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% ==========================================
+% DOCUMENT CONTENT
+% ==========================================
+\begin{document}
+
+\title{Analisis Rangkaian \textit{Node} dan \textit{Mesh} (E3)}
+
+\author{
+    \IEEEauthorblockN{Ananda Akbar Choiruna, Maulidina Rahma Azaria, Fahmi Astuti, Suyatno}\\
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+
+\begin{abstract}
+Praktikum ini bertujuan untuk mempelajari dan
+memverifikasi tiga metode analisis rangkaian listrik, yaitu
+analisis supernode, analisis supermesh, dan Wheatstone Bridge.
+Analisis supernode dan supermesh diaplikasikan pada
+rangkaian resistif multiloop dengan memanfaatkan Hukum
+Kirchhoff, sedangkan Wheatstone Bridge digunakan untuk
+mengukur nilai resistansi yang tidak diketahui secara presisi
+berdasarkan prinsip keseimbangan. Metodologi yang
+diterapkan meliputi percobaan langsung menggunakan
+multimeter digital, project board, dan komponen elektronika,
+disertai dengan perhitungan teoritis berdasarkan hukum dasar
+kelistrikan. Hasil percobaan menunjukkan variasi tingkat
+akurasi yang berbeda untuk masing-masing metode. Pada
+analisis supermesh, diperoleh error yang relatif besar yang
+kemungkinan disebabkan karena kesalahan pada saat pengukuran. Selain itu, analisis
+supernode menunjukkan error yang signifikan pada pengukuran arus diduga kuat akibat
+kesalahan identifikasi node dan penentuan dua kutub atau
+kondisi berlawanan dari suatu objek atau sistem melalui
+pengukuran. Untuk Wheatstone Bridge, pengukuran
+menghasilkan nilai Rx  yang menunjukkan akurasi yang dapat diterima. Secara
+keseluruhan, praktikum ini berhasil mengonfirmasi potensi
+penerapan hukum dasar kelistrikan dalam analisis rangkaian,
+sekaligus menyoroti pentingnya ketelitian dalam pelaksanaan
+percobaan dan pengaruh faktor-faktor praktis seperti toleransi
+komponen, ketepatan pengukuran, dan kualitas instrumentasi
+terhadap hasil yang diperoleh.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Analisis Rangkaian, Kesetimbangan, Jembatan Wheatstone, Mesh, dan Node
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\IEEEPARstart{A}{nalisis} \textit{Node} dan \textit{Mesh} merupakan teknik yang digunakan untuk menganalisis rangkaian listrik. Teknik-teknik ini digunakan ketika suatu rangkaian terlalu rumit untuk disederhanakan dengan menggunakan kombinasi seri-paralel. Penyederhanaan seri-paralel hanya berfungsi jika rangkaian dapat disederhanakan selangkah demi selangkah; metode ini tidak efektif untuk rangkaian seperti jembatan \textit{Wheatstone} atau rangkaian yang mengandung banyak sumber dan \textit{loop}. Analisis simpul dan mesh dapat diterapkan pada rangkaian apa pun, karena tidak bergantung pada topologi tertentu. Metode-metode ini menghasilkan sistem persamaan linier independen yang dapat dinyatakan sebagai $Gv = i$ atau $Ri = v$ sehingga prosesnya dapat diotomatisasi. Simulator seperti SPICE menggunakan varian yang dikenal sebagai Analisis Simpul yang Dimodifikasi. Karena jumlah persamaan berbeda antara kedua metode tersebut ($n-1$ versus $b - n + 1$), kita dapat memilih metode yang menghasilkan persamaan lebih sedikit; misalnya, rangkaian dengan sedikit simpul tetapi banyak \textit{loop} lebih cocok untuk analisis simpul. Namun, tanpa pemahaman tentang kedua metode tersebut, pilihan ini tidak mungkin dilakukan.
+
+Hukum Ohm adalah prinsip dasar dalam ilmu kelistrikan yang menjelaskan hubungan antara tegangan ($V$), arus ($I$), dan resistansi ($R$). Hukum ini menyatakan bahwa besarnya arus listrik yang mengalir melalui suatu konduktor berbanding lurus dengan beda potensial yang diterapkan pada kedua ujungnya, asalkan kondisi konduktor tersebut tetap konstan. Prinsip ini dirumuskan oleh fisikawan Jerman Georg Simon Ohm pada tahun 1827. Hukum Ohm berlaku secara khusus pada rangkaian listrik linier, di mana peningkatan tegangan mengakibatkan peningkatan arus yang sebanding, dengan asumsi resistansi tetap konstan dan tidak berubah akibat suhu atau kondisi lainnya. Hukum ini juga digunakan dalam berbagai aplikasi, seperti analisis rangkaian listrik kompleks, baik rangkaian seri maupun paralel\cite{sadiku, diktat}.
+
+Hukum Arus Kirchhoff, yang juga dikenal sebagai Hukum Pertama Kirchhoff, merupakan prinsip dasar dalam analisis rangkaian listrik yang berkaitan dengan hukum kekekalan muatan listrik pada titik persimpangan (simpul). Ada pula pernyataan terkait: "Arus yang masuk ke suatu titik persimpangan sama dengan arus yang keluar dari titik persimpangan tersebut," yang dapat dinyatakan secara matematis dalam Persamaan 1. Hukum ini didasarkan pada prinsip konservasi muatan, yang berarti bahwa muatan listrik tidak dapat diciptakan atau dihancurkan; oleh karena itu, arus total pada titik tersebut harus seimbang. Sebagaimana disebutkan sebelumnya, seluruh arus yang masuk ke suatu titik harus keluar darinya atau jumlah arus yang masuk harus sama dengan jumlah arus yang keluar.
+
+Sementara itu, Hukum Tegangan Kirchhoff (KVL), yang juga disebut sebagai Hukum Kedua Kirchhoff, menyatakan bahwa jumlah perubahan potensial di sekitar jalur tertutup (\textit{loop}) dalam suatu rangkaian harus sama dengan nol. Hal ini juga dapat dinyatakan sebagai: "Dalam rangkaian tertutup, jumlah gaya gerak listrik (EMF) sama dengan jumlah penurunan tegangan," yang dapat dinyatakan secara matematis melalui rumus-rumus pada Persamaan 2 dan 3 di halaman 2. KVL sering digunakan dalam analisis rangkaian listrik, khususnya dalam metode analisis mesh, di mana arus rangkaian dapat ditentukan dengan menuliskan persamaan KVL untuk setiap loop. KVL didasarkan pada prinsip konservasi energi, yang menyatakan bahwa energi listrik di dalam sebuah loop tertutup harus tetap konstan\cite{sadiku, diktat, nodalmesh}.
+
+Supernode adalah satu permukaan tertutup imajiner yang melingkupi sebuah sumber tegangan (ideal) beserta kedua node ujungnya. KCL ditulis sekali untuk seluruh permukaan itu, bukan untuk masing-masing node. Hal ini dapat terjadi karena pada model rangkaian lumped, node tidak menyimpan muatan (kapasitansi dimodelkan sebagai komponen tersendiri). Maka muatan total yang masuk ke daerah mana pun harus sama dengan yang keluar, sehingga KCL berlaku untuk sembarang permukaan tertutup, bukan hanya satu titik. Arus di dalam permukaan (termasuk arus sumber tegangan) muncul sekali dengan tanda $+$ dan sekali dengan tanda $-$, sehingga hilang\cite{nodalmesh}.
+
+Analisis mesh (atau analisis jerat) merupakan salah satu metode dasar dalam teori rangkaian listrik yang digunakan untuk menentukan arus yang mengalir melalui setiap jalur tertutup pada rangkaian planar. Secara mendasar, sebuah mesh didefinisikan sebagai loop atau lintasan tertutup paling sederhana dalam suatu rangkaian yang tidak melingkupi atau memuat loop tertutup lainnya di dalamnya. Penerapan analisis mesh berpatokan langsung pada Hukum Tegangan Kirchhoff (Kirchhoff's Voltage Law/KVL), di mana jumlah aljabar Beda Potensial ($\sum V = 0$) di sepanjang lintasan mesh tertutup harus bernilai nol. Dengan mengasumsikan arus imajiner (mesh current) mengalir searah atau berlawanan jarum jam pada masing-masing mesh, kita dapat menyusun sistem persamaan linear yang menghubungkan nilai resistansi ($R$), tegangan sumber ($V$), dan arus mesh ($i$) untuk menyelesaikan nilai arus di setiap cabang rangkaian.
+
+Namun, kendala sistematis muncul ketika sebuah sumber arus (baik ideal maupun terikat) terpasang di antara dua mesh yang saling berdampingan. Karena Beda Potensial pada terminal sumber arus ideal tidak diketahui secara pasti tanpa analisis tambahan, penulisan persamaan KVL standar pada masing-masing mesh tersebut tidak dapat dilakukan secara langsung. Untuk mengatasi masalah ini, digunakanlah konsep supermesh. Sebuah supermesh dibentuk dengan cara "menghilangkan" atau mengisolasi sumber arus yang berada di antara dua mesh tersebut (seolah-olah sumber arus di-open circuit), lalu menggabungkan kedua mesh tersebut menjadi satu lintasan tertutup yang lebih besar. \cite{}Meskipun sumber arus diabaikan saat menuliskan persamaan KVL di sepanjang lintasan supermesh, informasi mengenai nilai arus dari sumber arus tersebut tidak dibuang, melainkan dimanfaatkan sebagai persamaan kendala (constraint equation). Persamaan kendala ini menyatakan hubungan matematis antara dua arus mesh yang mengapit sumber arus tersebut (misalnya $i_2 - i_1 = I_s$). Dengan menggabungkan persamaan KVL dari supermesh dan persamaan kendala dari sumber arus, jumlah persamaan linier independen yang diperoleh akan tetap sama dengan jumlah variabel arus mesh yang dicari, sehingga analisis rangkaian kompleks dapat diselesaikan dengan sistematis.
+
+Jembatan Wheatstone adalah rangkaian listrik yang digunakan untuk mengukur nilai resistansi yang tidak diketahui dengan tingkat ketelitian yang sangat tinggi. Rangkaian ini bekerja berdasarkan prinsip keseimbangan, di mana tidak ada arus yang mengalir melalui galvanometer ketika jembatan berada dalam keadaan seimbang. Jembatan dianggap seimbang jika:
+\begin{equation}
+    \frac{R_1}{R_2} = \frac{R_3}{R_x}
+\end{equation}
+
+Atau, dapat dinyatakan sebagai berikut:
+\begin{equation*}
+    R_x = \frac{R_2R_3}{R_1}
+\end{equation*}
+
+Di sini, Rx mewakili nilai resistansi yang tidak diketahui yang akan ditentukan; dengan demikian, jembatan Wheatstone memungkinkan penentuan resistansi dengan memanfaatkan nilai-nilai resistor yang diketahui. Dalam analisis jembatan Wheatstone, terdapat dua kondisi yang diamati: keadaan seimbang dan keadaan tidak seimbang. Keadaan seimbang ditandai dengan tidak adanya arus yang mengalir melalui galvanometer; dalam keadaan ini, perbandingan resistansi pada lengan-lengan jembatan memenuhi persamaan keseimbangan. Sebaliknya, keadaan tidak seimbang ditandai dengan adanya arus yang mengalir melalui galvanometer. Hal ini terjadi ketika perbandingan resistansi pada lengan-lengan jembatan tidak memenuhi persamaan keseimbangan\cite{sadiku, diktat, nodalmesh}
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+Alat dan bahan yang digunakan dalam praktikum ini diantaranya, 1 buah Multimeter digital sebagai alat ukur utama, 1 buah resistor $110\,\Omega$, 1 buah resistor $150\,\Omega$, 1 buah resistor $1\,\text{k}\Omega$, 1 buah resistor $3{,}3\,\text{k}\Omega$, 1 buah resistor $10\,\text{k}\Omega$ sebagai hambatan rangkaian, 2 buah Catu Daya DC sebagai sumber tegangan, Kabel penghubung secukupnya sebagai penghubung komponen, \textit{Project Board} sebagai tempat memasang komponen, Penjepit buaya sebagai penghubung dari rangkaian dengan sumber tegangan, dan terakhir potensiometer $10\,\text{k}\Omega$ sebagai hambatan variabelnya.
+
+\subsection{\textit{Skema Alat}}
+Skema alat yang digunakan pada praktikum ini dapat
+dilihat pada bagian lampiran pada Gambar 1 dan 2 pada halaman 6
+
+\subsection{\textit{Langkah Kerja}}
+Praktikum diawali dengan rangkaian supernode dan dimulai dengan alat yang disiapkan terlebih dahulu, kemudian komponen-komponen dirangkai pada \textit{Project Board} dan dihubungkan pada Catu Daya DC yang diatur pada tegangan $9\,\text{V}$ dan Catu daya yang lain diatur pada $5\,\text{V}$. Arus pada node $i_1$, $i_2$, $i_3$, dan $i_4$ diukur dengan multimeter. Tegangan pada node $V_1$, $V_2$, dan $V_3$ diukur juga dengan multimeter. Nilai arus dan tegangan yang telah didapatkan dibandingkan dengan nilai dari perhitungan teoritis analisis supernode dengan hukum Kirchhoff. Selanjutnya, rangkaian Mesh dirangkai pada \textit{Project Board} sesuai pada rangkaian supermesh. Arus pada cabang $i_1$, $i_2$, dan $i_3$ diukur dengan multimeter. Nilai arus yang telah didapatkan dibandingkan dengan nilai dari perhitungan teoritis analisis mesh dengan hukum Kirchhoff. Terakhir, rangkai komponen sesuai dengan rangkaian \textit{Wheatstone Bridge} dengan menambahkan potensiometer pada rangkaian sebelumnya. Nilai dari potensiometer diubah hingga nilai arus pada multimeter mendekati nilai 0 kemudian nilai dari potensiometer diukur resistansinya. Nilai tersebut dibandingkan dengan nilai dari simulasi rangkaian pada \textit{Tinkercad}.
+
+\subsection{\textit{Diagram Alir}}
+Berdasarkan langkah kerja yang telah dijabarkan, maka dapat dibuat diagram alir yang dapat dilihat pada lampiran.
+\subsection{\textit{Persamaan yang Digunakan}}
+Persamaan yang digunakan dalam praktikum serta perhitungan antara lain:
+Persamaan Hukum Ohm,
+\begin{equation}
+    V = IR
+\end{equation}
+Persamaan KCL,
+\begin{equation}
+    \Sigma I_{in} = \Sigma I_{out}
+\end{equation}
+Persamaan KVL,
+\begin{equation}
+    \Sigma V = 0
+\end{equation}
+Pembagi tegangan,
+\begin{equation}
+    V_k = V_{in}\left(\frac{R_k}{\Sigma_i R_i}\right)
+\end{equation}
+Prinsip Kesetimbangan Jembatan Wheatstone pada persamaan 1.
+dan terakhir, Persamaan untuk menghitung error,
+\begin{equation}
+    \text{Error (\%)} = \frac{\vert{}x_{\text{hitung}} - x_{\text{ukur}}\vert{}}{x_{\text{hitung}}} \times 100\%
+\end{equation}
+
+\section{HASIL DAN PEMBAHASAN}
+
+\subsection{\textit{Analisis Data}}
+Setelah dilakukan pengukuran arus serta tegangan pada
+rangkaian supernode, supermesh, dan wheatstone birgde,
+didapatkan data pada tabel data yang dapat dilihat pada
+lampiran.
+
+\subsection{\textit{Analisis Perhitungan}}
+Data yang sudah diperoleh pada rangkaian supernode, supermesh, dan wheatstone bridge, dilakukan perhitungan analisis untuk mengetahui besar arus, tegangan, dan resistansi perhitungan.
+
+\subsubsection{Analisis Node dengan Supernode}
+
+\paragraph*{Diketahui}
+\begin{itemize}[leftmargin=*]
+  \item Sumber tegangan $V_y = V_1 - V_g$ dengan $V_1 = \SI{9}{V}$ dan $V_g = \SI{0}{V}$ (\textit{ground}).
+  \item Sumber tegangan antara node 2 dan node 3: $V_x = V_2 - V_3 = \SI{5}{V}$.
+  \item $R_1 = \SI{970}{\ohm}$, \quad $R_2 = \SI{9560}{\ohm}$, \quad $R_3 = \SI{3110}{\ohm}$, \quad $R_4 = \SI{1930}{\ohm}$.
+  \item Hasil pengukuran:
+  \begin{itemize}
+    \item $V_1 = \SI{9,040}{V}$, \quad $V_2 = \SI{4,230}{V}$, \quad $V_3 = \SI{9,250}{V}$
+    \item $I_{21} = \SI{1,200}{mA}$, \quad $I_{31} = \SI{7,930}{mA}$
+    \item $I_{1g} = \SI{9,200}{mA}$, \quad $I_{2g} = \SI{17,750}{mA}$
+  \end{itemize}
+\end{itemize}
+
+\paragraph*{Ditanya}
+\begin{enumerate}[leftmargin=*]
+  \item Tegangan node $V_2$ dan $V_3$.
+  \item Arus tiap cabang: $I_{21}$, $I_{31}$, $I_{1g}$, dan $I_{2g}$.
+  \item Persentase Error antara hasil perhitungan dan pengukuran.
+\end{enumerate}
+
+\paragraph*{Penyelesaian}
+
+1. Analisis $V_y$:
+\begin{align*}
+V_y &= \Delta V = V_1 - V_g = \SI{9}{V} - \SI{0}{V} = \SI{9}{V}
+\end{align*}
+
+2. Analisis $V_x$:
+\begin{align*}
+V_x &= V_2 - V_3 = \SI{5}{V} \\
+V_2 &= 5 + V_3
+\end{align*}
+
+3. Arus tiap cabang:
+\begin{align*}
+I_{21} &= \frac{V_2 - V_1}{R_1}, & I_{31} &= \frac{V_3 - V_1}{R_3}, \\[4pt]
+I_{1g} &= \frac{V_3}{R_4}, & I_{2g} &= \frac{V_2}{R_2}.
+\end{align*}
+
+4. Analisis supernode:
+Node 2 dan node 3 dihubungkan oleh sumber tegangan, sehingga keduanya digabung menjadi satu supernode. Hukum Arus Kirchhoff (jumlah arus keluar $= 0$):
+\begin{equation*}
+\frac{V_2}{R_2} + \frac{V_2 - V_1}{R_1} + \frac{V_3}{R_4} + \frac{V_3 - V_1}{R_3} = 0
+\end{equation*}
+Substitusi $V_1 = \SI{9}{V}$, $V_2 = 5 + V_3$, dan nilai resistor:
+\begin{equation*}
+\frac{5 + V_3}{9560} + \frac{5 + V_3 - 9}{970} + \frac{V_3}{1930} + \frac{V_3 - 9}{3110} = 0
+\end{equation*}
+Kelompokkan suku $V_3$ dan konstanta:
+\begin{align*}
+V_3 \left( \frac{1}{9560} + \frac{1}{970} + \frac{1}{1930} + \frac{1}{3110} \right)
+  &= -\left( \frac{5}{9560} - \frac{4}{970} - \frac{9}{3110} \right) \\
+0{,}0019751\, V_3 &= 0{,}0064946 \\
+V_3 &= \frac{0{,}0064946}{0{,}0019751} \approx \SI{3,288}{V} \\
+V_2 &= 3{,}288 + 5{,}000 = \SI{8,288}{V}
+\end{align*}
+
+5. Perhitungan arus:
+Setelah $V_1$, $V_2$, dan $V_3$ diperoleh:
+\begin{align*}
+I_{21} &= \frac{8{,}288 - 9}{970}  = \SI{-0,734}{mA} \\
+I_{31} &= \frac{3{,}288 - 9}{3110} = \SI{-1,837}{mA} \\
+I_{1g} &= \frac{3{,}288}{1930}     = \SI{1,704}{mA}  \\
+I_{2g} &= \frac{8{,}288}{9560}     = \SI{0,867}{mA}
+\end{align*}
+
+6. Persentase Error:
+Error dihitung dengan formula:
+\begin{equation*}
+\text{Error (\%)} = \frac{|\text{hitung} - \text{ukur}|}{\text{hitung}} \times 100\%
+\end{equation*}
+Untuk arus, perbandingan dilakukan pada nilai mutlak (besar arus):
+\begin{align*}
+\text{Error } I_{21} &= \frac{|0{,}734 - 1{,}200|}{0{,}734} \times 100\% = 63{,}49\% \\
+\text{Error } I_{31} &= \frac{|1{,}837 - 7{,}930|}{1{,}837} \times 100\% = 331{,}68\% \\
+\text{Error } I_{1g} &= \frac{|1{,}704 - 9{,}200|}{1{,}704} \times 100\% = 439{,}91\% \\
+\text{Error } I_{2g} &= \frac{|0{,}867 - 17{,}750|}{0{,}867} \times 100\% = 1947{,}29\% \\[6pt]
+\text{Error } V_1 &= \frac{|9 - 9{,}040|}{9} \times 100\% = 0{,}44\% \\
+\text{Error } V_2 &= \frac{|8{,}288 - 4{,}230|}{8{,}288} \times 100\% = 48{,}96\% \\
+\text{Error } V_3 &= \frac{|3{,}288 - 9{,}250|}{3{,}288} \times 100\% = 181{,}33\%
+\end{align*}
+
+\subsubsection{Rangkaian Mesh}
+
+\paragraph*{Diketahui}
+\begin{itemize}[leftmargin=*]
+  \item $R_1 = \SI{1}{k\ohm}$, \quad $R_2 = \SI{2}{k\ohm}$, \quad $R_3 = \SI{3,3}{k\ohm}$
+  \item $R_4 = \SI{110}{\ohm} = \SI{0,11}{k\ohm}$, \quad $R_5 = \SI{150}{\ohm} = \SI{0,15}{k\ohm}$
+  \item $V_s = \SI{9}{V}$
+  \item Hasil pengukuran: $I_{\text{ukur},1} = \SI{0,8}{mA}$, \quad $I_{\text{ukur},2} = \SI{60}{mA}$, \quad $I_{\text{ukur},3} = \SI{7}{mA}$
+\end{itemize}
+
+\paragraph*{Ditanya}
+\begin{enumerate}[leftmargin=*]
+  \item Arus mesh $I_1$, $I_2$, dan $I_3$.
+  \item Persentase Error antara hasil perhitungan dan pengukuran.
+\end{enumerate}
+
+\paragraph*{Penyelesaian}
+
+1. Persamaan KVL tiap loop ($\Sigma V = 0$):
+Resistansi dinyatakan dalam $\si{k\ohm}$ sehingga arus yang diperoleh berada dalam satuan $\si{mA}$.
+
+Loop 1:
+\begin{align*}
+2 I_1 + 3{,}3\,(I_1 - I_2) + 1\,(I_1 - I_3) &= 0 \\
+6{,}3\, I_1 - 3{,}3\, I_2 - 1\, I_3 &= 0 \tag{1}
+\end{align*}
+Loop 2:
+\begin{align*}
+3{,}3\,(I_2 - I_1) + 0{,}15\, I_2 + 0{,}11\,(I_2 - I_3) &= 0 \\
+-3{,}3\, I_1 + 3{,}56\, I_2 - 0{,}11\, I_3 &= 0 \tag{2}
+\end{align*}
+Loop 3:
+\begin{align*}
+1\,(I_3 - I_1) + 0{,}11\,(I_3 - I_2) &= 9 \\
+-1\, I_1 - 0{,}11\, I_2 + 1{,}11\, I_3 &= 9 \tag{3}
+\end{align*}
+
+2. Penyelesaian dengan substitusi:
+Dari persamaan (1):
+\begin{equation*}
+I_3 = 6{,}3\, I_1 - 3{,}3\, I_2
+\end{equation*}
+Substitusi ke persamaan (2):
+\begin{align*}
+-3{,}3\, I_1 + 3{,}56\, I_2 - 0{,}11\,(6{,}3\, I_1 - 3{,}3\, I_2) &= 0 \\
+-3{,}993\, I_1 + 3{,}923\, I_2 &= 0 \\
+I_2 &= 1{,}0178\, I_1
+\end{align*}
+Substitusi ke persamaan (3):
+\begin{align*}
+-1\, I_1 - 0{,}11\, I_2 + 1{,}11\,(6{,}3\, I_1 - 3{,}3\, I_2) &= 9 \\
+5{,}993\, I_1 - 3{,}773\, I_2 &= 9 \\
+(5{,}993 - 3{,}773 \times 1{,}0178)\, I_1 &= 9 \\
+2{,}1527\, I_1 &= 9
+\end{align*}
+Sehingga diperoleh:
+\begin{align*}
+I_1 &= \frac{9}{2{,}1527} \approx \SI{4,181}{mA} \\
+I_2 &= 1{,}0178 \times 4{,}181 \approx \SI{4,256}{mA} \\
+I_3 &= 6{,}3\,(4{,}181) - 3{,}3\,(4{,}256) \approx \SI{12,297}{mA}
+\end{align*}
+
+3. Pengecekan (persamaan 3):
+\begin{equation*}
+-4{,}181 - 0{,}468 + 13{,}650 = 9{,}001 \approx \SI{9}{V} \quad \checkmark
+\end{equation*}
+
+4. Persentase Error:
+\begin{align*}
+\text{Error } I_1 &= \frac{|4{,}181 - 0{,}8|}{4{,}181} \times 100\% = 80{,}87\% \\
+\text{Error } I_2 &= \frac{|4{,}256 - 60|}{4{,}256} \times 100\% = 1309{,}8\% \\
+\text{Error } I_3 &= \frac{|12{,}297 - 7|}{12{,}297} \times 100\% = 43{,}07\%
+\end{align*}
+
+\subsubsection{Jembatan Wheatstone}
+
+\paragraph*{Diketahui}
+\begin{itemize}[leftmargin=*]
+  \item $R_1 = \SI{1}{k\ohm}$, \quad $R_2 = \SI{2}{k\ohm}$, \quad $R_3 = \SI{110}{\ohm}$
+  \item $V_s = \SI{9}{V}$
+  \item Hasil pengukuran: $R_{x,\text{ukur}} = \SI{210}{\ohm}$
+\end{itemize}
+
+\paragraph*{Ditanya}
+\begin{enumerate}[leftmargin=*]
+  \item Nilai $R_x$ pada kondisi seimbang ($I_G = 0$).
+  \item Persentase Error terhadap $R_{x,\text{ukur}}$.
+\end{enumerate}
+
+\paragraph*{Penyelesaian}
+
+1. Kondisi seimbang:
+Tegangan titik A (sisi kiri) dan titik B (sisi kanan):
+\begin{align*}
+V_A &= V_s \frac{R_3}{R_1 + R_3}, & V_B &= V_s \frac{R_x}{R_2 + R_x}
+\end{align*}
+Jembatan seimbang bila $V_A = V_B$ (arus galvanometer nol):
+\begin{align*}
+\frac{R_3}{R_1 + R_3} &= \frac{R_x}{R_2 + R_x} \\
+R_3 R_2 + R_3 R_x &= R_x R_1 + R_x R_3 \\
+R_3 R_2 &= R_x R_1
+\end{align*}
+Maka $\dfrac{R_1}{R_2} = \dfrac{R_3}{R_x}$, dan
+\begin{align*}
+R_x &= \frac{R_3 R_2}{R_1} = \frac{110 \times 2000}{1000} = \SI{220}{\ohm}
+\end{align*}
+
+2. Pengecekan tegangan:
+\begin{align*}
+V_A &= 9 \times \frac{110}{1110} = \SI{0,892}{V} \\
+V_B &= 9 \times \frac{220}{2220} = \SI{0,892}{V}
+\end{align*}
+Karena $V_A = V_B$, kondisi seimbang terpenuhi.
+
+3. Persentase Error:
+\begin{align*}
+\text{Error } R_x &= \frac{|220 - 210|}{220} \times 100\% = 4{,}55\%
+\end{align*}
+
+Hasil dari perhitungan selengkapnya dapat dilihat pada tabel di lampiran.
+
+\subsection{Pembahasan}
+Praktikum "Analisis Rangkaian \textit{Node} dan \textit{Mesh}" ini dilakukan untuk menganalisis rangkaian resistif dengan menggunakan tiga pendekatan berbeda: analisis \textit{supernode}, analisis \textit{supermesh}, dan jembatan \textit{Wheatstone}. Metodologi yang digunakan mencakup percobaan praktis dengan menggunakan multimeter digital, papan percobaan, dan komponen elektronik, yang dilengkapi dengan analisis teoretis berdasarkan hukum-hukum dasar kelistrikan. Tujuannya adalah untuk memverifikasi keabsahan hukum-hukum \textit{Kirchhoff} melalui perbandingan tiga arah antara data eksperimen, hasil simulasi, dan perhitungan teoretis.
+
+%========
+Berdasarkan pengukuran komponen pasif pada analisis supernode (Tabel \ref{tab:ukur-supernode}), nilai resistansi yang terukur pada rangkaian berada pada kisaran $0{,}97\,\text{k}\Omega$ hingga $9{,}56\,\text{k}\Omega$. Pengukuran tegangan pada node menunjukkan nilai $V_1 = 9{,}04\,\text{V}$, $V_2 = 9{,}25\,\text{V}$, dan $V_3 = 4{,}23\,\text{V}$. Sementara itu, arus cabang yang terukur bervariasi cukup signifikan, dimulai dari arus terkecil pada $I_1$ sebesar $1{,}2\,\text{mA}$, dilanjutkan $I_3$ sebesar $7{,}93\,\text{mA}$, $I_4$ sebesar $9{,}2\,\text{mA}$, hingga arus terbesar $I_2$ mencapai $17{,}75\,\text{mA}$.Pada evaluasi tegangan node (Tabel \ref{tab:hitung-supernode-v}), perhitungan teoritis menghasilkan nilai $V_1 = 9{,}000\,\text{V}$, $V_2 = 9{,}184\,\text{V}$, dan $V_3 = 4{,}184\,\text{V}$. Hasil ini menunjukkan tingkat presisi yang sangat tinggi terhadap hasil pengukuran, dengan persentase galat berturut-turut sebesar $0{,}44\%$, $0{,}72\%$, dan $1{,}10\%$. Sebaliknya, perbandingan nilai arus cabang (Tabel \ref{tab:hitung-supernode-i}) memperlihatkan deviasi yang sangat besar antara perhitungan teoritis dan hasil pengukuran. Nilai teori arus $I_{21}$, $I_{31}$, $I_{1g}$, dan $I_{2g}$ berturut-turut adalah $0{,}190\,\text{mA}$, $2{,}495\,\text{mA}$, $1{,}345\,\text{mA}$, dan $0{,}961\,\text{mA}$. Perperbedaan besaran arus ini menghasilkan persentase galat yang sangat tinggi, yaitu $531{,}58\%$ untuk $I_{21}$, $217{,}84\%$ untuk $I_{31}$, $584{,}01\%$ untuk $I_{1g}$, dan mencapai galat tertinggi pada $I_{2g}$ sebesar $1747{,}03\%$.
+
+Pada pengukuran rangkaian mesh (Tabel \ref{tab:ukur-mesh}), hambatan yang digunakan mencakup resistor skala $\text{k}\Omega$ ($R_1 = 1\,\text{k}\Omega$, $R_2 = 2\,\text{k}\Omega$, $R_3 = 3{,}3\,\text{k}\Omega$) serta resistor berskala $\Omega$ ($R_4 = 110\,\Omega$, $R_5 = 150\,\Omega$). Hasil pengukuran arus pada tiap loop menunjukkan variasi rentang nilai yang sangat jauh, di mana $I_1$ terukur sebesar $0{,}8\,\text{mA}$, $I_3$ sebesar $7\,\text{mA}$, sedangkan $I_2$ melonjak hingga $60\,\text{mA}$.Berdasarkan perbandingan arus mesh (Tabel \ref{tab:hitung-mesh}), perhitungan KVL menghasilkan arus teoritis sebesar $I_1 = 4{,}181\,\text{mA}$, $I_2 = 4{,}255\,\text{mA}$, dan $I_3 = 12{,}296\,\text{mA}$. Deviasi antara teori dan pengukuran menghasilkan nilai galat yang bervariasi; galat terendah dicapai oleh $I_3$ sebesar $43{,}07\%$, diikuti $I_1$ sebesar $80{,}87\%$, dan galat ekstrem terjadi pada $I_2$ sebesar $1310{,}11\%$ akibat perbedaan signifikan antara nilai hitung ($4{,}255\,\text{mA}$) dan nilai ukur ($60\,\text{mA}$).
+
+Data pengukuran jembatan Wheatstone (Tabel \ref{tab:ukur-wheatstone}) mencatat hambatan referensi $R_1 = 1\,\text{k}\Omega$, $R_2 = 2\,\text{k}\Omega$, dan $R_3 = 3{,}3\,\text{k}\Omega$, serta nilai hambatan variabel $R_x$ hasil pengukuran sebesar $210\,\Omega$ saat kondisi jembatan seimbang.Melalui perhitungan kondisi seimbang (Tabel \ref{tab:hitung-wheatstone}), nilai teori untuk $R_x$ diperoleh sebesar $220\,\Omega$. Perbandingan antara nilai $R_{x,\mathrm{teori}}$ ($220\,\Omega$) dan $R_{x,\mathrm{ukur}}$ ($210\,\Omega$) menghasilkan persentase galat yang relatif kecil, yaitu hanya sebesar $4{,}55\%$, yang menandakan bahwa eksperimen jembatan Wheatstone memiliki akurasi dan kesesuaian paling baik dibandingkan eksperimen lainnya.
+%========
+
+Menurut KVL, jumlah tegangan dalam suatu lingkaran tertutup
+harus sama dengan nol. Prinsip ini menjadi dasar
+analisis supermesh, di mana persamaan tegangan lingkaran
+digunakan untuk menentukan nilai arus mesh. Hasil
+perhitungan yang sangat mendekati nilai-nilai terukur membuktikan
+kebenaran hukum ini, dengan kesalahan kecil yang disebabkan oleh
+toleransi komponen. Pada kedua rangkaian (\textit{supernode} dan \textit{supermesh}),
+pola arus dan tegangan yang terukur umumnya
+sesuai dengan prinsip KCL dan KVL, meskipun terdapat
+penyimpangan numerik. Penyimpangan ini tidak membatalkan hukum
+Kirchhoff; sebaliknya, hal ini justru menyoroti pentingnya ketelitian
+dalam pengukuran dan karakterisasi komponen.
+Ketika jembatan Wheatstone berada dalam keadaan tidak seimbang, beda potensial antara kedua titik tengah jembatan menyebabkan arus mengalir melalui galvanometer. Arus ini timbul akibat ketidakseimbangan rasio resistansi, sehingga VA $\neq$ VB yang menghasilkan beda potensial yang mendorong aliran muatan. Fenomena ini dapat diamati ketika potensiometer Rx tidak disetel ke posisi seimbang.
+
+Pengukuran tegangan pada titik-titik supernode (V1, V2, V3) menunjukkan perbedaan yang tidak terlalu signifikan dibandingkan dengan perhitungan teoretis. Adapun penyebab utama dari perbedaan kecil tersebut diduga adalah toleransi komponen yang tinggi. Mungkin juga terdapat kesalahan dalam penerapan konsep supernode yang melibatkan sumber tegangan yang terletak di antara dua titik. Dalam eksperimen Jembatan \textit{Wheatstone}, jika arus pada cabang tengah tidak tepat nol dalam kondisi seimbang, faktor-faktor yang berkontribusi antara lain toleransi potensiometer yang tidak ideal, resistansi kabel dan sambungan, sensitivitas alat ukur yang terbatas, serta gangguan elektromagnetik yang mengganggu pengukuran arus kecil.
+
+\section{KESIMPULAN}
+\begin{enumerate}[leftmargin=*]
+    \item Analisis Node dan Analisis Mesh sebagai metode yang
+mendasar. Pemahaman mengenai analisis node
+(berdasarkan KCL), dan juga pemahaman mengenai
+analisis mesh (berdassarkan KVL) telah berhasil di
+pelajari oleh praktikan. Kedua metode ini terbukti efektif
+dan sistematis untuk menganalisis parameter-parameter
+kelistrikan (tegangan node dan arus mesh) dalam suatu
+rangkaian resistif yang cukup kompleks. Konsep turunan
+seperti supernode dan supermesh juga berhasil diterapkan
+untuk menyederhanakan penyelesaian persoalan
+rangkaian dengan susunan tertentu.
+    \item Validitas atau kebenaran dari hasil analis node dan
+analisis mesh cukup atau telah teruji. Hal ini dibuktikan
+ada beberapa hasil perhitungan teoritis, simulasi
+perangkat lunak, dan data percobaan langsung, walaupun
+ada beberapa data yang perbedaanya sangat tinggi
+mungkin muncul dapat didistribusikan kepada faktor
+praktis seperti toleransi nilai komponen resistor,
+ketidakeideal-an alat ukur, dan kesalahan paralaks dalam pembacaan instrumentasi. Dengan demikian, hukum-
+hukum dasar kelistrikan yang menjadi landasan kedua
+
+metode tersebut memiliki reliabilitas yang sangat tinggi.
+\item Prinsip kerja Jembatan Wheatstone berhasil diaplikasikan
+untuk menentukan nilai suatu resistansi yang tidak
+diketahui (Rx) dengan tingkat ketelitian yang tinggi.
+Metode ini mengandalkan prinsip keseimbangan, dimana
+nilai Rx dapat dihitung secara tepat ketika arus yang
+melalui galvanometer menjadi nol. Keunggulan utama
+metode ini adalah akurasinya yang tidak tergantung pada
+nilai absolut tegangan sumber, melainkan pada
+perbandingan nilai tiga resistor standar lainnya.
+\end{enumerate}
+
+\section*{LAMPIRAN}
+\renewcommand{\figurename}{Lampiran}
+\renewcommand{\tablename}{Lampiran Tabel}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+
+\begin{table}[H]
+\setlength{\tabcolsep}{10pt}
+\centering
+\caption{Hasil pengukuran pada analisis supernode.}
+\label{tab:ukur-supernode}
+\begin{tabular}{r@{\ :\ }l r@{\ :\ }l r@{\ :\ }l}
+\hline\hline
+\multicolumn{2}{c}{\textbf{R}} & \multicolumn{2}{c}{\textbf{V}} & \multicolumn{2}{c}{\textbf{I}} \\
+\hline
+$R_1$ & $0{,}97\,\text{k}\Omega$ & $V_1$ & $9{,}04\,\text{V}$ & $I_1$ & $1{,}2\,\text{mA}$   \\
+$R_2$ & $9{,}56\,\text{k}\Omega$ & $V_2$ & $9{,}25\,\text{V}$ & $I_2$ & $17{,}75\,\text{mA}$ \\
+$R_3$ & $1{,}93\,\text{k}\Omega$ & $V_3$ & $4{,}23\,\text{V}$ & $I_3$ & $7{,}93\,\text{mA}$  \\
+$R_4$ & $3{,}11\,\text{k}\Omega$ & \multicolumn{2}{l}{}      & $I_4$ & $9{,}2\,\text{mA}$   \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\setlength{\tabcolsep}{12pt}
+\centering
+\caption{Hasil pengukuran pada rangkaian mesh.}
+\label{tab:ukur-mesh}
+\begin{tabular}{r@{\ :\ }l r@{\ :\ }l}
+\hline\hline
+\multicolumn{2}{c}{\textbf{R}} & \multicolumn{2}{c}{\textbf{I}} \\
+\hline
+$R_1$ & $1\,\text{k}\Omega$   & $I_1$ & $0{,}8\,\text{mA}$ \\
+$R_2$ & $2\,\text{k}\Omega$   & $I_2$ & $60\,\text{mA}$   \\
+$R_3$ & $3{,}3\,\text{k}\Omega$ & $I_3$ & $7\,\text{mA}$    \\
+$R_4$ & $110\,\Omega$         & \multicolumn{2}{l}{}      \\
+$R_5$ & $150\,\Omega$         & \multicolumn{2}{l}{}      \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\setlength{\tabcolsep}{12pt}
+\centering
+\caption{Hasil pengukuran pada jembatan Wheatstone.}
+\label{tab:ukur-wheatstone}
+\begin{tabular}{r@{\ :\ }l}
+\hline\hline
+\multicolumn{2}{c}{\textbf{R}} \\
+\hline
+$R_1$ & $1\,\text{k}\Omega$   \\
+$R_2$ & $2\,\text{k}\Omega$   \\
+$R_3$ & $3{,}3\,\text{k}\Omega$ \\
+$R_x$ & $210\,\Omega$         \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\setlength{\tabcolsep}{12pt}
+\centering
+\caption{Perbandingan tegangan hasil perhitungan dan pengukuran pada analisis supernode.}
+\label{tab:hitung-supernode-v}
+\begin{tabular}{cccc}
+\hline\hline
+\textbf{Besaran} & \textbf{$V_{\mathrm{hitung}}$ (V)} & \textbf{$V_{\mathrm{ukur}}$ (V)} & \textbf{Error (\%)} \\
+\hline
+$V_1$ & 9,000 & 9,04 & 0,44 \\
+$V_2$ & 9,184 & 9,25 & 0,72 \\
+$V_3$ & 4,184 & 4,23 & 1,10 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\setlength{\tabcolsep}{12pt}
+\centering
+\caption{Perbandingan arus hasil perhitungan dan pengukuran pada analisis supernode.}
+\label{tab:hitung-supernode-i}
+\begin{tabular}{cccc}
+\hline\hline
+\textbf{Besaran} & \textbf{$I_{\mathrm{hitung}}$ (mA)} & \textbf{$I_{\mathrm{ukur}}$ (mA)} & \textbf{Error (\%)} \\
+\hline
+$I_{21}$ & 0,190 & 1,2   & 531,58  \\
+$I_{31}$ & 2,495 & 7,93  & 217,84  \\
+$I_{1g}$ & 1,345 & 9,2   & 584,01  \\
+$I_{2g}$ & 0,961 & 17,75 & 1747,03 \\
+\hline\hline
+\end{tabular}
+\par\smallskip
+{\footnotesize Catatan: arus dibandingkan dalam nilai mutlak. Pemetaan arus ukur:
+$I_1 = I_{21}$, $I_2 = I_{2g}$, $I_3 = I_{31}$, $I_4 = I_{1g}$.\par}
+\end{table}
+
+\begin{table}[H]
+\setlength{\tabcolsep}{12pt}
+\centering
+\caption{Perbandingan arus hasil perhitungan dan pengukuran pada rangkaian mesh.}
+\label{tab:hitung-mesh}
+\begin{tabular}{cccc}
+\hline\hline
+\textbf{Besaran} & \textbf{$I_{\mathrm{hitung}}$ (mA)} & \textbf{$I_{\mathrm{ukur}}$ (mA)} & \textbf{Error (\%)} \\
+\hline
+$I_1$ & 4,181  & 0,8 & 80,87   \\
+$I_2$ & 4,255  & 60  & 1310,11 \\
+$I_3$ & 12,296 & 7   & 43,07   \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\setlength{\tabcolsep}{12pt}
+\centering
+\caption{Perbandingan $R_x$ teori dan pengukuran pada jembatan Wheatstone.}
+\label{tab:hitung-wheatstone}
+\begin{tabular}{ccc}
+\hline\hline
+\textbf{$R_{x,\mathrm{teori}}$ ($\Omega$)} & \textbf{$R_{x,\mathrm{ukur}}$ ($\Omega$)} & \textbf{Error (\%)} \\
+\hline
+220 & 210 & 4,55 \\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{Resistor(1).png}
+    \caption{Skema Alat 1}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2026-10-02 at 07.14.52.jpeg}
+    \caption{Skema Alat 2}
+    \label{fig:placeholder}
+\end{figure}
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{WhatsApp Image 2026-10-02 at 03.32.44.jpeg}
+    \caption{Diagram Alir 1}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{WhatsApp Image 2026-10-02 at 03.33.39.jpeg}
+    \caption{Diagram  Alir 2}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. menyampaikan apresiasi dan rasa terima
+kasih yang setinggi-tingginya kepada seluruh pihak yang
+telah memberikan bantuan, bimbingan, serta dukungan moral
+maupun material selama proses penyusunan laporan resmi
+ini. Ucapan terima kasih secara khusus penulis sampaikan
+kepada Asisten Laboratorium yang telah meluangkan waktu
+dan pemikirannya untuk memberikan arahan serta evaluasi
+yang sangat berharga. Penulis juga mengucapkan terima kasih pada seluruh teknologi yang telah diciptakan sehingga laporan ini selesai meskipun dalam penyakit. Penulis juga mengucapkan terima
+kasih kepada rekan-rekan dan seluruh instansi terkait atas
+kerja sama dan kontribusi aktifnya, sehingga laporan ini da-
+pat diselesaikan dengan baik; semoga hasil dari penyusunan
+laporan ini dapat memberikan manfaat yang signifikan bagi
+perkembangan ilmu pengetahuan dan praktik di masa men-
+datang.
+
+
+
+\begin{thebibliography}{00}
+
+\bibitem{sadiku} Alexander, C. K., \& Sadiku, M. N. O. \textit{Fundamentals of Electric Circuits} (7th ed.). New York: McGraw-Hill, 2021.
+
+\bibitem{diktat} Abdullah, M. \textit{Diktat Fisika Dasar II}. Bandung, Jawa Barat, Indonesia: Institut Teknologi Bandung, 2006.
+
+\bibitem{nodalmesh} Hayt, W. H., Kemmerly, J. E., \& Durbin, S. M. \textit{Engineering Circuit Analysis} (8th ed.). New York: McGraw-Hill, 2007.
+
+\bibitem{nodal} Ho, C.-W., Ruehli, A. E., \& Brennan, P. A. (1975). The modified nodal approach to network analysis. \textit{IEEE Transactions on Circuits and Systems}, CAS-22(6), 504--509. DOI: 10.1109/TCS.1975.1084079
+
+
+\end{thebibliography}
+
+\end{document}

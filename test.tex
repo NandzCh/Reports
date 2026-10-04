@@ -1,0 +1,171 @@
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Pengenalan Alat dan Komponen Elektronika (E1){\_}5001251157{\_}(1 – 5){_}Kelompok 2}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Pengenalan Alat dan Komponen Elektronika (E1)\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Poendra Ragil Bagoes Wiwandra}% first author
+    , \IEEEauthorblockN{Nama Asisten Laboratorium}% delete this line if not needed
+    , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251157@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+berisi judul percobaan, tujuan percobaan, metodologi singkat (berisi prinsip percobaan dan variasi yang digunakan), hasil yang didapatkan dan ringkasan kesimpulan. Minimal 200 kata dan maksimal 300 kata, beserta 3-5 kata kunci urut abjad.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Tuliskan 4 atau 5 buah kata kunci atau frasa menurut urutan alfabet dipisahkan dengan tanda koma.
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge P} ARAGRAF pertama berisi latar belakang yang mendasari adanya praktikum dan dihubungkan ke tujuan dilakukannya praktikum.
+Paragraf kedua dan seterusnya membahas tentang dasar teori yang mendasari prinsip kerja praktikum. Jangan lupa untuk memberikan sitasi dengan format IEEE untuk dasar teori yang dikutip dari sumber referensi. Sumber yang dicantumkan pada bagian pendahuluan dapat berasal dari sumber yang valid seperti literatur textbook, jurnal/paper dengan sumber yang jelas. Minimal 5 sumber referensi, bebas indo atau luar.
+
+
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+
+Berisi tentang deskripsi alat dan bahan yang digunakan pada saat praktikum, sertakan pula fungsi spesifikasi dari masing masing alat yang digunakan ketika praktikum.
+
+\subsection{\textit{Skema Alat}}
+
+Berisi gambar skema rangkaian alat yang digunakan ketika praktikum di laboratorium. Pada gambar skema alat dapat diberikan keterangan pada alat dan bahan yang digunakan.
+
+\subsection{\textit{Langkah Kerja}}
+
+Berisi tentang langkah kerja yang telah dilakukan pada praktikum, jelaskan langkah kerja serinci mungkin. Jangan lupa menggunakan kalimat pasif.
+
+\subsection{\textit{Diagram Alir}}
+
+Berisi gambar flowchart atau diagram alir terkait alur jalannya praktikum. Pastikan flowchart memenuhi kaidah penulisan flowchart.
+
+\subsection{\textit{Persamaan yang Digunakan}}
+
+Berisi persamaan yang digunakan untuk mendukung praktikum. Di mana pada persamaan ini dapat disesuaikan dengan bagian analisis data yang terdapat pada modul. Kemudian untuk mencantumkan indeks persamaan di bagian rata kanan pada tiap-tiap persamaan yang digunakan.
+
+
+\section{HASIL DAN PEMBAHASAN}
+\subsection{\textit{Analisis Data}}
+Pada bagian analisis data yang didapatkan merupakan data yang didapatkan dalam praktikum. Pada bagian ini data ditampilkan dalam bentuk tabel yang mencakup keterangan data. Pada bagian analisis data ini juga jangan lupa diberikan kata pengantar untuk menjelaskan hasil data yang didapatkan. Pastikan tabel menngunakan format gaya selingkung POMITS.
+
+\subsection{\textit{Analisis Perhitungan}}
+Dalam bagian perhitungan ini, dilakukan penentuan nilai yang akan dihitung dengan menggunakan satu sampel data sebagai dasar perhitungan. Setelah itu, dilakukan perhitungan galat eror atau standar deviasi jika diperlukan untuk mengukur tingkat kesalahan atau penyimpangan dalam data yang diperoleh.
+
+\subsection{\textit{Grafik}}
+Pada bagian grafik dapat dibuat grafik hubungan antara data yang didapatkan.
+
+\subsection{Pembahasan}
+Pembahasan ini akan berisikan beberapa paragraf yang mencakup bagian-bagian sebagai berikut. Jelaskan judul praktikum, dan tujuan dilakukannya praktikum serta metodologi singkat praktikum, dalam hal ini sertakan juga prinsip kerja utama (dasar teori)yang digunakan untuk mendasari praktikum ini.
+
+Jelaskan secara kualitatif data yang kamu dapatkan dengan variasi yang diberikan. Jangan hanya disebutkan, tapi dijelaskan data yang kamu miliki itu seperti apa.
+
+Jelakan dan intrepertasikan grafik yang kalian dapatkan sesuai dengan grafik yang ada pada bagian sebelumnya. Jelaskan juga nilai yang parameter-parameter yang kamu dapatkan pada grafik pada bagian sebelumnya.
+
+Jawablah pertanyaan-pertanyaan pada Post-lab secara implisit dan terstruktur berupa paragraf-paragraf pada bagian pembahasan (kalau bisa yang nyambung yah, jangan tiba-tiba loncat pembahasan). Tidak perlu menjawab ulang pertanyaan post lab yang telah dijawab pada bagian sebelumnya.
+
+Pembahasan minimal 1 halaman. Dan jauh lebih baik kalau pembahasan juga disertakan sitasi dari pernyataan yang mendukung statement yang kalian tulis.
+
+\section{KESIMPULAN}
+
+Berisi poin-poin yang menyatakan jawaban dari tujuan praktikum.
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}
+    \item Poin-poin wajib dituliskan dengan angka (1, 2, 3, …, dan seterusnya).
+    
+    \item Kesimpulan tidak boleh ditulis “telah dipahami”, tapi harus dijelaskan sebagai kesimpulan.
+
+\end{enumerate}
+
+
+\vspace*{1em}
+\section*{LAMPIRAN}
+Lampiran Berisi gambar atau tabel yang terlalu besar atau sekiranya tidak cukup untuk dicantumkan pada bagian terkait (berukuran hampir separuh kolom). Format penulisan lampiran gambar dan tabel menyesuaikan ketentuan POMITS.
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis P R. B. W. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Arraya Luthvia Rahmayadi sebagai Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+.
+
+\begin{thebibliography}{00}
+
+\bibitem{b1} M. H. Loke, \textit{Electrical Imaging Surveys for Environmental and Engineering Studies}. A practical guide to 2-D and 3-D surveys. Penang, Malaysia: Loke, 1999.
+
+\bibitem{b2} W. M. Telford, L. P. Geldart, and R. E. Sheriff, \textit{Applied Geophysics}, 2nd ed. Cambridge, UK: Cambridge University Press, 1990.
+
+\bibitem{b3} J. M. Reynolds, \textit{An Introduction to Applied and Environmental Geophysics}, 2nd ed. Chichester, West Sussex, UK: John Wiley \& Sons, 2011.
+
+\bibitem{b4} D. S. Parasnis, \textit{Principles of Applied Geophysics}, 5th ed. London, UK: Chapman and Hall, 1997.
+
+\bibitem{b5} G. R. Keller and A. W. Ibrahim, "Geophysical Methods in Geology," in \textit{Encyclopedia of Physical Science and Technology}, 3rd ed., R. A. Meyers, Ed. New York, NY, USA: Academic Press, 2003, pp. 523-541.
+
+\bibitem{b6} A. Samouëlian, I. Cousin, A. Tabbagh, A. Bruand, and G. Richard, "Electrical resistivity survey in soil science: a review," \textit{Soil and Tillage Research}, vol. 83, no. 2, pp. 173-193, Sep. 2005.
+
+\bibitem{b7} H. M. Al-Shukri and A. I. Al-Sudani, "Application of 1D inversion of Schlumberger sounding data to delineate groundwater aquifers," \textit{Journal of Applied Geophysics}, vol. 128, pp. 78-85, May 2016.
+
+\end{thebibliography}
+
+\newpage
+
+\end{document}

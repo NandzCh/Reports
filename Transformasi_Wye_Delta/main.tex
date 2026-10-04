@@ -1,0 +1,361 @@
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+\newcommand{\nl}{\newline}
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Metode Transformasi Wye-Delta (E2){\_}5001251011{\_}(1 – 5){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Metode Transformasi Wye-Delta (E2)\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
+    , \IEEEauthorblockN{Joshua Theofillus Dwi Saputra}% delete this line if not needed
+    , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+Metode transformasi Wye-Delta bertujuan untuk menerapkan transfomasi Wye-Delta maupun sebaliknya pada rangkaian resistansi kompleks serta menghitung nilai hambatan ekuivalennya. Selain itu, percobaan ini juga bertujuan untuk memvalidasi keakuratan metode tersebut dengan membandingkan hasil perhitungan terhadap data pengukuran dari rangkaian fisik. Prinsip kerja percobaan ini didasarkan pada Hukum Ohm dan Hukum Kirchhoff, yang menjelaskan hubungan antara tegangan, arus, serta resistansi, dan digunakan untuk menganalisis aliran arus serta distribusi tegangan dalam rangkaian. Percobaan dilakukan dengan merakit rangkaian utama pada \textit{Project Board} sesuai diagram, mengukur nilai arusnya, kemudian melakukan transformasi dari konfigurasi Wye ke Delta serta sebaliknya dengan menggunakan persamaan transformasi yang sesuai. Rangkaian utama diuji secara fisik, sementara rangkaian hasil transformasi diuji melalui simulasi perangkat lunak, untuk memastikan kesesuaian antara hasil pengukuran dan hasil simulasi. Berdasarkan hasil pengamatan, metode transformasi Wye-Delta terbukti mampu menyederhanakan rangkaian resistansi kompleks tanpa mengubah karakteristik kelistrikan utamanya. Validasi yang dilakukan menunjukkan adanya kesesuaian yang baik antara hasil perhitungan dan hasil pengukuran, sehingga metode ini dapat dinyatakan akurat dan efektif digunakan dalam analisis rangkaian listrik.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Analisis, Arus Listrik, Rangkaian, Resistansi, Transformasi.
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge T} RANSFORMASI Wye-Delta merupakan sebuah metode dalam Elektronika untuk menyederhanakan sebuah rangkaian resistansi kompleks menjadi lebih sederhana sehingga analisis dapat dilakukan dengan lebih mudah. Menerapkan metode ini merupakan alternatif dari metode analisis pada umumnya, yaitu hukum Ohm maupun aturan Kirchhoff, dan metode ini tidak mengubah karakterisktik dari sebuah rangkaian sehingga keakuratannya telah teruji. Dalam kehidupan sehari-hari, konsep serupa banyak diterapkan pada sistem distribusi energi listrik, misalnya pada listrik tiga fasa di rumah tangga maupun industri kecil hingga besar. Metode ini sering digunakan untuk menyesuaikan tegangan dan arus sehingga peralatan listrik dapat bekerja dengan aman dan efisien. Pengukuran secara langsung tetap dilakukan untuk memastikan kesesuaian antara analisis secara teori dengan data riil, sekaligus juga memberikan informasi mengenai hal yang menjadi faktor error jika mendapati ketidaksesuaian. Oleh sebab itu, praktikum ini bertujuan untuk menguji tingkat kesesuaian dari metode ini, membandingkan nilai arus dari rangkaian yang belum ditransformasikan dengan nilai arus dari rangkaian yang telah ditransformasikan dengan metode Wye-Delta, dan memastikan metode ini mudah diaplikasikan dalam praktiknya. 
+
+Rangkaian listrik merupakan kumpulan komponen-komponen listrik yang terhubung sedemikian rupa sehingga arus listrik dapat mengalir. Rangkaian memiliki dua bentuk, rangkaian paralel dan rangkaian seri. Rangkaian paralel berarti komponen tersebut disusun dengan mencabangkan penghubung dari kedua komponen dari sumber tegangannya. Karakteristik dari konfigurasi ini adalah tegangannya akan bernilai sama di setiap cabangnya dan arusnya akan terbagi. Resistansi dari rangkaian paralel akan memiliki nilai yang lebih kecil dibandingkan dengan rangkaian serinya, di mana untuk mencari resistansi total dari resistansi yang paralel akan dihitung dengan menjumlahkan nilai kebalikan (1/R) dari setiap resistansi. Sementara itu, rangkaian seri merupakan kebalikan dari rangkaian paralel, di mana komponennya terhubung secara berurutan. Karakteristik utamanya adalah tegangan total akan terbagi ke setiap komponennya, dan arus yang mangalir akan sama (karena hanya memiliki satu jalur). resistansi yang disusun secara seri dapat dihitung dengan menjumlahkan semua resistansi yang ada dalam satu jalur tersebut\cite{horowitz, sadiku, abdullah, practical}. 
+
+Dalam analisis rangkaian, Hukum Ohm merupakan rujukan pertama untuk mendapatkan tegangan, resistansi, maupun resistansi dari suatu rangkaian. Hukum yang ditemukan oleh Georg Simon Ohm, seorang Fisikawan Jerman, menyatakan keterikatan antara tegangan, arus, dan resistansi di mana arus berbanding lurus dengan tegangan dan berbanding terbalik dengan resistansi. Hal ini sangatlah krusial dalam analisis rangkaian, dan menjadi aturan terpenting dalam kelistrikan, baik dalam listrik yang kecil seperti rangkaian baterai, resistor, dan LED hingga listrik besar yang digunakan dalam industri. Hukum Ohm juga sangat penting dalam memilih resistor dalam sebuah rangkaian sehingga komponen dapat bekerja dengan aman dan efisien\cite{sadiku, abdullah}.
+
+Hukum Kirchhoff juga merupakan aturan penting dalam elektronika. Hukum Kirchhoff diperkenalkan pertama kali pada tahun 1845 oleh fisikawan Jerman Gustav Robert Kirchhoff. Bersama dengan Hukum Ohm, hukum-hukum ini membentuk fondasi utama dalam analisis rangkaian listrik. Hukum Kirchhoff sendiri terdiri dari Hukum Arus (KCL) dan Hukum Tegangan (KVL). Hukum Arus Kirchhoff (\textit{Kirchhoff's Current Law}) menyatakan bahwa jumlah arus yang melewati sebuah percabangan atau \textit{node} adalah nol. Pada dasarnya, ini menyatakan kekekalan muatan listrik di mana jumlah muatan listrik di dalam suatu sistem tidak dapat berubah. Dalam Transformasi Wye-Delta, Hukum ini berlaku pada tiap cabang dari rangkaiannya. Jika hukum ini diabaikan dipastikan rangkaian Wye-Delta tidak akan bekerja seperti semestinya\cite{ sadiku}.
+
+Sementara itu, Hukum Tegangan (\textit{Kirchhoff's Voltage Law}) menyatakan bahwa jumlah aljabar dari seluruh tegangan mengelilingi suatu lintasan tertutup adalah nol. Hukum tegangan ini didasarkan pada prinsip kekekalan energi. KVL digunakan sebagai dasar utama untuk metode analisis \textit{mesh} serta penggabungan sumber tegangan seri. Transformasi Wye-Delta berperan dalam menyederhanakan sebuah rangkaian dengan syarat kedua hukum ini harus tetap berlaku. Konfigurasi Wye menjadikan sebuah titik pertemuan dari ketiga komponen resistansi sementara Konfigurasi Delta menjadikan sebuah \textit{loop} yang terdiri dari 3 resistansi. Kedua konfigurasi dikatakan ekivalen ketika resistansi dari setiap pasangan dibiarkan terbuka, sehingga distribusi arus dan tegangan di terminal luar tetap identik dan mematuhi kedua hukum tersebut\cite{horowitz, sadiku, abdullah}.
+
+Dengan memahami ketiga hal di atas, Transformasi Wye-Delta menjadi alat yang sangat berguna di mana dengan menerapkannya pada sebuah rangkaian dapat mengubah sebuah rangkaian kompleks menjadi rangkaian yang lebih mudah untuk dianalisis. Proses transformasi ini melibatkan beberapa persamaan matematis yang digunakan untuk menkonversi dari konfigurasi Delta ke Wye dan sebaliknya. Rumus-rumus tersebut diturunkan berdasarkan prinsip ekivalensi resistansi
+antara terminal, sehingga hasil perhitungan tetap konsisten dengan hukum-hukum dasar rangkaian listrik. Dalam praktiknya, transformasi Wye-Delta sering digunakan pada rangkaian seperti jembatan Wheatstone, di mana bagian Delta diubah menjadi Wye agar rangkaian yang awalnya kompleks
+dapat disederhanakan menjadi kombinasi seri paralel yang lebih mudah dianalisis menggunakan Hukum Kirchhoff\cite{horowitz}.
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+
+Alat dan bahan yang digunakan dalam praktikum ini berupa 1 Multimeter Digital sebagai alat ukur utama, 2 Resistor $220 \Omega$ sebagai resistansi yang pertama, dan 3 Resistor $180\Omega$ sebagai resistansi kedua, sebuah Catu Daya DC sebagai sumber tegangan, kabel penghubung sebagai penghubung antar komponen, \textit{Project Board} atau \textit{Breadboard} sebagai tempat memasang komponen, dan terakhir Laptop yang telah terinstal \textit{Protheus} maupun \textit{Tinkercad} untuk melakukan simulasi perubahan \textit{Wye Delta}.
+
+\subsection{\textit{Skema Alat}}
+
+Berikut ini adalah skema alat yang telah digunakan pada praktikum. Skema alat dilihat pada lampiran.
+\subsection{\textit{Langkah Kerja}}
+
+Praktikum ini dimulai dengan disiapkannya alat dan bahan, kemudian alat dirangkai sesuai dengan skema alat untuk rangkaian 1. Rangkaian dihubungkan dengan Catu daya DC dan diatur pada $12 V$ dan dihubungkan juga pada multimeter digital untuk diukur nilai arusnya. Setelah didapatkan nilai arusnya, selanjutnya rangkaian 2 dibuat pada \textit{Tinkercad} di mana nilai dari tiap resistornya ditentukan dengan cara dihitung dengan persamaan Transformasi \textit{Wye-Delta} kemudian rangkaian 3 dibuat pada \textit{Tinkercad} dengan di mana nilai dari tiap resistornya ditentukan dengan cara dihitung dengan persamaan Transformasi \textit{Delta-Wye}. 
+
+\subsection{\textit{Diagram Alir}}
+
+Berdasarkan langkah kerja yang telah dijabarkan, maka
+dapat di buat diagram alir yang dapat dilihat pada bagian
+lampiran di Lampiran 1 dan Lampiran 2.
+
+\subsection{\textit{Persamaan yang Digunakan}}
+Persamaan yang digunakan dalam praktikum ini adalah persamaan Transformasi \textit{Wye-Delta} untuk resistor:
+\begin{equation}
+    R_{12} = \frac{R_AR_B + R_BR_C+R_CR_A}{R_C}
+\end{equation}
+\begin{equation}
+    R_{31} = \frac{R_AR_B+R_BR_C+R_CR_A}{R_B}
+\end{equation}
+\begin{equation}
+    R_{23} = \frac{R_AR_B+R_BR_C+R_CR_A}{R_A}
+\end{equation}
+Kemudian persamaan Transformasi \textit{Delta-Wye}:
+\begin{equation}
+    R_A = \frac{R_{12}R_{31}}{R_{12}+R_{23}+R_{31}}
+\end{equation}
+\begin{equation}
+    R_B = \frac{R_{12}R_{23}}{R_{12}+R_{23}+R_{31}}
+\end{equation}
+\begin{equation}
+    R_C = \frac{R_{23}R_{31}}{R_{12}+R_{23}+R_{31}}
+\end{equation}
+Kemudian persamaan Untuk Resistor yang disusun secara paralel:
+\begin{equation}
+    R_C = \frac{R_AR_B}{R_A+R_B}
+\end{equation}
+kemudian persamaan untuk resistor yang disusun secara seri:
+\begin{equation}
+    R_C = R_A + R_B
+\end{equation}
+kemudian persamaan Hukum Ohm:
+\begin{equation}
+    V = IR
+\end{equation}
+dan terakhir, persamaan untuk menghitung error antara arus pengukuran dan arus perhitungan:
+\begin{equation}
+    Error(\%) = \left|\frac{I_{hitung} - I_{ukur}}{I_{hitung}}\right|\cdot 100\%
+\end{equation}
+Persamaan-persamaan berikut akan digunakan dalam melakukan Analisis Perhitungan.
+
+\section{HASIL DAN PEMBAHASAN}
+
+\subsection{\textit{Analisis Data}}
+Berikut ini adalah hasil yang didapatkan dari praktikum. Tabel bisa dilihat pada lampiran.
+Data berikut selanjutnya akan diolah pada Analisis Perhitungan.
+
+\subsection{\textit{Analisis Perhitungan}}
+Untuk mencari arus ketika melakukan transformasi dari Rangkaian Utama ke \textit{Delta-Wye} maupun Rangkaian Utama ke \textit{Wye-Delta}, mencari nilai dari resistor yang berubah merupakan hal yang krusial. Sebagai contoh, untuk menentukan nilai resistor dari transformasi Delta-Wye dengan menggunakan data rangkaian pertama:
+
+Diketahui:
+\begin{align*}
+    R_1 &= 180\Omega \\
+    R_2 &= 220\Omega \\
+    R_3 &= 180\Omega \\
+    R_4 &= 180\Omega \\
+    R_5 &= 220\Omega \\
+    V &= 12 V
+\end{align*}
+Menggunakan Persamaan 4 - 6:
+\begin{align*}
+    R_B = \frac{R_1R_5}{R_1 + R_3 + R_5} = \frac{180\cdot 220}{180 + 180 + 220} \approx 68.27\Omega \\
+    R_A = \frac{R_3R_5}{R_1 + R_3 + R_5} = \frac{180\cdot 220}{180 + 180 + 220} \approx 68.27\Omega \\
+    R_C = \frac{R_1R_3}{R_1 + R_3 + R_5} = \frac{180\cdot180}{180 + 180 + 220} \approx 55.86\Omega
+\end{align*}
+akan didapatkan rangkaian baru di mana $R_C$ dan $R_2$ merupakan rangkaian seri, serupa dengan $R_A$ dan $R_4$:
+\begin{align*}
+    R_{C2} &= 55.86\Omega + 220\Omega = 275.86\Omega \\
+    R_{A4} &= 68.27\Omega + 180\Omega = 248.27\Omega
+\end{align*}
+$R_{C2}$ dan $R_{A4}$ merupakan resistor yang paralel, maka:
+\begin{align*}
+    R_P = \frac{R_{C2}R_{A4}}{R_{C2}+R_{A4}} = \frac{275.9\cdot248.3}{275.9+248.3} = 126.48\Omega
+\end{align*}
+$R_P$ dan $R_B$ merupakan resistor yang seri, maka:
+\begin{align*}
+    R_{eq} = R_B + R_P = 68.27\Omega + 126.48\Omega = 194.75\Omega
+\end{align*}
+Terakhir, untuk menghitung arusnya, digunakan persamaan Hukum Ohm (persamaan 9):
+\begin{align*}
+    I = \frac{V}{R_{eq}} = \frac{12V}{194.75\Omega} \approx 61.6\,mA
+\end{align*}
+Maka arus yang akan didapatkan pada setelah Transformasi \textit{Delta-Wye} adalah $61.6\,mA$. 
+
+Kemudian untuk medapatkan nilai arus pada Rangkaian \textit{Wye-Delta} maka akan dicari nilai resistornya:
+Diketahui:
+\begin{align*}
+    R_1 &= 180\Omega \\
+    R_2 &= 220\Omega \\
+    R_3 &= 180\Omega \\
+    R_4 &= 180\Omega \\
+    R_5 &= 220\Omega \\
+    V &= 12 V
+\end{align*}
+dengan menggunakan persamaan 1 - 3:
+\begin{align*}
+    R_a &= \frac{R_1R_2+R_2R_3+R_3R_1}{R_1} \\&= \frac{180\cdot220+220\cdot180+180\cdot180}{180} \\& =580\Omega \\ \\
+    R_b &=\frac{R_1R_2+R_2R_3+R_3R_1}{R_2} \\ &=
+    \frac{180\cdot220+220\cdot180+180\cdot180}{220} \\&=507.27\Omega \\ \\ 
+    R_c &= \frac{R_1R_2+R_2R_3+R_3R_1}{R_3} \\
+    &=\frac{180\cdot220+220\cdot180+180\cdot180}{180} \\ &= 580\Omega 
+\end{align*}
+dan akan didapatkan rangkaian baru di mana $R_b$ dan $R_5$ merupakan resistor yang paralel serupa dengan $R_a$ dan $R_4$, maka:
+\begin{align*}
+    R_{b5}&=\frac{R_bR_5}{R_b+R_5} = \frac{507.23\cdot220}{507.23+220} \approx 153.44\Omega \\
+    R_{a4} &= \frac{R_aR_4}{R_a+R_4} = \frac{580\cdot180}{580+180} \approx 137.36\Omega
+\end{align*}
+$R_{b5}$ dan $R_{a4}$ merupakan resistor yang terhubung secara seri:
+\begin{align*}
+    R_s = R_{b5} + R_{a4} = 153.44 + 137.36 = 290.8\Omega
+\end{align*}
+$R_c$ dan $R_s$ terhubung secara paralel lagi, sehingga:
+\begin{align*}
+    R_{eq} = \frac{R_sR_c}{R_s+R_c} = \frac{290.8\cdot580}{290.8+580} \approx 193.68\Omega
+\end{align*}
+dan terakhir, untuk mendapatkan nilai arusnya, digunakan persamaan Hukum Ohm (persamaan 9):
+\begin{align*}
+    I = \frac{V}{R_{eq}} = \frac{12V}{193.68\Omega} \approx  61,9 \,mA
+\end{align*}
+
+Untuk mendapatkan persentase errornya:
+untuk Wye-Delta:
+\begin{align*}
+    Error(\%) &= \left|\frac{I_{hitung} - I_{ukur}}{I_{hitung}}\right|\cdot 100\% \\
+    Error(\%) & =\left|\frac{61.9 - 60.9}{61.9}\right|\cdot100\% \\
+    Error(\%) &= 1.61\%
+\end{align*}
+dan untuk Delta-Wye:
+\begin{align*}
+    Error(\%) &= \left|\frac{I_{hitung} - I_{ukur}}{I_{hitung}}\right|\cdot 100\% \\
+    Error(\%) & =\left|\frac{61.6 - 60.9}{61.6}\right|\cdot100\% \\
+    Error(\%) &= 1.13\%
+\end{align*}
+
+Berikut ini adalah data akhir setelah Analisis Perhitungan. Data dapat dilihat pada lampiran.
+
+\subsection{Pembahasan}
+Praktikum ini dilakukan untuk menerapkan metode transformasi Wye-Delta pada rangkaian resistif kompleks serta menghitung nilai resistansi ekuivalennya. Praktikum ini juga bertujuan sebagai sarana validasi metode tersebut, dengan membandingkan hasil perhitungan terhadap hasil pengukuran yang diperoleh dari rangkaian. Transformasi Wye-Delta digunakan sebagai metode alternatif ketika metode analisis rangkaian yang umum digunakan terlalu sulit diterapkan. Dengan metode ini, rangkaian dapat disederhanakan tanpa mengubah sifat kelistrikannya. Selain itu, praktikum ini menjadi sarana pelatihan dalam menerapkan konsep dasar hukum kelistrikan, sekaligus menilai akurasi penerapan metode tersebut pada kondisi nyata melalui proses validasi. Secara keseluruhan, kegiatan ini memberikan pengalaman langsung, baik secara teori maupun praktik, dalam melakukan analisis rangkaian listrik. 
+
+Prinsip dasar praktikum ini bertumpu pada Hukum Ohm dan Hukum Kirchhoff, yang juga menjadi dasar analisis rangkaian listrik pada umumnya. Hukum Ohm menjelaskan hubungan antara tegangan, arus, dan resistansi, sementara Hukum Kirchhoff digunakan untuk menentukan arus dan tegangan pada titik percabangan maupun loop. Berdasarkan prinsip tersebut, transformasi Wye-Delta memungkinkan perubahan bentuk konfigurasi rangkaian tanpa mengubah karakter kelistrikannya, sehingga analisis arus dan tegangan menjadi lebih mudah dilakukan. Metode ini juga banyak diterapkan dalam sistem tenaga listrik tiga fasa untuk menyeimbangkan beban dan meningkatkan efisiensi distribusi daya. Selain itu, transformasi ini membantu memahami hubungan antar komponen dalam jaringan listrik yang rumit. Dengan demikian, prinsip Ohm, Kirchhoff, dan transformasi Wye-Delta ini menjadi dasar penting bagi analisis kelistrikan yang efisien dan akurat.
+
+Alat dan bahan yang digunakan dalam praktikum ini terdiri atas 1 buah Multimeter Digital sebagai alat ukur utama, 2 buah Resistor $220\,\Omega$ sebagai resistansi pertama, 3 buah Resistor $180\,\Omega$ sebagai resistansi kedua, 1 buah Catu Daya DC sebagai sumber tegangan, kabel jumper untuk menghubungkan antarkomponen, \textit{Project Board} atau \textit{Breadboard} sebagai tempat memasang komponen, dan 1 buah Laptop yang telah terinstal Proteus maupun \textit{Tinkercad} untuk melakukan penghitungan transformasi Wye-Delta. Praktikum ini dimulai dengan menyiapkan alat dan bahan, kemudian merangkai alat sesuai skema rangkaian untuk rangkaian 1. Rangkaian tersebut dihubungkan dengan Catu Daya DC yang diatur pada 12 V, lalu dihubungkan pula dengan multimeter digital untuk mengukur nilai arusnya. Setelah nilai arus diperoleh, rangkaian 2 dibuat pada \textit{Tinkercad}, dengan nilai tiap resistor ditentukan melalui perhitungan menggunakan persamaan Transformasi Wye-Delta, kemudian rangkaian tersebut dihitung untuk memperoleh nilai arusnya. Selanjutnya, rangkaian 3 dibuat pada \textit{Tinkercad} dengan cara yang sama, yaitu nilai tiap resistor ditentukan melalui perhitungan menggunakan persamaan Transformasi Delta-Wye, lalu disimulasikan untuk memperoleh nilai arus yang bersesuaian.
+
+Berdasarkan hasil pengukuran, rangkaian utama menghasilkan arus sebesar 60,8 mA. Setelah dilakukan transformasi Wye-Delta, arus hasil perhitungan menunjukkan nilai 61,6 mA, atau selisih sebesar $1,61\%$ terhadap arus rangkaian utama. Sementara itu, transformasi Delta-Wye menghasilkan arus hitung sebesar 61,9 mA, dengan selisih $1,13\%$ terhadap nilai pengukuran. Kedua nilai error tersebut berada di bawah $2\%$, yang menunjukkan bahwa hasil perhitungan kedua transformasi cukup konsisten dengan hasil pengukuran rangkaian utama. Dari kedua konfigurasi, transformasi Delta-Wye menunjukkan selisih yang lebih kecil dibandingkan Wye-Delta, meskipun perbedaan keduanya relatif tidak signifikan.
+
+Secara fisis, perubahan konfigurasi dari Wye ke Delta menyebabkan perubahan distribusi arus dan tegangan pada setiap resistor. Fenomena ini memperkuat pemahaman tentang bagaimana komponen listrik saling berinteraksi dalam suatu sistem. Dengan memahami perubahan ini, mahasiswa dapat lebih mudah menghubungkan teori kelistrikan dengan kondisi nyata. Secara keseluruhan, pengamatan ini menegaskan validitas prinsip dasar analisis rangkaian listrik.
+
+Perlu dicatat bahwa transformasi Wye-Delta dan Delta-Wye pada dasarnya merupakan transformasi yang sama, hanya berlawanan arah, dan keduanya menghasilkan rangkaian yang ekuivalen secara kelistrikan terhadap rangkaian aslinya. Perbedaan keduanya terletak pada struktur yang dihasilkan: transformasi Delta-Wye mengubah konfigurasi segitiga menjadi konfigurasi bintang dengan menambahkan satu titik pertemuan baru, sedangkan transformasi Wye-Delta melakukan hal sebaliknya, yaitu menghilangkan titik pertemuan tersebut. Pemilihan arah transformasi yang digunakan tidak menunjukkan bahwa satu metode lebih unggul dari yang lain, melainkan bergantung pada struktur rangkaian yang ingin disederhanakan. Pada praktikum ini, kedua arah transformasi diterapkan pada rangkaian 2 dan rangkaian 3 untuk menunjukkan bahwa metode ini konsisten dan valid pada kedua arah, sebagaimana ditunjukkan oleh nilai \textit{error} yang sama-sama berada di bawah $2\%$ pada Tabel 2.
+
+Perbedaan kecil antara hasil pengukuran dan hasil pengukuran disebabkan oleh berbagai faktor yang umum terjadi pada rangkaian fisik namun tidak muncul pada rangkaian simulasi. Salah satunya adalah toleransi nilai resistor pada rangkaian nyata, di mana nilai resistansi aktual sedikit berbeda dari nilai nominal yang digunakan pada simulasi. Selain itu, kontak kabel yang kurang sempurna pada \textit{Project Board} dapat menyebabkan resistansi tambahan yang tidak diperhitungkan dalam simulasi. Faktor lain seperti ketidakakuratan multimeter digital juga dapat memengaruhi hasil pembacaan arus dan tegangan pada rangkaian nyata. Kondisi lingkungan seperti suhhu turut berperan, karena resistansi komponen fisik dapat berubah akibat perubahan suhu. Kesalahan manusia dalam proses perakitan atau pembacaan alat juga bisa menjadi penyebabnya. Meskipun demikian, nilai kesalahan yang diperoleh masih sangat kecil, yaitu kurang dari $2\%$. Hal ini menunjukkan bahwa hasil pengukuran cukup sesuai dengan hasil perhitungan.
+
+\section{KESIMPULAN}
+
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}
+    \item Transformasi Wye-Delta dapat diterapkan untuk menyederhanakan rangkaian resistif yang kompleks, sehingga dapat mempermudah dalam proses perhitungan nilai resistansi ekuivalen tanpa mengubah karakteristik rangkaian.
+    
+    \item Hasil dari proses validasi menunjukkan kesesuaian tinggi antara nilai arus, tegangan, dan resistansi dari perhitungan teoritis dengan nilai arus, tegangan, dan resistansi pada rangkaian utama, sehingga Transformasi Wye-Delta terbukti efektif dalam analisis rangkaian listrik.
+
+\end{enumerate}
+
+
+
+\newpage
+\section*{LAMPIRAN}
+\renewcommand{\figurename}{Lampiran}
+\renewcommand{\tablename}{Lampiran Tabel}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+
+\begin{table}[H]
+\setlength{\tabcolsep}{30pt} % Mengatur jarak antar kolom
+\centering
+\caption{Data Hasil Praktikum}
+\label{tab:2}
+\begin{tabular}{ccc}
+\hline\hline
+\textbf{Rangkaian} & \textbf{Arus ($mA$)} \\
+\hline
+Rangkaian Utama & 60.8 \\
+Rangkaian Wye-Delta & 60.8  \\
+Rangkaian Delta-Wye & 60.8 \\
+\hline\hline
+\end{tabular}
+\end{table}.
+
+\begin{table}[H]
+\setlength{\tabcolsep}{12pt} % Mengatur jarak antar kolom
+\centering
+\caption{Data Hasil Analisis Perhitungan}
+\label{tab:2}
+\begin{tabular}{cccc}
+\hline\hline
+\textbf{Rangkaian} & \textbf{$I_{ukur}$} & \textbf{$I_{hitung}$} & \textbf{Error}\\
+\textbf{Tipe} & \textbf{$mA$} & \textbf{$mA$} & \textbf{\%} \\
+\hline
+Utama & 60.9 & - & -\\
+Wye-Delta & 60.9 & 61.6 & 1.13 \\
+Delta-Wye & 60.9  & 61.9 & 1.61\\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{SkemaAlat1.jpeg}
+    \caption{Skema alat praktikum}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Dalir_E2_1.png}
+    \caption{Diagram Alir 1}
+    \label{fig:placeholder}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{Dalir_E2_2.png}
+    \caption{Diagram Alir 2}
+    \label{fig:placeholder}
+\end{figure}
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. menyampaikan apresiasi dan rasa terima kasih yang setinggi-tingginya kepada seluruh pihak yang telah memberikan bantuan, bimbingan, serta dukungan moral maupun material selama proses penyusunan laporan resmi ini. Ucapan terima kasih secara khusus penulis sampaikan kepada Asisten Laboratorium yang telah meluangkan waktu dan pemikirannya untuk memberikan arahan serta evaluasi yang sangat berharga. Penulis juga mengucapkan terima kasih kepada rekan-rekan dan seluruh instansi terkait atas kerja sama dan kontribusi aktifnya, sehingga laporan ini dapat diselesaikan dengan baik; semoga hasil dari penyusunan laporan ini dapat memberikan manfaat yang signifikan bagi perkembangan ilmu pengetahuan dan praktik di masa mendatang.
+.
+
+\begin{thebibliography}{00}
+
+\bibitem{sadiku} C. K. Alexander, M. N. Sadiku, \textit{Fundamentals of Electric Circuit}, 4th
+ed. New York, NY, USA: McGraw-Hill, 2009.
+
+\bibitem{abdullah} M. Abdullah, \textit{Diktat Fisika Dasar II}. Bandung, Jawa Barat, Indonesia:
+Institut Teknologi Bandung, 2006.
+
+\bibitem{horowitz}P. Horowitz, T\textit{The Arts of Electronics}, 3rd ed. New York, NY, USA:
+Cambridge University Press, 2015.
+
+\bibitem{practical}P. Scherz, \textit{Practical Electronics for Inventors}, New York, NY, USA:
+McGraw-Hill, 2000
+
+\end{thebibliography}
+
+\newpage
+\end{document}
