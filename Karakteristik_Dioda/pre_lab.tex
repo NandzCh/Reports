@@ -1,0 +1,100 @@
+\documentclass{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{array}
+\usepackage{circuitikz}
+\usepackage{siunitx}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\newcommand{\n}{\newline}
+\newcommand{\italic}{\textit}
+\newcommand{\itembf}{\item \textbf}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+
+
+\title{\textbf{Prelab: Karakteristik Dioda (E5)}}
+\author{Ananda Akbar Choiruna \\ 5001251011 \\ Departemen Fisika, Insitut Teknologi Sepuluh Nopember}
+\date{8 Oktober 2026}
+\begin{document}
+\maketitle
+\begin{enumerate}
+    \itembf{Apa itu semikonduktor? Jelaskan bahan semikonduktor tipe-n dan tipe-p!}\n
+    Semikonduktor adalah material padat kristalin yang konduktivitas listriknya berada di antara konduktor dan isolator, dan yang paling penting, konduktivitasnya bisa dikendalikan lewat suhu, cahaya, atau penambahan pengotor (doping).
+    Berdasarkan teori pita energi, semikonduktor memiliki pita valensi yang terisi penuh dan pita konduksi yang kosong pada suhu nol mutlak. Perbedaan energi antara pita valensi dan pita konduksi disebut celah pita (band gap). Semikonduktor memiliki celah pita yang lebih kecil dibandingkan isolator, sehingga elektron dapat tereksitasi dari pita valensi ke pita konduksi dengan energi yang relatif rendah.
+    Bahan dasar dari semikonduktor adalah silikon (Si) dan germanium (Ge). Semikonduktor dapat diklasifikasikan menjadi dua tipe berdasarkan jenis doping yang digunakan: tipe-n dan tipe-p.
+    Semikonduktor tipe-n (negatif) diperoleh dengan menambahkan pengotor donor, seperti fosfor (P) atau arsenik (As), yang memiliki lebih banyak elektron valensi daripada silikon. Elektron tambahan ini menjadi pembawa muatan mayoritas dalam semikonduktor tipe-n, sehingga konduktivitasnya meningkat.
+    Sebaliknya, semikonduktor tipe-p (positif) diperoleh dengan menambahkan pengotor akseptor, seperti boron (B) atau aluminium (Al), yang memiliki lebih sedikit elektron valensi daripada silikon. Kekurangan elektron ini menciptakan "lubang" (holes) yang bertindak sebagai pembawa muatan mayoritas dalam semikonduktor tipe-p.
+
+    \itembf{Jelaskan sifat-sifat bahan semikonduktor terhadap aliran elektron dan hole pada suatu material!}\n
+    Pada semikonduktor, arus listrik dibawa oleh dua jenis pembawa muatan. Pembawa pertama adalah elektron di pita konduksi, bermuatan -q. Pembawa kedua adalah hole di pita valensi, bermuatan +q. Hole bukan partikel nyata, melainkan kekosongan elektron yang bergerak ketika elektron valensi di dekatnya berpindah mengisinya. Saat ada medan listrik, elektron bergerak berlawanan arah medan dan hole searah medan. Meskipun arah geraknya berlawanan, kedua arus ini searah karena muatannya juga berlawanan, sehingga arus drift elektron dan hole saling menjumlah, bukan saling mengurangi.
+Aliran pembawa terjadi lewat dua mekanisme. Mekanisme pertama adalah drift, yaitu gerak pembawa akibat medan listrik. Pembawa dipercepat oleh medan lalu dihamburkan oleh getaran kisi dan atom pengotor, sehingga ia memperoleh kecepatan rata-rata yang sebanding dengan medan, yaitu $v = \mu E$. Konstanta $\mu$ disebut mobilitas dan menunjukkan seberapa mudah pembawa bergerak. Dari sini diperoleh konduktivitas $\sigma = q(n\mu_n + p\mu_p)$, yang bergantung pada konsentrasi dan mobilitas kedua jenis pembawa. Pada silikon suhu ruang, mobilitas elektron ($\approx 1350 cm^2/V\cdot s$) lebih besar daripada hole ($\approx 480 cm^2/V\cdot s$). Hal ini terutama karena massa efektif elektron yang lebih kecil dan struktur pita valensi yang lebih kompleks, dan inilah sebabnya perangkat berbasis elektron umumnya lebih cepat.
+Mekanisme kedua adalah difusi, yaitu gerak pembawa dari daerah berkonsentrasi tinggi ke rendah tanpa perlu medan listrik. Mekanisme ini penting pada semikonduktor, misalnya di sekitar sambungan p-n. Drift dan difusi terkait lewat relasi Einstein, $D/\mu = kT/q$, yang berarti pembawa yang lebih mobil juga lebih mudah berdifusi. Arus total pada akhirnya adalah jumlah komponen drift dan difusi dari elektron dan hole.
+Suhu mempengaruhi aliran pembawa lewat dua efek yang saling berlawanan. Kenaikan suhu memperbanyak pasangan elektron-hole yang tereksitasi melewati celah energi, sehingga konsentrasi pembawa naik dan konduktivitas meningkat. Namun kenaikan suhu juga memperkuat hamburan fonon, sehingga mobilitas turun dan konduktivitas menurun. Pada semikonduktor ekstrinsik, hasil akhirnya terbagi menjadi tiga daerah. Pada suhu rendah (\textit{freeze-out}), dopan belum terionisasi penuh sehingga konduktivitas naik seiring suhu. Pada suhu menengah, hampir semua dopan sudah terionisasi sehingga konsentrasi pembawa hampir konstan dan konduktivitas turun sedikit akibat mobilitas yang menurun. Pada suhu tinggi, pembawa intrinsik melampaui konsentrasi dopan dan konduktivitas naik tajam. Perilaku ini berbeda dari logam, yang konsentrasi pembawanya hampir konstan sehingga konduktivitasnya selalu turun saat suhu naik.
+Doping dan medan listrik juga membatasi mobilitas. Pada konsentrasi dopan tinggi, hamburan oleh ion pengotor menurunkan mobilitas, sehingga $\mu$ tidak konstan terhadap doping. Pada medan listrik yang sangat tinggi, kecepatan drift mencapai nilai jenuh (sekitar $10^7 cm/s$ pada silikon) karena pembawa kehilangan energi lewat emisi fonon optik, sehingga hukum Ohm hanya berlaku pada medan rendah.
+Selain bergerak, pembawa juga terus dibentuk dan dimusnahkan. Generasi terjadi ketika energi termal atau foton ($h\nu \geq Eg$) membentuk pasangan elektron-hole, sedangkan rekombinasi terjadi ketika elektron mengisi hole dan keduanya hilang. Pembawa minoritas memiliki umur hidup ($\tau$) dan panjang difusi ($L=1/\sqrt{D\tau}$) yang terbatas, dan besaran inilah yang menjadi dasar kerja dioda dan transistor bipolar. Pada kesetimbangan termal berlaku $n\cdot p = n_i^2$. Untuk menentukan jenis pembawa mayoritas, digunakan efek Hall: tanda tegangan Hall menunjukkan apakah pembawanya elektron atau hole, dan koefisien Hall memberi konsentrasi pembawa. Bersama konduktivitas, keduanya menghasilkan mobilitas.
+
+\itembf{Hubungkan jawaban pada nomor 1 dengan proses pembentukan sambungan (junction) pada
+bahan semikonduktor!}\n
+Sambungan p-n tidak dibuat dengan menempelkan dua keping silikon tipe-p dan tipe-n. Permukaan keping yang ditempel mengandung oksida dan cacat, dan kristalnya tidak kontinu, sehingga pembawa akan terhambat dan terhambur di batas itu. Sambungan yang baik dibuat di dalam satu kristal tunggal dengan mengubah jenis dopan di dalamnya.
+Hasilnya, kristal yang sama berubah dari tipe-p ke tipe-n pada satu bidang yang disebut sambungan metalurgi. Sebagai penyederhanaan, banyak buku teks memodelkannya sebagai sambungan abrupt (perubahan dopan tiba-tiba), padahal sambungan hasil difusi sebenarnya berubah secara gradual.
+Dalam diagram pita, kesetimbangan berarti level Fermi menjadi datar (konstan) di seluruh kristal. Karena level Fermi di sisi n dan p semula berbeda, pita energi harus melengkung di daerah deplesi. Perbedaan tinggi pita antara dua sisi adalah hambatan potensial (potensial built-in):
+\begin{equation*}
+    V_{bi} = \phi_n - \phi_p = \frac{kT}{q} \ln\left(\frac{N_A N_D}{n_i^2}\right)
+\end{equation*}
+
+\itembf{Jelaskan pengertian pita konduksi dan pita valensi pada semikonduktor serta perbedaannya
+dengan konduktor!}\n
+Pada atom tunggal, elektron hanya boleh menempati tingkat energi diskrit. Ketika N atom disusun menjadi kristal, orbital atom-atom itu saling tumpang tindih. Menurut prinsip eksklusi Pauli, tidak ada dua elektron yang boleh menempati keadaan kuantum yang sama, sehingga satu tingkat energi atom "terbelah" menjadi N tingkat yang sangat rapat. Karena N sekitar $10^{22}$ per cm³, tingkat-tingkat itu praktis membentuk pita energi kontinu. Di antara pita-pita yang diizinkan, ada rentang energi yang tidak diizinkan (celah energi). 
+Pita valensi secara definisi adalah Pita tertinggi yang terisi elektron valensi (elektron ikatan kovalen) pada 0 K. Pita konduksi adalah pita terendah yang kosong pada 0 K. Pada semikonduktor, pita valensi dan pita konduksi dipisahkan oleh celah energi (band gap) yang relatif kecil, sehingga elektron dapat tereksitasi dari pita valensi ke pita konduksi dengan energi yang relatif rendah. Sebaliknya, pada konduktor, pita valensi dan pita konduksi tumpang tindih atau pita konduksi terisi sebagian, sehingga elektron dapat bergerak bebas dan konduktivitasnya tinggi.
+Perbedaannya dengan konduktor adalah bahwa pada konduktor, elektron dapat bergerak bebas karena adanya pita konduksi yang terisi sebagian atau tumpang tindih dengan pita valensi, sedangkan pada semikonduktor, elektron harus tereksitasi melewati celah energi untuk berpindah dari pita valensi ke pita konduksi, sehingga konduktivitasnya lebih rendah dan dapat dikendalikan.
+
+\itembf{Jelaskan apa itu zona deplesi dan bagaimana zona ini dapat memengaruhi arus listrik pada
+rangkaian listrik!}\n
+Zona deplesi adalah daerah di sekitar sambungan p-n di mana pembawa muatan mayoritas (elektron di sisi n dan hole di sisi p) telah direkombinasi, meninggalkan ion pengotor yang bermuatan tetap. Akibatnya, zona ini menjadi kekurangan pembawa muatan bebas, sehingga terbentuk medan listrik internal yang menghambat aliran pembawa muatan. Zona deplesi bertindak sebagai penghalang potensial bagi arus listrik, sehingga arus hanya dapat mengalir jika tegangan eksternal yang diterapkan cukup besar untuk mengatasi hambatan ini. Pada kondisi bias maju, zona deplesi menyempit dan memungkinkan arus mengalir, sedangkan pada bias mundur, zona deplesi melebar dan menghambat aliran arus.
+
+\itembf{Jelaskan perbedaan arah arus konvensional dan arah aliran elektron pada rangkaian diode, baik
+pada kondisi forward bias maupun reverse bias beserta ilustrasinya!}\n
+
+
+\itembf{Jelaskan mode operasi yang terjadi pada diode dan sertakan grafik pada masing-masing
+grafiknya beserta analisis pada setiap grafiknya!}\n
+
+\itembf{Jelaskan hubungan antara zona deplesi dengan mode operasi pada diode!}\n
+Hubungan antara zona deplesi dan mode operasi pada diode sangat erat. Pada kondisi forward bias, tegangan eksternal diterapkan sedemikian rupa sehingga sisi p lebih positif dibandingkan sisi n. Hal ini menyebabkan zona deplesi menyempit karena pembawa muatan mayoritas (hole dari sisi p dan elektron dari sisi n) terdorong untuk bergerak ke arah sambungan, sehingga arus listrik dapat mengalir dengan mudah melalui diode. Grafik arus-tegangan (I-V) pada kondisi forward bias menunjukkan peningkatan arus yang signifikan setelah tegangan ambang tertentu tercapai.
+Sebaliknya, pada kondisi reverse bias, sisi p lebih negatif dibandingkan sisi n. Hal ini menyebabkan zona deplesi melebar karena pembawa muatan mayoritas ditarik menjauh dari sambungan, sehingga arus listrik yang mengalir sangat kecil (arus bocor). Grafik I-V pada kondisi reverse bias menunjukkan hampir tidak ada arus yang mengalir hingga tegangan breakdown tercapai, di mana arus meningkat tajam akibat ionisasi pembawa muatan. Dengan demikian, zona deplesi berperan sebagai pengatur aliran arus dalam diode, menentukan apakah diode berada dalam mode konduksi (forward bias) atau mode isolasi (reverse bias).
+
+\itembf{Jelaskan apa yang dimaksud dengan breakdown voltage dan forward voltage pada rangkaian
+diode!}\n
+Breakdown voltage adalah tegangan maksimum yang dapat diterapkan pada diode dalam kondisi reverse bias sebelum terjadi kerusakan permanen atau arus bocor yang signifikan. Ketika tegangan reverse bias melebihi breakdown voltage, diode akan mengalami breakdown, yang dapat berupa avalanche breakdown atau Zener breakdown, tergantung pada struktur dan doping diode. Pada kondisi ini, arus meningkat tajam meskipun tegangan tetap, dan jika tidak dikendalikan, dapat merusak diode.
+Forward voltage, di sisi lain, adalah tegangan minimum yang diperlukan untuk membuat diode konduktif dalam kondisi forward bias. Ketika tegangan forward bias diterapkan, arus mulai mengalir melalui diode setelah melewati tegangan ambang tertentu, yang biasanya sekitar 0,7 V untuk diode silikon dan sekitar 0,3 V untuk diode germanium. Forward voltage ini diperlukan untuk mengatasi hambatan potensial yang terbentuk di zona deplesi dan memungkinkan pembawa muatan mayoritas untuk melewati sambungan p-n, sehingga arus dapat mengalir dengan mudah.
+
+\itembf{Jelaskan mekanisme diode penyearah arus!}\n
+Mekanisme diode penyearah arus didasarkan pada sifat semikonduktor tipe-p dan tipe-n yang membentuk sambungan p-n. Ketika diode berada dalam kondisi forward bias, pembawa muatan mayoritas (hole dari sisi p dan elektron dari sisi n) terdorong untuk bergerak ke arah sambungan, sehingga arus listrik dapat mengalir melalui diode. Dalam kondisi ini, diode memungkinkan arus mengalir hanya dalam satu arah, yaitu dari anoda (sisi p) ke katoda (sisi n).
+Sebaliknya, ketika diode berada dalam kondisi reverse bias, pembawa muatan mayoritas ditarik menjauh dari sambungan, sehingga zona deplesi melebar dan menghambat aliran arus. Dalam kondisi ini, hanya arus bocor yang sangat kecil yang dapat mengalir, sehingga diode menahan arus dari katoda ke anoda. Dengan demikian, diode berfungsi sebagai penyearah arus, mengubah arus bolak-balik (AC) menjadi arus searah (DC) dengan membiarkan arus mengalir hanya dalam satu arah dan menahan arus dalam arah sebaliknya
+
+\itembf{Apa yang membedakan dari diode penyearah arus setengah gelombang dengan penyearah arus
+gelombang penuh?}\n
+
+
+\itembf{Jelaskan mekanisme diode menjadi penyearah arus gelombang penuh!}\n
+Mekanisme diode penyearah arus gelombang penuh melibatkan penggunaan dua atau lebih diode yang diatur sedemikian rupa untuk memungkinkan arus mengalir melalui beban selama kedua setengah siklus dari sinyal AC. Dalam konfigurasi ini, selama setengah siklus positif dari sinyal AC, satu set diode akan berada dalam kondisi forward bias, memungkinkan arus mengalir melalui beban. Selama setengah siklus negatif, set diode lainnya akan berada dalam kondisi forward bias, memungkinkan arus tetap mengalir melalui beban dalam arah yang sama. Dengan demikian, penyearah gelombang penuh menghasilkan arus searah yang lebih stabil dan efisien dibandingkan dengan penyearah setengah gelombang, yang hanya mengalirkan arus selama setengah siklus dari sinyal AC.
+
+
+
+\end{enumerate}
+\end{document}
