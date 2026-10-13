@@ -4,6 +4,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{enumitem}
+\usepackage{float}
 \usepackage{geometry}
 \usepackage{subcaption}
 \usepackage{booktabs}
@@ -68,31 +69,54 @@ rangkaian listrik!}\n
 Zona deplesi adalah daerah di sekitar sambungan p-n di mana pembawa muatan mayoritas (elektron di sisi n dan hole di sisi p) telah direkombinasi, meninggalkan ion pengotor yang bermuatan tetap. Akibatnya, zona ini menjadi kekurangan pembawa muatan bebas, sehingga terbentuk medan listrik internal yang menghambat aliran pembawa muatan. Zona deplesi bertindak sebagai penghalang potensial bagi arus listrik, sehingga arus hanya dapat mengalir jika tegangan eksternal yang diterapkan cukup besar untuk mengatasi hambatan ini. Pada kondisi bias maju, zona deplesi menyempit dan memungkinkan arus mengalir, sedangkan pada bias mundur, zona deplesi melebar dan menghambat aliran arus.
 
 \itembf{Jelaskan perbedaan arah arus konvensional dan arah aliran elektron pada rangkaian diode, baik
-pada kondisi forward bias maupun reverse bias beserta ilustrasinya!}\n
+pada kondisi \italic{Forward Bias} maupun \italic{Reverse Bias} beserta ilustrasinya!}\n
+Perbedaan arah arus konvensional dan arah elektron terletak pada definisi dan arah aliran muatan. Arus konvensional didefinisikan sebagai aliran muatan positif dari terminal positif ke terminal negatif, sedangkan aliran elektron adalah aliran muatan negatif dari terminal negatif ke terminal positif. Pada kondisi \italic{Forward Bias}, arus konvensional mengalir dari anoda (sisi p) ke katoda (sisi n), sementara elektron mengalir dari katoda ke anoda. Pada kondisi \italic{Reverse Bias}, arus konvensional hampir tidak mengalir karena zona deplesi melebar, dan elektron juga tidak mengalir secara signifikan karena hambatan potensial yang tinggi. Ilustrasi dapat digambarkan dengan panah yang menunjukkan arah arus konvensional dan arah aliran elektron pada kedua kondisi bias.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{sddefault.jpg}
+    \caption{Ilustrasi arah arus konvensional dan arah aliran elektron pada kondisi \italic{Forward Bias} dan \italic{Reverse Bias}.}
+    \label{fig:current_flow}
+\end{figure}
 
 
 \itembf{Jelaskan mode operasi yang terjadi pada diode dan sertakan grafik pada masing-masing
 grafiknya beserta analisis pada setiap grafiknya!}\n
+Ada dua mode operasi utama pada diode: \italic{Forward Bias} dan \italic{Reverse Bias}. Pada mode \italic{Forward Bias}, tegangan eksternal diterapkan sedemikian rupa sehingga sisi p lebih positif dibandingkan sisi n. Hal ini menyebabkan zona deplesi menyempit, memungkinkan arus listrik mengalir dengan mudah melalui diode. Grafik arus-tegangan (I-V) pada kondisi \italic{Forward Bias} menunjukkan peningkatan arus yang signifikan setelah tegangan ambang tertentu tercapai, biasanya sekitar 0,7 V untuk diode silikon. Analisis grafik menunjukkan bahwa setelah melewati tegangan ambang, arus meningkat secara eksponensial dengan peningkatan tegangan.
+Sebaliknya, pada mode \italic{Reverse Bias}, sisi p lebih negatif dibandingkan sisi n. Hal ini menyebabkan zona deplesi melebar, sehingga arus listrik yang mengalir sangat kecil (arus bocor). Grafik I-V pada kondisi \italic{Reverse Bias} menunjukkan hampir tidak ada arus yang mengalir hingga tegangan breakdown tercapai, di mana arus meningkat tajam akibat ionisasi pembawa muatan. Analisis grafik menunjukkan bahwa sebelum mencapai tegangan breakdown, arus tetap sangat rendah, dan setelah melewati tegangan breakdown, arus meningkat drastis meskipun tegangan tetap, yang dapat merusak diode jika tidak dikendalikan.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{graf.png}
+    \caption{Grafik I-V pada kondisi \italic{Forward Bias} dan \italic{Reverse Bias}.}
+    \label{fig:iv_graph}
+\end{figure}
 
 \itembf{Jelaskan hubungan antara zona deplesi dengan mode operasi pada diode!}\n
-Hubungan antara zona deplesi dan mode operasi pada diode sangat erat. Pada kondisi forward bias, tegangan eksternal diterapkan sedemikian rupa sehingga sisi p lebih positif dibandingkan sisi n. Hal ini menyebabkan zona deplesi menyempit karena pembawa muatan mayoritas (hole dari sisi p dan elektron dari sisi n) terdorong untuk bergerak ke arah sambungan, sehingga arus listrik dapat mengalir dengan mudah melalui diode. Grafik arus-tegangan (I-V) pada kondisi forward bias menunjukkan peningkatan arus yang signifikan setelah tegangan ambang tertentu tercapai.
-Sebaliknya, pada kondisi reverse bias, sisi p lebih negatif dibandingkan sisi n. Hal ini menyebabkan zona deplesi melebar karena pembawa muatan mayoritas ditarik menjauh dari sambungan, sehingga arus listrik yang mengalir sangat kecil (arus bocor). Grafik I-V pada kondisi reverse bias menunjukkan hampir tidak ada arus yang mengalir hingga tegangan breakdown tercapai, di mana arus meningkat tajam akibat ionisasi pembawa muatan. Dengan demikian, zona deplesi berperan sebagai pengatur aliran arus dalam diode, menentukan apakah diode berada dalam mode konduksi (forward bias) atau mode isolasi (reverse bias).
+Hubungan antara zona deplesi dan mode operasi pada diode sangat erat. Pada kondisi \italic{Forward Bias}, tegangan eksternal diterapkan sedemikian rupa sehingga sisi p lebih positif dibandingkan sisi n. Hal ini menyebabkan zona deplesi menyempit karena pembawa muatan mayoritas (hole dari sisi p dan elektron dari sisi n) terdorong untuk bergerak ke arah sambungan, sehingga arus listrik dapat mengalir dengan mudah melalui diode. Grafik arus-tegangan (I-V) pada kondisi \italic{Forward Bias} menunjukkan peningkatan arus yang signifikan setelah tegangan ambang tertentu tercapai.
+Sebaliknya, pada kondisi \italic{Reverse Bias}, sisi p lebih negatif dibandingkan sisi n. Hal ini menyebabkan zona deplesi melebar karena pembawa muatan mayoritas ditarik menjauh dari sambungan, sehingga arus listrik yang mengalir sangat kecil (arus bocor). Grafik I-V pada kondisi \italic{Reverse Bias} menunjukkan hampir tidak ada arus yang mengalir hingga tegangan breakdown tercapai, di mana arus meningkat tajam akibat ionisasi pembawa muatan. Dengan demikian, zona deplesi berperan sebagai pengatur aliran arus dalam diode, menentukan apakah diode berada dalam mode konduksi (\italic{Forward Bias}) atau mode isolasi (\italic{Reverse Bias}).
 
 \itembf{Jelaskan apa yang dimaksud dengan breakdown voltage dan forward voltage pada rangkaian
 diode!}\n
-Breakdown voltage adalah tegangan maksimum yang dapat diterapkan pada diode dalam kondisi reverse bias sebelum terjadi kerusakan permanen atau arus bocor yang signifikan. Ketika tegangan reverse bias melebihi breakdown voltage, diode akan mengalami breakdown, yang dapat berupa avalanche breakdown atau Zener breakdown, tergantung pada struktur dan doping diode. Pada kondisi ini, arus meningkat tajam meskipun tegangan tetap, dan jika tidak dikendalikan, dapat merusak diode.
-Forward voltage, di sisi lain, adalah tegangan minimum yang diperlukan untuk membuat diode konduktif dalam kondisi forward bias. Ketika tegangan forward bias diterapkan, arus mulai mengalir melalui diode setelah melewati tegangan ambang tertentu, yang biasanya sekitar 0,7 V untuk diode silikon dan sekitar 0,3 V untuk diode germanium. Forward voltage ini diperlukan untuk mengatasi hambatan potensial yang terbentuk di zona deplesi dan memungkinkan pembawa muatan mayoritas untuk melewati sambungan p-n, sehingga arus dapat mengalir dengan mudah.
+Breakdown voltage adalah tegangan maksimum yang dapat diterapkan pada diode dalam kondisi \italic{Reverse Bias} sebelum terjadi kerusakan permanen atau arus bocor yang signifikan. Ketika tegangan \italic{Reverse Bias} melebihi breakdown voltage, diode akan mengalami breakdown, yang dapat berupa avalanche breakdown atau Zener breakdown, tergantung pada struktur dan doping diode. Pada kondisi ini, arus meningkat tajam meskipun tegangan tetap, dan jika tidak dikendalikan, dapat merusak diode.
+Forward voltage, di sisi lain, adalah tegangan minimum yang diperlukan untuk membuat diode konduktif dalam kondisi \italic{Forward Bias}. Ketika tegangan \italic{Forward Bias} diterapkan, arus mulai mengalir melalui diode setelah melewati tegangan ambang tertentu, yang biasanya sekitar 0,7 V untuk diode silikon dan sekitar 0,3 V untuk diode germanium. Forward voltage ini diperlukan untuk mengatasi hambatan potensial yang terbentuk di zona deplesi dan memungkinkan pembawa muatan mayoritas untuk melewati sambungan p-n, sehingga arus dapat mengalir dengan mudah.
 
 \itembf{Jelaskan mekanisme diode penyearah arus!}\n
-Mekanisme diode penyearah arus didasarkan pada sifat semikonduktor tipe-p dan tipe-n yang membentuk sambungan p-n. Ketika diode berada dalam kondisi forward bias, pembawa muatan mayoritas (hole dari sisi p dan elektron dari sisi n) terdorong untuk bergerak ke arah sambungan, sehingga arus listrik dapat mengalir melalui diode. Dalam kondisi ini, diode memungkinkan arus mengalir hanya dalam satu arah, yaitu dari anoda (sisi p) ke katoda (sisi n).
-Sebaliknya, ketika diode berada dalam kondisi reverse bias, pembawa muatan mayoritas ditarik menjauh dari sambungan, sehingga zona deplesi melebar dan menghambat aliran arus. Dalam kondisi ini, hanya arus bocor yang sangat kecil yang dapat mengalir, sehingga diode menahan arus dari katoda ke anoda. Dengan demikian, diode berfungsi sebagai penyearah arus, mengubah arus bolak-balik (AC) menjadi arus searah (DC) dengan membiarkan arus mengalir hanya dalam satu arah dan menahan arus dalam arah sebaliknya
+Mekanisme diode penyearah arus didasarkan pada sifat semikonduktor tipe-p dan tipe-n yang membentuk sambungan p-n. Ketika diode berada dalam kondisi \italic{Forward Bias}, pembawa muatan mayoritas (hole dari sisi p dan elektron dari sisi n) terdorong untuk bergerak ke arah sambungan, sehingga arus listrik dapat mengalir melalui diode. Dalam kondisi ini, diode memungkinkan arus mengalir hanya dalam satu arah, yaitu dari anoda (sisi p) ke katoda (sisi n).
+Sebaliknya, ketika diode berada dalam kondisi \italic{Reverse Bias}, pembawa muatan mayoritas ditarik menjauh dari sambungan, sehingga zona deplesi melebar dan menghambat aliran arus. Dalam kondisi ini, hanya arus bocor yang sangat kecil yang dapat mengalir, sehingga diode menahan arus dari katoda ke anoda. Dengan demikian, diode berfungsi sebagai penyearah arus, mengubah arus bolak-balik (AC) menjadi arus searah (DC) dengan membiarkan arus mengalir hanya dalam satu arah dan menahan arus dalam arah sebaliknya
 
 \itembf{Apa yang membedakan dari diode penyearah arus setengah gelombang dengan penyearah arus
 gelombang penuh?}\n
+Yang membedakan diode penyearah arus setengah gelombang dengan penyearah arus gelombang penuh adalah jumlah siklus dari sinyal AC yang dapat dilewatkan melalui beban. Pada penyearah arus setengah gelombang, hanya satu setengah siklus dari sinyal AC yang dilewatkan, sehingga arus hanya mengalir selama setengah siklus dan menghasilkan output DC yang memiliki banyak fluktuasi. Sebaliknya, pada penyearah arus gelombang penuh, kedua setengah siklus dari sinyal AC dilewatkan melalui beban, sehingga arus mengalir selama seluruh siklus dan menghasilkan output DC yang lebih stabil dan efisien. Penyearah gelombang penuh biasanya menggunakan dua atau lebih diode dalam konfigurasi jembatan (bridge) untuk mencapai efek ini.
+
 
 
 \itembf{Jelaskan mekanisme diode menjadi penyearah arus gelombang penuh!}\n
-Mekanisme diode penyearah arus gelombang penuh melibatkan penggunaan dua atau lebih diode yang diatur sedemikian rupa untuk memungkinkan arus mengalir melalui beban selama kedua setengah siklus dari sinyal AC. Dalam konfigurasi ini, selama setengah siklus positif dari sinyal AC, satu set diode akan berada dalam kondisi forward bias, memungkinkan arus mengalir melalui beban. Selama setengah siklus negatif, set diode lainnya akan berada dalam kondisi forward bias, memungkinkan arus tetap mengalir melalui beban dalam arah yang sama. Dengan demikian, penyearah gelombang penuh menghasilkan arus searah yang lebih stabil dan efisien dibandingkan dengan penyearah setengah gelombang, yang hanya mengalirkan arus selama setengah siklus dari sinyal AC.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{full.jpg}
+    \caption{Ilustrasi mekanisme diode penyearah arus gelombang penuh.}
+    \label{fig:full_wave_rectifier}
+\end{figure}
+Mekanisme diode penyearah arus gelombang penuh melibatkan penggunaan dua atau lebih diode yang diatur sedemikian rupa untuk memungkinkan arus mengalir melalui beban selama kedua setengah siklus dari sinyal AC. Dalam konfigurasi ini, selama setengah siklus positif dari sinyal AC, satu set diode akan berada dalam kondisi \italic{Forward Bias}, memungkinkan arus mengalir melalui beban. Selama setengah siklus negatif, set diode lainnya akan berada dalam kondisi \italic{Forward Bias}, memungkinkan arus tetap mengalir melalui beban dalam arah yang sama. Dengan demikian, penyearah gelombang penuh menghasilkan arus searah yang lebih stabil dan efisien dibandingkan dengan penyearah setengah gelombang, yang hanya mengalirkan arus selama setengah siklus dari sinyal AC.
 
 
 

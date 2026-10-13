@@ -1,0 +1,381 @@
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Teorema Thevenin dan Norton (E4){\_}5001251011{\_}(1 – 6){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Teorema Thevenin dan Norton (E4)\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
+    , \IEEEauthorblockN{Dinda Elisya Ariyanto}% delete this line if not needed
+    , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+Percobaan ini bertujuan menentukan rangkaian ekuivalen Thevenin dan Norton dari suatu rangkaian resistif linier, serta memverifikasi bahwa rangkaian ekuivalen tersebut berperilaku sama dengan rangkaian aslinya dari sisi terminal beban. Prinsip percobaan adalah bahwa rangkaian linier dua terminal dapat disederhanakan menjadi sumber tegangan yang diseri dengan satu resistor (Thevenin) atau sumber arus yang diparalel dengan satu resistor (Norton), dengan resistansi ekuivalen yang sama pada keduanya. Rangkaian utama disusun dari beberapa resistor, satu resistor beban, dan catu daya DC, kemudian diukur menggunakan multimeter digital. Tegangan dan arus pada beban diukur terlebih dahulu, dilanjutkan dengan pengukuran tegangan terbuka dan arus hubung singkat pada terminal beban untuk memperoleh parameter ekuivalen. Rangkaian ekuivalen kemudian dibentuk dengan memanfaatkan potensiometer sebagai pengganti resistansi Thevenin. Hasil pengukuran menunjukkan kesesuaian yang baik dengan hasil perhitungan teoretis, dengan error yang relatif kecil dan masih berada dalam batas yang wajar untuk praktikum. Perbandingan secara perhitungan memperlihatkan bahwa tegangan dan arus beban pada rangkaian ekuivalen hampir sama dengan rangkaian utama. Selisih yang muncul diduga berasal dari toleransi resistor, keterbatasan resolusi multimeter, resistansi kontak pada sambungan, serta hambatan dalam alat ukur. Dengan demikian, teorema Thevenin dan Norton dapat dikatakan berlaku pada rangkaian yang diuji dalam batas ketidakpastian pengukuran.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Ekuivalen, Error, Norton, Rangkaian linier, Thevenin
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge A} NALISIS rangkaian listrik yang kompleks seringkali memerlukan penyederhanaan untuk memudahkan perhitungan, teorema Thevenin dan Norton diterapkan untuk menganalisis karakteristik rangkaian linier dengan mereduksinya menjadi rangkaian ekivalen. Teorema-teorema ini memungkinkan kita menentukan rangkaian ekivalen yang terdiri dari sumber tegangan yang dihubungkan secara seri dengan resistor atau sumber arus yang dihubungkan secara paralel dengan resistor. Teorema-teorema ini memungkinkan analisis karakteristik rangkaian resistif linier dengan cara yang jauh lebih sederhana dengan merepresentasikan seluruh jaringan listrik yang kompleks sebagai rangkaian ekivalen dasar. Teorema Thevenin menghasilkan rangkaian ekivalen yang terdiri dari satu sumber tegangan yang disusun seri dengan resistor, sedangkan teorema Norton menghasilkan rangkaian ekivalen yang terdiri dari satu sumber arus yang disusun paralel dengan resistor.
+
+Rangkaian linier adalah rangkaian listrik yang memenuhi prinsip superposisi dan homogenitas, di mana hubungan antara tegangan dan arus bersifat linier. Dalam rangkaian semacam itu, respons yang dihasilkan sebanding dengan eksitasi yang diterapkan. Karakteristik utama rangkaian linier meliputi penggunaan komponen pasif seperti resistor, kapasitor, dan induktor dengan nilai konstan, serta sumber tegangan dan arus yang independen. Selain mematuhi prinsip superposisi dan homogenitas, rangkaian ini juga mematuhi Hukum Ohm dan Hukum Kirchhoff, sehingga mempermudah proses analisis \cite{alexander2021fundamentals,hayt_kemmerly_2019}.
+
+Teorema Thévenin dan teorema Norton merupakan dua metode dasar dalam analisis rangkaian listrik. Teorema Thévenin, yang dikembangkan oleh Léon Charles Thévenin pada tahun 1883, menyederhanakan rangkaian linier yang kompleks menjadi rangkaian ekivalen yang terdiri dari satu sumber tegangan ($V_{Th}$) yang disusun seri dengan satu resistor ($R_{Th}$); di sini, $V_{Th}$ mewakili tegangan rangkaian terbuka pada terminal keluaran, dan $R_{Th}$ adalah resistansi ekivalen yang dilihat dari terminal keluaran ketika semua sumber independen dinonaktifkan. Sementara itu, teorema Norton, yang diperkenalkan oleh Edward Lawry Norton pada tahun 1926, mengubah rangkaian yang sama menjadi satu sumber arus (In) yang diparalelkan dengan satu resistor (Rn), di mana In mewakili arus hubung singkat antara terminal keluaran dan Rn memiliki nilai yang sama dengan $R_{Th}$ \cite{norton_1926,thevenin_1883}.
+
+Meskipun sering dipandang sebagai konsep yang berbeda, teorema Thevenin dan Norton memiliki kesamaan mendasar terkait tujuan dan penerapannya, namun keduanya berbeda dalam konfigurasi rangkaian ekivalen yang dihasilkan. Kesamaan utama keduanya terletak pada tujuannya: keduanya digunakan untuk menyederhanakan rangkaian listrik linier menjadi rangkaian ekivalen. Dalam kedua kasus tersebut, parameter rangkaian ekivalen ditentukan menggunakan metode yang sama—menonaktifkan semua sumber independen dan mengukur resistansi pada terminal keluaran. Perbedaan mendasar antara keduanya terletak pada konfigurasi rangkaian ekivalen yang dihasilkan: teorema Thevenin menghasilkan sumber tegangan ($V_{Th}$) yang disusun seri dengan resistor, sedangkan teorema Norton menghasilkan sumber arus (In) yang disusun paralel dengan resistor. Dengan demikian, perbedaan di antara keduanya terletak pada parameter spesifik yang dihitung \cite{hayt_kemmerly_2019}.
+
+Pembagi tegangan adalah rangkaian elektronik dasar yang menghasilkan tegangan keluaran (Vout) yang lebih rendah daripada tegangan masukan (Vin) dengan memanfaatkan dua resistor yang dihubungkan secara seri. Cara kerjanya didasarkan pada Hukum Ohm dan karakteristik rangkaian seri, di mana tegangan masukan dibagi secara proporsional sesuai dengan nilai resistansi masing-masing resistor; ini berarti tegangan keluaran mewakili fraksi tertentu dari tegangan masukan, yang ditentukan oleh rasio resistor kedua (R2) terhadap resistansi total. Rangkaian ini banyak digunakan dalam berbagai sistem elektronik, seperti sensor, penyesuaian tingkat sinyal, dan pembangkitan referensi tegangan \cite{horowitzArtElectronics2015,nilsson_riedel_2019}.
+
+Hukum Ohm menyatakan bahwa besarnya arus listrik (I) yang mengalir melalui suatu konduktor berbanding lurus dengan tegangan yang diterapkan (V) dan berbanding terbalik dengan resistansi konduktor (R). Hukum Ohm ditemukan oleh fisikawan Jerman Georg Simon Ohm pada tahun 1827 melalui eksperimen dengan konduktor logam. Hasil penelitiannya menunjukkan adanya hubungan linier antara tegangan, arus, dan resistansi. Hukum Ohm diterapkan untuk menghitung nilai tegangan, arus, dan resistansi dalam suatu rangkaian, menentukan nilai resistor yang tepat untuk membatasi arus, serta untuk berbagai tujuan lainnya \cite{dorfIntroductionElectricCircuits2010}.
+
+
+
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+
+Praktikum ini menggunakan beberapa alat dan bahan yag digunakan dalam percobaan. Alat dan bahan yang digunakan dalam percobaan ini berupa 1 buah Multimeter Digital sebagai alat ukur utama, 3 buah Resistor $1 k\Omega$ sebagai hambatan utama pada rangkaian utama, 1 buah Resistor $220 \Omega$ sebagai hambatan tambahan pada rangkaian, Catu Daya DC sebagai sumber tegangan utama pada rangkaian, \textit{Project Board} sebagai tempat untuk merangkai rangkaian, dan terakhir Potensiometer sebagai pengganti hambatan variabel untuk rangkaian Thevenin dan Norton.
+
+
+\subsection{\textit{Skema Alat}}
+
+Skema alat yang digunakan pada praktikum ini dapat
+dilihat pada bagian lampiran pada gambar \ref{fig: skema1}, gambar \ref{fig: skema2}, dan gambar \ref{fig: skema3}
+
+\subsection{\textit{Langkah Kerja}}
+
+Praktikum ini dimulai dengan merangkai rangkaian Utama sesuai dengan skema yang telah diberikan. Setelah itu, tegangan dan arus pada Resistor $R_L$ diukur menggunakan Multimeter Digital kemudian tegangan antara node a dan b diukur dengan cara Resistor $R_L$ dicabut. Setelah itu, tegangan Thevenin dihitung untuk mencari hambatan pengganti Thevenin pada rangkaian tersebut.
+Kemudian, rangkaian diubah ke rangkaian Thevenin dengan menggunakan hambatan pengganti Thevenin yang telah dihitung sebelumnya dengan potensiometer. Arus dan tegangan pada resistor $R_L$ dilakukan pengukuran dan dicatat. Setelah itu rangkaian diubah ke rangkaian Norton sesuai dengan skema. 
+Selanjutnya, arus dan tegangan pada resistor $R_L$ dihitung kemudian diukur, kemudian arus Norton dihitung lalu hambatan pengganti Norton dihitung. Arus yang mengalir antara node a dan b diukur dengan cara mencabut resistor $R_L$ dan rangkaian diubah lagi sesuai skema (rangkaian ekuivalen). 
+Terakhir, arus da dan tegangan pada resistor $R_L$ diukur dan dicatat. Setelah semua data diperoleh, maka dilakukan analisis data dan perhitungan untuk mendapatkan hasil yang diinginkan. 
+
+
+\subsection{\textit{Diagram Alir}}
+
+Diagram alir praktikum ini dapat dilihat pada Lampiran, gambar \ref{fig: dalir1} dan gambar \ref{fig: dalir2}. Diagram alir ini menjelaskan alur kerja praktikum yang dilakukan secara sistematis dan terstruktur. Diagram alir ini juga dapat digunakan sebagai panduan untuk memahami langkah-langkah praktikum secara keseluruhan.
+
+\subsection{\textit{Persamaan yang Digunakan}}
+Persamaan yang digunakan dalam praktikum ini adalah sebagai berikut.
+Yang pertama adalah persamaan untuk mencari nilai hambatan seri,
+\begin{equation}
+    R_s = R_1 + R_2
+\end{equation}
+kemudian persamaan untuk mencari nilai hambatan paralel,
+\begin{equation}
+    R_p = \frac{R_1R_2}{R_1+R_2}
+\end{equation}
+kemudian persamaan untuk mencari nilai tegangan Thevenin,
+\begin{equation}
+    V_{Th} = \frac{R_1}{R_1 + R_2} V_s
+\end{equation}
+kemudian persamaan untuk mencari nilai hambatan Thevenin,
+\begin{equation}
+    R_{Th} = \frac{R_1 R_2}{R_1 + R_2} + R_3
+\end{equation}
+kemudian persamaan untuk mencari tegangan beban pada rangkaian Thevenin,
+\begin{equation}
+    V_L = \frac{R_L}{R_{Th} + R_L}V_{Th}
+\end{equation}
+kemudian persamaan untuk mencari nilai arus beban pada rangkaian Thevenin,
+\begin{equation}
+    I_L = \frac{V_L}{R_L + R_{Th}}
+\end{equation}
+kemudian persamaan untuk mencari nilai arus Norton,
+\begin{equation}
+    I_N = \frac{V_1 + V_2}{R_2} - V_1 \left(\frac{R_1 - R_2}{R_2R_1}\right)
+\end{equation}
+kemudian persamaan untuk mencari nilai tegangan paralel,
+\begin{equation}
+    V_p = \left(\frac{R_p}{R_p + R_1}\right)V_s
+\end{equation}
+persamaan-persamaan berikut akan digunakan dalam Analisis Perhitungan nantinya.
+
+\section{HAS$I_L$ DAN PEMBAHASAN}
+\subsection{\textit{Analisis Data}}
+Berikut ini adalah data hasil yang didapatkan dari pengukuran pada rangkaian pada tabel \ref{tab:komponen}
+\begin{table}
+    \centering
+    \setlength{\tabcolsep}{30pt}
+    \caption{Rangkaian Kompleks}
+    \label{tab:komponen}
+    \begin{tabular}{cc}
+        \hline\hline
+        Variabel & Nilai \\
+        \hline
+        $R_1$ & $980\,\Omega$ \\
+        $R_2$ & $976\,\Omega$ \\
+        $R_3$ & $975\,\Omega$ \\
+        $R_L$ & $215\,\Omega$ \\
+        $V_L$ & $0.57 \, V$ \\
+        $I_L$ & $2.59\,mA$ \\
+        $R_{Th}$ & $1.4\, k\Omega$ \\
+        $V_{Th}$ & $4.42 \, V$ \\
+        $I_N$ & $2.96\, mA$ \\
+        \hline\hline
+    \end{tabular}
+\end{table}
+
+\subsection{\textit{Analisis Perhitungan}}
+Data yang telah diperoleh pada rangkaian utama, dan rangkaian ekuivalen dilakukan perhitungan analisis untuk mengetahui hambatan, tegangan, Data yang sudah diperoleh pada rangkaian utama, dan
+rangkaian ekuivalen dilakukan perhitungan analisis untuk
+mengetahui hambatan, tegangan, dan arus pada rangkaian
+utama dan rangkaian ekuivalen.
+Pada rangkaian utama, diketahui:
+\begin{align*}
+    R_1 &= 980 \Omega \\
+    R_2 &= 976 \Omega \\
+    R_3 &= 975 \Omega \\
+    R_L &= 215 \Omega \\
+    V_s &= 9 \,V
+\end{align*}
+Ditanyakan: 
+\begin{align*}
+    V_L &= ? \\
+    I_L &= ? \\
+    V_{Th} &= ? \\
+    R_{Th} &= ? \\
+    I_N &= ? 
+\end{align*}
+Untuk mencari $V_L$, pertama-tama, mencari $R_s$ dari $R_L$ dan $R_3$,
+\begin{align*}
+    R_s = R_L + R_3 &= 215 + 975 \\ &= 1190\,\Omega
+\end{align*}
+Kemudian mencari $R_p$ dari $R_s$ dan $R_2$,
+\begin{align*}
+    R_p = \frac{R_s R_2}{R_s + R_2} &= \frac{1190 \cdot 976}{1190 + 976} \\ &= 536.21\,\Omega
+\end{align*}
+kemudian mencari $V_p$,
+\begin{align*}
+    V_p = \left(\frac{R_p}{R_p + R_1}\right)V_s &= \left(\frac{536.21}{536.21 + 980}\right)9 \\ &= 3.18 V
+\end{align*}
+kemudian mencari $V_L$,
+\begin{align*}
+    V_L = \frac{V_PR_L}{R_3 + R_L} &= \frac{3.182\cdot0.215}{0.975 + 0.215} \\ &= 0.57 V
+\end{align*}
+kemudian mencari $R_{Th}$,
+\begin{align*}
+    R_{Th} &= (R_1 \parallel R_2) + R_3 \\ &= \frac{R_1 R_2}{R_1 + R_2} + R_3 \\ &= \frac{0.98\cdot 0.976}{0.98 + 0.976} + 0.975 \\&= 1.463\, k\Omega
+\end{align*}
+kemudian mencari $V_{Th}$
+\begin{align*}
+    V_{Th} &= \left(\frac{R_2}{R_1 + R_2}\right)V_s \\ &= \left(\frac{0.976}{0.98 + 0.976}\right)9 \\ &\approx  4.51 V
+\end{align*}
+kemudian mencari $I_L$,
+\begin{align*}
+    I_L = \frac{V_L}{R_L} = \frac{0.57}{0.215} = 2.65 mA
+\end{align*}
+kemudian mencari $I_n$,
+\begin{align*}
+    I_N = \frac{V_{Th}}{R_{Th}} = \frac{4.51}{1.463} = 3.08 mA
+\end{align*}
+kemudian untuk perhitungan pada rangkaian ekuivalen,
+\begin{align*}
+    V_L &= \left(\frac{R_L}{R_{Th}+R_L}\right)V_{Th} \\ &= \left(\frac{0.215}{1.463 + 0.215}\right) 4.51 \\ &= 0.578 V \\ I_L &=\frac{V_L}{R_L} \\ &= \frac{0.578}{0.215} \\ &= 2.868 mA
+\end{align*}
+Setelah didapatkan nilai perhitungan, selanjutnya dicari nilai errornya,
+\begin{align*}
+    \text{Error(\%)} &= \left|\frac{Pengukuran - Perhitungan}{Perhitungan}\right|\cdot 100\% \\ &= \frac{|1.4 - 1.463|}{1.463} \cdot 100\% \\ &=  4.3\%
+\end{align*}
+Dengan menggunakan cara perhitungan error yang sama,
+maka didapatkan hasil pada lampiran di tabel \ref{tab:perhitungan} dan nilai antara rangkaian utama dan ekuivalen dibandingkan pada tabel \ref{tab:perbandingan}.
+
+\subsection{Pembahasan}
+
+Praktikum Teorema Thevenin dan Norton ini merupakan analisis terperinci untuk menyelidiki validitas kedua teorema mendasar tersebut dalam analisis rangkaian listrik. Prinsip dasarnya adalah konsep bahwa setiap rangkaian linier dua terminal, terlepas dari kompleksitasnya dapat direpresentasikan secara akurat sebagai rangkaian ekivalen sederhana yang terdiri dari sumber tegangan ideal yang disusun seri dengan satu resistor (Thevenin) atau sumber arus ideal yang disusun paralel dengan satu resistor (Norton). Metodologi sistematis yang digunakan melibatkan pengukuran parameter dasar rangkaian asli seperti tegangan Thevenin ($V_{Th}$), resistansi Thevenin ($R_{Th}$), dan arus Norton (In) diikuti dengan analisis perbandingan komprehensif terhadap karakteristik listrik rangkaian asli dan rangkaian ekuivalen pada berbagai nilai beban.
+
+Hasil pengukuran menunjukkan kesesuaian yang baik dengan hasil perhitungan teoretis. Tegangan beban $V_L$ terukur sebesar 0,57 V, identik dengan nilai perhitungan (error $0\%$), sedangkan arus beban $I_L$ terukur $2,59\, mA$ terhadap $2,65\, mA$ hasil perhitungan, dengan error $2,26\%$. Pada parameter rangkaian ekuivalen, resistansi Thevenin $R_{Th}$ terukur $1,4 k\Omega$ terhadap $1,463 k\Omega$ secara teoretis (error $4,30\%$), tegangan Thevenin $V_{Th}$ terukur $4,42 V$ terhadap $4,51 V$ (error $2,00\%$), dan arus Norton $I_N$ terukur $2,96\, mA$ terhadap $3,08 \,mA$ (error $3,90\%$). Error terbesar terdapat pada $R_{Th}$ dan error terkecil pada $V_L$. Seluruh error berada di bawah $5\%$, dan semua nilai ukur berada di bawah atau sama dengan nilai perhitungan.
+
+Perbandingan antara rangkaian utama dan rangkaian ekuivalen pada Tabel \ref{tab:perbandingan} menunjukkan bahwa tegangan beban pada rangkaian utama sebesar 0,57 V dan pada rangkaian ekuivalen sebesar 0,578 V, dengan selisih 0,008 V atau error 1,40\%. Arus beban pada rangkaian utama sebesar 2,65 mA dan pada rangkaian ekuivalen sebesar 2,868 mA, dengan selisih 0,218 mA atau error 8,22\%.
+
+Analisis mendalam mengidentifikasi beberapa faktor yang berkontribusi terhadap ketidaksempurnaan hasil. Toleransi resistor yang digunakan berdampak signifikan terhadap perhitungan parameter ekivalen. Meskipun multimeter digital menawarkan presisi tinggi, keterbatasan resolusinya memengaruhi akurasi pengukuran. Ketelitian dalam perakitan rangkaian fisik khususnya terkait kualitas sambungan dan distribusi arus juga berkontribusi terhadap penyimpangan hasil. Fenomena fisik, seperti pemanasan Joule pada resistor selama pengukuran berulang, menyebabkan fluktuasi nilai resistansi, sementara resistansi kontak pada sambungan kabel menimbulkan kesalahan pengukuran tambahan. Penggunaan potensiometer sebagai beban variabel memiliki dua tujuan: menunjukkan konsistensi karakteristik rangkaian ekivalen pada berbagai beban dan berfungsi sebagai komponen yang dapat disesuaikan untuk mencapai resistansi Thevenin ($R_{Th}$) yang diinginkan dengan presisi tinggi.
+
+Selama pengumpulan data, fenomena fisik yang diamati sesuai dengan teori rangkaian listrik, di mana penurunan resistansi beban mengakibatkan penurunan tegangan sesuai dengan prinsip pembagi tegangan dan Hukum Ohm. Hal ini terjadi karena penurunan resistansi beban meningkatkan arus total, sehingga menyebabkan penurunan tegangan yang lebih besar pada resistor seri lainnya. Potensiometer memainkan peran penting dalam menentukan nilai $R_{Th}$ secara tepat melalui mekanisme rotasinya. Namun, beberapa faktor berkontribusi terhadap ketidaksempurnaan hasil, termasuk toleransi nilai resistor, akurasi multimeter digital, dan ketepatan perakitan rangkaian fisik. Resistansi kontak pada sambungan kabel dan variasi nilai komponen selama pengukuran juga berkontribusi terhadap terjadinya kesalahan. Bertindak sebagai beban variabel, potensiometer memiliki dua fungsi: menunjukkan karakteristik yang konsisten dari rangkaian ekivalen dan menyediakan komponen yang dapat disesuaikan untuk mencapai nilai $R_{Th}$ tertentu. Kemampuan penyetelan halus ini memungkinkan verifikasi teorema Thevenin dan Norton dalam aplikasi praktis, meskipun terdapat beberapa faktor pengganggu.
+
+
+
+\section{KESIMPULAN}
+
+Berisi poin-poin yang menyatakan jawaban dari tujuan praktikum.
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}
+    \item Karakteristik rangkaian resistif linier berhasil dianalisis menggunakan teorema Thevenin dan Norton. Analisis tersebut menunjukkan bahwa rangkaian kompleks dapat dikarakterisasi oleh tiga parameter dasar: tegangan Thevenin ($V_{Th}$) sebagai tegangan terbuka, resistansi Thevenin ($R_{Th}$) sebagai resistansi ekivalen, dan arus Norton (In) sebagai arus hubung singkat. Nilai tegangan dan arus pada beban (RL) yang dihasilkan oleh rangkaian asli dan rangkaian ekivalen menunjukkan karakteristik yang identik.
+    
+    \item Rangkaian ekuivalen thevenin dan norton dari rangkaian
+linier telah berhasil ditentukan. Rangkaian ekuivalen
+Thevenin yang diperoleh adalah sumber tegangan 4.42 V
+yang diseri dengan resistor $1.4\,k\Omega$. Sementara itu,
+rangkaian ekuivalen Norton yang diperoleh
+adalah sumber arus $2.96\, mA$ yang diparalel dengan
+resistor $1.4\, k\Omega$.
+    
+    \item Hubungan antara teorema Thevenin dan teorema Norton telah dianalisis dan menunjukkan adanya dualitas yang kuat. Hubungan ini dibuktikan oleh persamaan $V_{Th}$ = In × $R_{Th}$, di mana nilai resistansi ekivalen untuk kedua teorema tersebut sama ($R_{Th}$ = Rn). Hal ini menunjukkan bahwa kedua bentuk rangkaian ekivalen tersebut dapat diubah satu sama lain dan mewakili dua versi ekivalen dari rangkaian yang sama.
+    
+    \item Keabsahan teorema Thevenin dan Norton
+telah dibuktikan secara eksperimental. Verifikasi ini
+dilakukan dengan membandingkan nilai tegangan beban ($V_L$)
+dan arus ($I_L$) yang dihasilkan oleh rangkaian asli
+dengan nilai-nilai yang dihasilkan oleh rangkaian ekivalen.
+Hasil perbandingan menunjukkan kesalahan relatif yang kecil
+(misalnya, kesalahan $V_L$ sebesar $0\%$ dan kesalahan $I_L$ sebesar $2.26\%$
+untuk rangkaian Thevenin), yang menunjukkan bahwa
+rangkaian ekivalen berfungsi dengan benar dan memvalidasi
+keakuratan kedua teorema tersebut dalam menyederhanakan rangkaian linier
+tanpa mengubah perilaku pada terminal beban.
+
+\end{enumerate}
+
+
+\vspace*{1em}
+\section*{LAMPIRAN}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+
+\begin{table}[h!]
+    \centering
+    \setlength{\tabcolsep}{13pt}
+    \caption{Hasil Perbandingan Data Perhitungan dan Data Pengukuran serta nilai error dari keduanya}
+    \label{tab:perhitungan}
+    \begin{tabular}{cccc}
+        \hline\hline
+        \textbf{Variabel} &\textbf{Pengukuran} & \textbf{Perhitungan }& \textbf{Error} \\
+        \hline
+        $V_L$ & $0.57 \, V$ &  $0.57 \, V$ & $0 \%$ \\
+        $I_L$ & $2.59\,mA$ & $2.65\,mA$ & $2.26 \%$  \\
+        $R_{Th}$ & $1.4\, k\Omega$ & $1.463\,k\Omega$ &  $4.3\%$\\
+        $V_{Th}$ & $4.42 \, V$ & $4.51 \,V$ & $1.99\%$ \\
+        $I_N$ & $2.96\, mA$ & $3.08\, mA$ & $3.89 \%$ \\
+        \hline\hline
+    \end{tabular}
+\end{table}
+
+\begin{table}[h!]
+    \centering
+    \setlength{\tabcolsep}{13pt}
+    \caption{Perbandingan antara nilai perhitungan antara tiap rangkaian}
+    \label{tab:perbandingan}
+    \begin{tabular}{cccc}
+        \hline\hline
+        \textbf{Variable} & \textbf{Utama} & \textbf{Ekuivalen} & \textbf{Error}\\
+        \hline
+        Tegangan (V) & $0.57$ & $0.578$ & $13.68\%$ \\
+        Arus (mA) & $2.65$  & $2.868$ & $8.22\%$\\
+        \hline\hline
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Skema_utama.jpeg}
+    \caption{Skema alat untuk rangkaian utama}
+    \label{fig: skema1}
+    
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Skema_Thevenin.jpeg}
+    \caption{Skema alat untuk rangkaian Thevenin}
+    \label{fig: skema2}
+
+\end{figure}\begin{figure}[H]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Skema_Norton.jpeg}
+    \caption{Skema alat untuk rangkaian Norton}
+    \label{fig: skema3}
+
+\end{figure}
+
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5 \linewidth]{Dalir_E4_1.jpeg}
+    \caption{Diagram Alir 1}
+    \label{fig: dalir1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5 \linewidth]{Dalir_E4_2.jpeg}
+    \caption{Diagram Alir 2}
+    \label{fig: dalir2}
+\end{figure}
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. menyampaikan apresiasi dan rasa terima kasih yang setinggi-tingginya kepada seluruh pihak yang telah memberikan bantuan, bimbingan, serta dukungan moral maupun material selama proses penyusunan laporan resmi ini. Ucapan terima kasih secara khusus penulis sampaikan kepada Asisten Laboratorium yang telah meluangkan waktu dan pemikirannya untuk memberikan arahan serta evaluasi yang sangat berharga. Penulis juga mengucapkan terima kasih kepada rekan-rekan dan seluruh instansi terkait atas kerja sama dan kontribusi aktifnya, sehingga laporan ini dapat diselesaikan dengan baik; semoga hasil dari penyusunan laporan ini dapat memberikan manfaat yang signifikan bagi perkembangan ilmu pengetahuan dan praktik di masa mendatang.
+
+\bibliographystyle{unsrtnat}
+\bibliography{Electricals}
+
+\newpage
+
+\end{document}
