@@ -1,0 +1,139 @@
+\documentclass{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{array}
+\usepackage{circuitikz}
+\usepackage{siunitx}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\newcommand{\n}{\newline}
+\newcommand{\italic}{\textit}
+\newcommand{\itembf}{\item \textbf}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+
+
+\title{\textbf{Prelab: Rangkaian Filter Pasif (E10)}}
+\author{Ananda Akbar Choiruna \\ 5001251011 \\ Departemen Fisika, Insitut Teknologi Sepuluh Nopember}
+\date{30 Oktober 2026}
+\begin{document}
+\maketitle
+\begin{enumerate}
+   \itembf{Uraikan bagaimana sebuah rangkaian RC low pass filter dapat dianalogikan sebagai sebuah
+voltage divider yang sensitif terhadap frekuensi. Komponen mana (resistor atau kapasitor) yang
+impedansinya bervariasi terhadap frekuensi, dan bagaimana variasi ini menyebabkan terjadinya
+proses penyaringan sinyal?}\n
+Pertama kita asumsikan sebuah pembagi tegangan yang untuk rangkaian resistor pada umumnya,
+\begin{equation*}
+    V_{out} = V_{in} \frac{R_2}{R_1 + R_2}
+\end{equation*}
+pada rangkaian RC, kita dapat mengubah seluruh hambatannya menjadi impedansi,
+\begin{equation*}
+    V_{out} = V_{in} \frac{Z_2}{Z_1 + Z_2}
+\end{equation*}
+Kita akan buat $Z_1$ menjadi resistor ideal ($Z_1 = R$) dan $Z_2$ menjadi kapasitor ideal ($Z_2 = Z_C)$.
+Subsitusikan kedalam persamaan pembagi tegangan, 
+\begin{equation*}
+    V_{out} = V_{in} \frac{Z_C}{R + Z_C} = V_{in} \frac{\frac{1}{j\omega C}}{R + \frac{1}{j\omega c}}
+\end{equation*}
+nilai $\omega$ muncul dari impedansi kapasitor yang mengindikasikan ketergantungan resistivitas dari pembagi tegangan terhadap frekuensi dari tegangan.
+Hanya kapasitor yang impedansinya bervariasi terhadap frekuensi. Resistor menjadi “jangkar” tetap, sedangkan kapasitor menjadi elemen yang berubah. Karena itu seluruh perilaku filter ditentukan oleh bagaimana $|Z_C|$ dibandingkan dengan $R$.
+\n
+Sinyal nyata dapat diuraikan menjadi komponen-komponen sinusoidal dan rangkaian lienar memperlakukan tiap komponen secara terpisah (superposisi).
+Tiap komponen dikalikan dengan $|H(\omega)|$ dan digeser fasenya sebesar $\phi(\omega)$. Karena $|H|$ menurun seiring naiknya $\omega$, komponen frekuensi tinggi teredam lebih kuat daripada komponen frekuensi komponen rendah. Dari hal itulah terjadi penyaringan sinyal. 
+
+    \itembf{Jelaskan makna fisis dari frekuensi cut-off (-3dB) pada sebuah filter? Jelaskan pula hubungan
+antara Quality Factor (Q) dengan lebar pita (bandwidth) pada sebuah rangkaian RLC, dan apa
+implikasi dari filter dengan nilai Q yang tinggi?}\n
+Frekuensi cut-off adalah frekuensi tempat besar respons turun menjadi $1/\sqrt{2} \approx 0,7$ dari nilai maksimum di pita lolos.
+\begin{equation*}
+    20 \log_{10}\left(\frac{1}{\sqrt{2}}\right) = -3,01\,dB \approx -3\,dB
+\end{equation*}
+secara fisis dapat dikatakan bahwa nilai tersebut adalah titik setengah daya.
+Hubungan Q dengan bandwidth pada rangkaian RLC adalah,
+\begin{equation*}
+    H(j\omega) = \frac{R}{R + j\left(\omega L - \frac{1}{\omega C}\right)}
+\end{equation*}
+titik setengah daya terjadi ketika $|H| = 1/\sqrt{2}$, yaitu ketika reaktansi total sama besar dengan $R$
+\begin{equation*}
+    \omega L - \frac{1}{\omega C} = \pm R
+\end{equation*}
+kalikan kedua ruas dengan $\omega/L$:
+\begin{align*}
+    \omega^2 - \frac{1}{LC} &= \frac{R}{L}\omega \\
+    \omega^2 - \frac{R}{L}\omega - \frac{1}{LC} &= 0 \\
+    \omega^2 - \frac{R}{L}\omega - \omega^2_0 &= 0
+\end{align*}
+Kemudian kita mencari akar dari persamaan kuadratik tersebut,
+\begin{align*}
+    \omega_1=-\frac{R}{2L}+\sqrt{\left(\frac{R}{2L}\right)^2+\omega_0^2},\qquad \omega_2=+\frac{R}{2L}+\sqrt{\left(\frac{R}{2L}\right)^2+\omega_0^2}
+\end{align*}
+
+    \itembf{Dengan menggunakan analisis fungsi transfer $H(\omega) = \frac{V_{out}}{V_{in}}$, turunkan rumus untuk frekuensi
+cut-off ($f_c$) pada sebuah rangkaian RL high pass filter!}\n
+Impedansi induktor dengan prinsip pembagi tegangan,
+\begin{equation*}
+    H(j\omega)=\frac{V_{out}}{V_{in}}=\frac{Z_L}{R+Z_L}=\frac{j\omega L}{R+j\omega L}
+\end{equation*}
+dengan sedikit penyederhanaan dengan dibagi dengan R,
+\begin{equation*}
+    H(j\omega)=\frac{j\,\omega L/R}{1+j\,\omega L/R}
+\end{equation*}
+Untuk besarnya
+\begin{equation*}
+    |H(\omega)|=\frac{\omega L}{\sqrt{R^2+(\omega L)^2}}=\frac{\omega L/R}{\sqrt{1+(\omega L/R)^2}}
+\end{equation*}
+dan fasenya,
+\begin{equation*}
+     \phi(\omega) = 90^\circ - \arctan{\left(\frac{\omega L}{R}\right)}
+\end{equation*}
+untuk mendapatkan frekuensi cut-off, kita masukkan nilai $|H| = 1/\sqrt{2}$, 
+\begin{align*}
+    \frac{\omega L}{\sqrt{R^2+(\omega L)^2}} &= \frac{1}{\sqrt{2}} \\
+    \frac{(\omega L)^2}{R^2 + (\omega L)^2} &= \frac{1}{2} \\
+    2(\omega L)^2 &= R^2 +_ (\omega L)^2 \\
+    (\omega L)^2 &= R^2 
+\end{align*}
+dengan hanya mengambil akar positif maka akan mendapatkan
+\begin{equation*}
+    \omega = \frac{R}{L} \implies f_c = \frac{R}{2 \pi L}
+\end{equation*}
+
+
+    \itembf{Diagram Bode menggunakan skala logaritmik untuk sumbu frekuensi dan skala desibel (dB)
+untuk sumbu gain. Jelaskan keuntungan dan alasan teknis di balik penggunaan kedua skala
+tersebut dalam menganalisis kinerja sebuah filter!}\n
+Kurva respons berubah menjadi potongan garis lurus, Kurva total diperoleh dengna penjumlahan grafis, dan orde serta frekuensi sudut dapat dibaca langsung dari grafik, yaitu titik patahnya dan kemiringannya. 
+
+    \itembf{Apa perbedaan utama yang paling signifikan, terutama terkait dengan ketajaman transisi (roll-
+off) dan potensi adanya resonant peak pada rangkaian filter pasif?}\n
+Pada orde 1, Untuk $f\gg f_c$, $|H|\approx f_c/f$, sehingga turun 20 dB tiap kenaikan frekuensi 10 kali. Lutut kurva di sekitar $f_c$ sangat landai: di $f_c$ masih $71\%$, di $2f_c$ masih $45\%$.
+Pada orde 2, Untuk $f\gg f_0$, $|H|\approx(f_0/f)^2$, sehingga turun 40 dB/dekade. Kecuraman asimtotik ini tidak bergantung pada $Q$. $Q$ hanya mengubah bentuk di sekitar $f_0$, yaitu seberapa tajam lutut dan seberapa besar puncaknya.
+Alhasil, filter orde 2 menolak frekuensi di stopband jauh lebih kuat. Pada $f=10f_0$ redamannya sekitar -40 dB, sedangkan orde 1 hanya -20 dB.
+
+Resonant peak terjadi karena disebabkan oleh ple kompleks konjugat, yang hanya muncul ketika ada dua jenis elemen penyimpan energi berbeda, induktor dan kapasitor yang saling bertukar energi. 
+
+\itembf{Desainlah rangkaian band pass filter dan band stop filter dengan menggunakan rangkaian RLC
+dan sertakan grafik respons frekuensi terhadap Gain-Fase. Kerjakan secara berkelompok di
+software Proteus dan kumpulkan saat praktikum. Ingat, tiap kelompok tidak boleh sama!}\n
+\begin{figure}
+    \centering
+    \includegraphics*[width=0.8\linewidth]{Grafik_band_filter.png}
+\end{figure}
+\end{enumerate}
+\end{document}

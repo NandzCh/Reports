@@ -1,0 +1,576 @@
+%======Setup=====================
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[numbers]{natbib}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{tabularx}
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+
+\newcommand{\n}{\newline}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+\captionsetup[figure]{justification=centering}
+\captionsetup{font=footnotesize}
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Rangkaian Filter Pasif (E10){\_}5001251011{\_}(1 - 5){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Rangkaian Filter Pasif (E10)\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
+    , \IEEEauthorblockN{Bintang Desem Berlianam}% delete this line if not needed
+    , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+    Rangkaian Filter Pasif bertujuan untuk Rangkaian Filter Pasif merupakan percobaan yang
+bertujuan memahami prinsip kerja berbagai jenis filter pasif,
+menganalisis karakteristik HPF, LPF, BPF, dan BSF berbasis
+RC, serta membandingkan frekuensi cut-off hasil pengukuran
+dengan teori melalui diagram Bode. Prinsip kerja filter pasif
+bergantung pada reaktansi komponen yang berubah terhadap
+frekuensi sehingga sinyal tertentu dilewatkan, sementara
+lainnya dilemahkan sesuai konfigurasi rangkaiannya. Metodologi dilakukan dengan merangkai LPF dan HPF pada Project Board dan diukur respon tegangan untuk berbagai frekuensi tegangan dan untuk BPF dilakukan dengan mensimulasikannya dalam software Proteus dan dianalisis responsnya. Hasil pengamatan menunjukkan adanya ketidaksesuaian pada LPF dan HPF dan kesesuaian pada BPF. Perbandingan nilai frekuensi cut-off dapat teoritis dan hasil pengukuran tidak dapat terlihat pada rangkaian LPF dan HPF namun dapat terlihat pada rangkaian BPF. Secara umum, diagram Bode memberikan
+gambaran yang jelas mengenai perubahan gain terhadap
+frekuensi sehingga karakteristik masing-masing filter dapat
+dianalisis dengan baik, terutama pada BPF. Kesimpulannya, studi ini berhasil
+menunjukkan bahwa rangkaian RC mampu bekerja sebagai
+filter pasif yang efektif dalam memisahkan spektrum frekuensi,
+serta hubungan antara teori dan hasil eksperimen
+menunjukkan konsistensi yang baik.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Diagram Bode, Filter, Frekuensi, dan Reaktansi 
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge P} EMROSESAN sinyal dalam kehidupan sehari-hari sangat bergantung pada rangkaian filter pasif, mulai dari sistem audio dan perangkat komunikasi hingga sensor elektronik, yang memerlukan pemilihan frekuensi tertentu untuk memastikan sinyal yang diterima tetap jernih dan akurat. Untuk memahami fungsi-fungsi ini, kita perlu memahami dan menganalisis prinsip kerja berbagai jenis rangkaian filter pasif sehingga kita dapat memahami bagaimana komponen sederhana seperti resistor dan kapasitor dapat memengaruhi spektrum frekuensi.
+Filter high-pass (HPF) dalam rangkaian RC,
+misalnya, digunakan dalam perangkat audio untuk
+menghilangkan suara frekuensi rendah, sehingga karakteristik dan cara kerjanya perlu
+dianalisis secara mendalam. Demikian pula, filter low-pass (LPF) banyak digunakan dalam sistem antarmuka sensor untuk menekan gangguan frekuensi tinggi, sehingga analisis terhadap karakteristik dan cara kerjanya sangat penting. Selain itu, filter band-pass (BPF) dalam rangkaian RC juga berperan dalam berbagai aplikasi seperti komunikasi radio dan nirkabel, sehingga karakteristik serta mekanisme kerjanya perlu dipelajari secara mendalam.
+Dalam praktiknya, frekuensi batas dari hasil pengukuran sering kali dibandingkan dengan nilai teoretisnya untuk memastikan keakuratan dan keabsahan rancangan rangkaian.
+
+
+Rangkaian filter pasif merupakan rangkaian yang
+memanfaatkan komponen pasif seperti resistor, kapasitor,
+dan induktor untuk mengatur atau memodifikasi spektrum
+frekuensi sinyal tanpa memerlukan sumber penguat
+eksternal. Dalam berbagai aplikasi elektronika, rangkaian ini
+bekerja dengan cara melemahkan beberapa komponen
+frekuensi tertentu sekaligus mempertahankan komponen lain
+sehingga hanya sinyal yang diinginkan yang dapat
+diteruskan. Penggunaan filter pasif banyak ditemukan pada
+sistem audio, komunikasi, sensor, hingga perangkat
+instrumentasi yang membutuhkan kestabilan sinyal dan
+reduksi noise. Prinsip dasarnya terletak pada reaktansi
+frekuensi-dependen dari kapasitor dan induktor yang berubah
+terhadap frekuensi sehingga rangkaian dapat memilah sinyal
+secara alami. Selain itu, filter pasif dikenal memiliki
+keunggulan berupa kestabilan, ketiadaan distorsi aktif, serta
+kemampuan beroperasi tanpa suplai daya tambahan yang
+membuatnya lebih efisien dan sederhana untuk diterapkan.
+Meskipun demikian, filter pasif memiliki keterbatasan seperti
+tidak dapat memberikan penguatan sinyal dan cenderung
+memiliki ukuran yang lebih besar jika bekerja pada frekuensi
+rendah\cite{alexander2021fundamentals, dorfIntroductionElectricCircuits2010}.
+
+
+Filter pasif terdiri dari kombinasi komponen pasif seperti
+resistor, kapasitor, dan induktor yang digunakan untuk
+mengolah sinyal berdasarkan frekuensinya tanpa
+memerlukan penguat aktif, sehingga sangat efisien dan stabil
+dalam berbagai aplikasi elektronika. Low Pass Filter (LPF)
+pada rangkaian pasif berfungsi melewatkan frekuensi rendah
+sambil meredam frekuensi tinggi, sehingga banyak
+digunakan dalam sensor, sistem audio, dan peredaman noise.
+High Pass Filter (HPF) bekerja secara kebalikan dengan
+melewatkan frekuensi tinggi dan menolak komponen
+frekuensi rendah, yang bermanfaat dalam penghilangan DC
+offset atau penajaman sinyal. Band Pass Filter (BPF)
+mengizinkan hanya rentang tertentu frekuensi untuk
+melewati rangkaian, sehingga sering diterapkan pada radio,
+sistem komunikasi, dan pemrosesan audio. Sementara itu,
+Band Stop Filter (BSF) atau notch filter bertugas meredam
+suatu rentang frekuensi tertentu yang tidak diinginkan,
+misalnya untuk menghilangkan dengung 50/60 Hz pada
+perangkat audio. Keempat jenis filter ini menunjukkan
+bagaimana rangkaian pasif mampu memanipulasi sinyal
+berdasarkan karakteristik reaktansi komponen sehingga
+menghasilkan respon frekuensi yang berbeda. Selain itu,
+karakteristik masing-masing filter dapat dianalisis melalui
+diagram Bode untuk memahami perilaku sinyal terhadap
+perubahan frekuensi secara menyeluruh\cite{horowitzArtElectronics2015,alexander2021fundamentals}.
+
+
+Frekuensi cut-off merupakan batas frekuensi penting pada
+rangkaian filter pasif yang menentukan titik transisi antara
+daerah sinyal yang dilewatkan dan yang dilemahkan,
+sehingga sangat berperan dalam pengolahan sinyal pada
+berbagai perangkat elektronik. Dalam rangkaian RC atau RL,
+frekuensi cut-off muncul akibat perubahan reaktansi terhadap
+frekuensi sehingga tegangan output berada pada nilai sekitar
+0,707 dari amplitudo maksimum atau turun sebesar -3 dB.
+Pada Low Pass Filter (LPF), frekuensi cut-off menandai batas
+atas frekuensi yang masih dapat dilewatkan dengan baik
+sebelum sinyal mengalami atenuasi signifikan. Sebaliknya,
+pada High Pass Filter (HPF), frekuensi cut-off menentukan
+batas bawah frekuensi yang dapat melewati rangkaian secara
+efektif setelah komponen rendah diredam. Dalam Band Pass
+Filter (BPF), terdapat dua frekuensi cut-off yang membentuk
+lebar pita (bandwidth) sehingga hanya rentang tertentu
+frekuensi yang diterima. Sementara itu, Band Stop Filter
+(BSF) menggunakan dua frekuensi cut-off untuk
+mendefinisikan rentang frekuensi yang harus dilemahkan.
+Penentuan frekuensi cut-off tidak hanya penting secara
+teoretis, tetapi juga harus dibandingkan dengan hasil
+pengukuran praktis untuk memastikan akurasi dan performa
+filter\cite{dorfIntroductionElectricCircuits2010}.
+
+Bandwidth dan quality factor (Q-factor) merupakan dua
+parameter penting dalam rangkaian filter pasif karena
+keduanya menentukan seberapa selektif suatu filter dalam
+melewatkan atau meredam rentang frekuensi tertentu.
+Bandwidth menggambarkan lebar pita frekuensi yang
+dilewatkan oleh filter, khususnya pada Band Pass Filter
+(BPF) dan Band Stop Filter (BSF), yaitu selisih antara
+frekuensi cut-off atas dan bawah yang menunjukkan rentang
+kerja efektif filter. Semakin kecil bandwidth-nya, semakin
+selektif filter tersebut dalam memilih sinyal yang diinginkan,
+dan hal ini sangat penting pada rangkaian komunikasi yang
+membutuhkan pemisahan kanal frekuensi. Sementara itu,
+quality factor menunjukkan tingkat ketajaman atau
+selektivitas filter terhadap frekuensi pusatnya; nilai Q yang
+tinggi menunjukkan filter sangat selektif dan hanya
+melewatkan frekuensi yang sangat dekat dengan frekuensi
+pusat. Pada rangkaian pasif RC atau RLC, nilai Q dipengaruhi
+oleh rasio antara frekuensi pusat dan bandwidth, sehingga
+perubahan komponen pasif akan langsung memengaruhi
+performa filter. Pemahaman tentang bandwidth dan Q-factor
+sangat diperlukan untuk menentukan apakah filter memiliki
+respon frekuensi yang lebar, moderat, atau sangat sempit
+sesuai kebutuhan aplikasi. Selain itu, analisis kedua
+parameter ini sering divalidasi melalui diagram Bode untuk
+melihat ketajaman puncak respon frekuensi secara visual\cite{alexander2021fundamentals}.
+
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+
+Praktikum ini menggunakan alat dan bahan berupa 2 buah multimeter digital sebagai alat ukur utama, \textit{Function Generator} sebagai sumber tegangan AC, 
+osiloskop sebagai alat ukur fungsi tegangan, dan beberapa komponen elektronik pasif seperti resistor 10 k$\Omega$ sebagai hambatan utama, sebuah kapasitor 10 nF sebagai objek praktikum, kabel jumper sebagai penghubung, dan \textit{Project Board} sebagai tempat merakit rangkaian dan terakhir Laptop yang terinstall Proteus untuk simulasi Rangkaian Band Pass Filter dan Band Stop Filter.
+
+
+\subsection{\textit{Skema Alat}}
+Skema alat yang digunakan pada praktikum ini ada dua
+yaitu skema alat pada rangkaian high pass filter dan low pass filter dan rangkaian band pass filter yang dapat
+dilihat pada gambar \ref{fig:skema1} dan pada lampiran gambar \ref{fig:skema2}. Untuk Rangkaian yang menggunakan software Proteus terdapat pada Lampiran, gambar \ref{fig:simulasi}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{Skema_E10_1.jpeg}
+    \caption{Skema Alat Praktikum Rangkaian Filter Pasif 1}
+    \label{fig:skema1}
+
+\end{figure}
+
+\subsection{\textit{Langkah Kerja}}
+
+Praktikum ini dimulai dengan alat-alat disiapkan dan diatur sesuai dengan kebutuhan praktikum. Kemudian, rangkaian RC low pass filter dirakit pada \textit{Project Board} sesuai dengan skema yang tersedia. 
+\textit{Function Generator} diatur frekuensinya mulai dari 25 Hz hingga 5 kHz dan tegangan masuk ($V_{in}$) diukur menggunakan multimeter digital. Tegangan keluar ($V_{out}$) juga diukur menggunakan multimeter digital.
+Data pengukuran dicatat pada tabel dan dilakukan analisis untuk menentukan nilai Gain ($|H(\omega)|$). Hal yang sama dilakukan untk rangkaian RC high pass filter, dengan frekuensi yang sama. Data pengukuran dicatat pada tabel dan dilakukan analisis untuk menentukan nilai Gain ($|H(\omega)|$).
+Selanjutnya, rangkaian RC high pass filter diihubungkan pada osiloskop untuk diamati bentuk gelombang sinyal keluarannya. Untuk Rangkaian Band Pass Filter dan Band Stop Filter disimulasikan dalam Softwate Proteus. 
+
+\subsection{\textit{Diagram Alir}}
+Berdasarkan langkah kerja yang telah dijelaskan, dapat
+dibuat diagram alir untuk masing-masing rangkaian serta
+dapat dilihat pada bagian lampiran, gambar \ref{fig:dalir1} dan gambar \ref{fig:dalir2}.
+
+
+\subsection{\textit{Persamaan yang Digunakan}}
+Praktikum ini menggunakan beberapa persamaan-persamaan untuk menganalisis data yang diperoleh dari pengukuran.
+Persamaan-persamaan tersebut berupa persamaan untuk menghitung frekuensi cuf-off ($f_c$),
+\begin{equation}
+    \label{eq:fc}
+    f_c = \frac{1}{2\pi RC}
+\end{equation}
+dan persamaan untuk menghitung nilai Gain ($|H(\omega)|$) pada masing-masing rangkaian filter,
+\begin{equation}
+    \label{eq:gain}
+    \text{Gain}(\text{dB}) = 20 \log_{10}\left(\frac{V_{out}}{V_{in}}\right) 
+\end{equation}
+Hasil dari perhitungan ini selanjutnya digunakan untuk membuat grafik Bode dari masing-masing rangkaian filter.
+
+
+\section{HASIL DAN PEMBAHASAN}
+\subsection{\textit{Analisis Data}}
+Setelah dilakukan pengukuran, berikut adalah tabel hasil pengukuran tegangan masuk ($V_{in}$) dan tegangan keluar ($V_{out}$) pada rangkaian RC low pass filter dan RC high pass filter.
+
+\begin{table}
+    \setlength{\tabcolsep}{26pt}
+    \centering
+    \caption{Tabel Hasil Pengukuran Tengangan Masuk dan Tengangan Keluar Rangkaian RC Low Pass Filter}
+    \label{tab:lowpass}
+    \begin{tabular}{ccc}
+        \hline \hline
+        \textbf{Frekuensi} & \textbf{$V_{in}$} & \textbf{$V_{out}$} \\
+        (Hz) & (mV) & (mV) \\
+        \hline
+        25 & 22,2 & 22,2 \\
+        50 & 25,6 & 25,5 \\
+        100 & 26,4 & 26,2 \\
+        250 & 28,1 & 27,9 \\
+        500 & 29,5 & 29,2 \\
+        1000 & 33,5 & 33,6 \\
+        2000 & 30,2 & 30 \\
+        3000 & 39,1 & 38,6 \\
+        4000 & 37,6 & 37,4 \\
+        5000 & 40,8 & 40,6 \\
+        \hline \hline 
+    \end{tabular}
+\end{table}
+
+\subsection{\textit{Analisis Perhitungan}}
+Data yang telah diperoleh dari pengukuran kemudian diananlisis untuk menentukan nilai frekuensi cut-off ($f_c$) dan nilai Gain ($|H(\omega)|$) pada masing-masing rangkaian filter.
+Pertama-tama dilakukan perhitungan nilai frekuensi cut-off ($f_c$) dengan persamaan \ref{eq:fc}. Dengan nilai resistor $R = 10 k\Omega$ dan kapasitor $C = 10 nF$,
+\begin{align*}
+    f_c &= \frac{1}{2\pi RC} \\
+    &= \frac{1}{2\pi (10000)(10 \times 10^{-9})} \\
+    &= 1591,55 Hz \approx 1,59 kHz
+\end{align*}
+Kemudian, nilai Gain dihitung dengan persamaan \ref{eq:gain} untuk masing-masing frekuensi yang diukur. 
+Sebagai contoh, untuk frekuensi 1000 Hz pada rangkaian RC low pass filter, nilai Gain dihitung sebagai berikut:
+\begin{align*}
+    \text{Gain}(\text{dB}) &= 20 \log_{10}\left(\frac{V_{out}}{V_{in}}\right) \\
+    &= 20 \log_{10}\left(\frac{33,6}{33,5}\right) \\
+    &= 20 \log_{10}(1,00299) \\
+    &\approx 0,026 \,\text{dB}
+\end{align*} 
+Perhitungan ini dilakukan untuk semua frekuensi yang diukur pada kedua rangkaian filter, dan hasilnya dicatat untuk digunakan dalam pembuatan grafik Bode.
+Untuk tabel hasil perhitungan nilai Gain selengkapnya dapat dilihat pada Lampiran.
+
+Selanjutnya, untuk mencari nilai 
+
+\subsection{\textit{Grafik}}
+Hasil dari perhitungan kemudian dibuatkan sebuah grafik yang tertera pada Lampiran di gambar \ref{fig:graph_lpf}, gambar \ref{fig:graph_hpf}, dan gambar \ref{fig:graph_lpf_hpf}. Pada tiap gambar dapat terlihat bahwa data yang didapatkan memiliki akurasi yang kurang, di mana untuk low pass filter memiliki grafik hampir horizontal pada kisaran -0,15 dB,
+sementara untuk high pass filter memiliki nilai fluktuatif dan stabil pada -25 dB. Saat keduanya digabungkan seperti pada gambar \ref{fig:graph_lpf_hpf}, terjadi perbedaan signifikan antara kedua nilai, dan untuk penyebabnya akan dijelaskan pada bagian pembahasan.
+
+
+\subsection{Pembahasan}
+Pada percobaan rangkaian filter pasif ini, tujuan utama
+adalah memahami bagaimana LPF, HPF, BPF, dan BSF
+merespons perubahan frekuensi serta bagaimana karakteristik
+sinyal dapat berubah akibat komponen pasif yang digunakan.
+Praktikum ini dilakukan dengan merangkai filter berbasis RC
+dan melakukan pengukuran tegangan output pada berbagai
+frekuensi input. Percobaan ini dilakukan dengan alat-alat disiapkan dan diatur sesuai dengan kebutuhan praktikum. Kemudian, rangkaian RC low pass filter dirakit pada \textit{Project Board} sesuai dengan skema yang tersedia. 
+\textit{Function Generator} diatur frekuensinya mulai dari 25 Hz hingga 5 kHz dan tegangan masuk ($V_{in}$) diukur menggunakan multimeter digital. Tegangan keluar ($V_{out}$) juga diukur menggunakan multimeter digital.
+Data pengukuran dicatat pada tabel dan dilakukan analisis untuk menentukan nilai Gain. Hal yang sama dilakukan untk rangkaian RC high pass filter, dengan frekuensi yang sama. Data pengukuran dicatat pada tabel dan dilakukan analisis untuk menentukan nilai Gain.
+Selanjutnya, rangkaian RC high pass filter diihubungkan pada osiloskop untuk diamati bentuk gelombang sinyal keluarannya. 
+Untuk Rangkaian Band Pass Filter dan Band Stop Filter disimulasikan dalam Softwate Proteus.
+
+Prinsip kerja filter pasif bergantung pada sifat frekuensi
+dari resistor, kapasitor, dan induktor yang memberikan
+respon berbeda terhadap sinyal input. Dalam rangkaian LPF,
+sinyal frekuensi rendah dilewatkan karena impedansi
+kapasitor meningkat pada frekuensi rendah, sehingga output
+tetap besar. Sebaliknya, dalam HPF, kapasitor memiliki
+impedansi rendah pada frekuensi tinggi sehingga sinyal tinggi
+dapat melewati rangkaian dengan lebih mudah. Pada BPF,
+kombinasi komponen digunakan untuk hanya melewatkan
+rentang frekuensi tertentu di antara dua frekuensi cut-off.
+Untuk BSF, rangkaian dirancang agar frekuensi pada rentang
+tertentu dilemahkan sementara frekuensi lain tetap
+dilewatkan. Prinsip kerja semua filter ditentukan oleh besar
+reaktansi yang berubah mengikuti frekuensi input. Ketika
+frekuensi naik, reaktansi kapasitor turun, sedangkan reaktansi induktor meningkat, sehingga terjadi seleksi frekuensi alami.
+Kunci utama prinsip kerja filter adalah hubungan antara
+frekuensi dan impedansi komponen reaktif. Kondisi inilah
+yang memungkinkan filter untuk menyaring sinyal secara
+pasif tanpa memerlukan sumber daya tambahan.
+
+Gejala fisis pada filter pasif dapat diamati melalui
+perubahan amplitudo sinyal pada berbagai frekuensi input.
+Pada LPF, gejala fisis terlihat dari menurunnya tegangan
+output ketika frekuensi dinaikkan, menunjukkan bahwa
+komponen frekuensi tinggi mengalami atenuasi. Pada HPF
+terjadi fenomena sebaliknya, di mana tegangan output naik
+seiring meningkatnya frekuensi input. Dalam LPF maupun
+HPF, pola perubahan tegangan tersebut menunjukkan respon
+transisi yang terjadi pada frekuensi cut-off. Pada BPF, gejala
+fisis ditandai dengan munculnya puncak respon di sekitar
+frekuensi tengah, yaitu ketika rangkaian berada pada kondisi
+paling resonan. Untuk BSF, gejala fisis tampak melalui
+penurunan drastis tegangan pada rentang frekuensi tertentu,
+yang menandakan adanya penolakan frekuensi. Semua
+fenomena ini menunjukkan adanya interaksi antara
+komponen pasif dan sinyal AC yang menghasilkan seleksi
+frekuensi. Perubahan tegangan yang tercatat secara langsung
+mencerminkan sifat fisik komponen pasif terhadap sinyal
+sinusoidal. Fenomena tersebut membuktikan bahwa filter
+pasif bekerja melalui perubahan impedansi yang dipengaruhi
+frekuensi.
+
+Hasil dari pengukuran LPF menunjukkan bahwa nilai Gain stabil seiring peningkatan frekuensi, dimulai dari -0,039 dB pada 150 Hz hingga -0,042 dB pada 5 kHz. Hal ini tidak sesuai dengan teori, yang di mana seharusnya seiring peningkatan frekuensi, terjadi penurunan nilai Gain. 
+Pengukuran HPF menunjukkan nilai Gain yang fluktuatif dari -16,47 dB pada 25 Hz hingga -24,21 dB pada 5 kHz. Hal ini juga tidak sesuai dengan teori, yang di mana seharusnya nilai Gain naik seiring peningkatan frekuensi dan mulai stabil setelah nilai frekuensi cut-off.
+Frekuensi cut-off secara teoritis dihitung berdasarkan nilai komponen rangkaian, dan hasilnya dibandingkan pada diagram bode. Berdasarkan perhitungan, didapatkan frekuensi cut-off pada 1,59 kHz, namun karena grafik yang tidak sesuai dengan teori, maka perbandingan nilainya tidak akan terlalu terlihat.
+
+Pada simulasi Band Pass Filter dan Band Stop Filter, data menunjukkan bahwa \textit{Middle Frequency} yang merupakan puncak nilai Gain pada BPF dan titik terendah nilai Gain pada BSP memiliki nilai yang sama dengan frekuensi cut-off, yaitu pada 1,59 kHz.
+Hal ini
+membuktikan bahwa rangkaian bekerja sesuai teori di mana
+puncak resonansi terjadi pada frekuensi tengah tersebut. Pada
+BSF, middle frequency adalah frekuensi di mana hilangnya
+kekuatan sinyal atau intensitas gelombang saat melewati
+suatu medium atau jarak paling besar terjadi. Grafik
+menunjukkan bahwa BSF menghasilkan penurunan
+signifikan amplitudo pada frekuensi sekitar middle frequency
+yang dihitung. Perhitungan middle frequency juga
+memperlihatkan konsistensi dengan area penolakan sinyal
+pada grafik Bode. Perbandingan antara teori dan simulasi
+menegaskan keakuratan model RC yang digunakan. Middle
+frequency ini menjadi parameter penting dalam memastikan
+fungsi selektif filter bekerja dengan baik.
+
+Orde pada filter pasif menunjukkan jumlah elemen reaktif
+dalam rangkaian, seperti kapasitor atau induktor. Filter orde
+pertama hanya menggunakan satu komponen reaktif dan
+memiliki roll-off yang lebih landai. Filter orde kedua
+memiliki dua komponen reaktif sehingga transisinya dari
+passband ke stopband lebih tajam. Hal ini membuat filter orde
+kedua lebih selektif dalam membedakan frekuensi yang
+diinginkan dan yang tidak diinginkan. Roll-off filter orde
+kedua lebih besar sehingga kemampuan menekan frekuensi
+tidak diinginkan menjadi lebih efektif. Filter RLC sebagai
+contoh, memiliki respon yang jauh lebih presisi dibanding
+filter RC sederhana. Dengan karakteristik tersebut, filter orde
+kedua lebih unggul dalam aplikasi yang memerlukan
+pemisahan sinyal yang lebih detail. Selain itu, filter orde
+kedua memiliki kualitas resonansi yang lebih kuat. Kondisi
+ini membuat filter orde kedua lebih banyak digunakan dalam
+desain perangkat komunikasi dan instrumentasi.
+
+Faktor yang terjadi pada praktikum ini muncul akibat toleransi komponen pasif yang kurang ideal. Nilai resistor dan kapasitor memiliki nilai toleransi yang dapat menyebabkan nilai Gain bergeser dari nilai teoritis. Selain itu, kondisi rangkaian yang mengalami impedansi tambahan dari kabel penghubung juga dapat memengaruhi nilai pengukuran. Sinyal keluaran audio generator juga dapat
+mengalami variasi amplitudo sehingga memengaruhi
+perhitungan gain. Perubahan suhu lingkungan dapat
+mengubah karakteristik resistansi maupun kapasitansi.
+Frekuensi generator yang tidak sepenuhnya stabil dapat
+menyebabkan hasil pengukuran sedikit bergeser. Pengukuran
+tegangan RMS yang dilakukan multimeter juga memiliki
+batas akurasi tertentu. Selain itu, bentuk gelombang tidak
+selalu sinus murni sehingga berpengaruh pada pembacaan
+keluaran. Simulasi Proteus pun dapat memberikan hasil ideal
+yang berbeda sedikit dari pengukuran nyata. Keseluruhan
+faktor tersebut dapat menyebabkan perbedaan antara data
+eksperimen dan teori.
+
+
+\section{KESIMPULAN}
+
+Kesimpulan dari praktikum Rangkaian Filter Pasif ini yaitu:
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}
+    \item Rangkaian Filter Pasif bekerja berdasarkan sifat reaktansi komponen pasif yang berubah sesuai dengan frekuensi yang diterima. Hal ini menyebabkan setiap jenis filter dapat melewatkan frekuensi tertentu dan meredam frekuensi tertentu.
+    \item Hasil pengukuran pada rangkaian LPF menunjukkan ketidaksesuaian antara nilai pengukuran dan nilai teoritis. Hal ini dapat dipengaruhi faktor error yang telah dijelaskan dalam pembahasan.
+    \item Hasil pengukuran pada rangkaian HPF juga menunjukkan ketidaksesuaian antara nilai pengukuran dan nilai teoritis. Hal ini juga dapat dipengaruhi faktor error yang telah dijelaskan dalam pembahasan.
+    \item Hasil simulasi rangkaian BPF menunjukkan bahwa rangkaian ini hanya melewatkan rentang frekuensi tertentu dan puncaknya terjadi pada Middle Frequency yaitu pada 1,59 kHz.
+    \item Perbandingan antara hasil pengukuran dan perhitungan teoritis menunjukkan ketidaksesuaian. Perbedaan ini dapat disebabkan oleh faktor error pada komponen maupun alat ukur sehingga terjadi perbedaan yang cukup signifikan.
+    \item Diagaram Bode yang dihasilkan tidak menunjukkan pola roll-off. Hasil ini tidak sesuai dengan grafik yang seharusnya muncul secara teoritis. 
+\end{enumerate}
+
+
+\vspace*{1em}
+\newpage
+\section*{LAMPIRAN}
+
+ %========================= TABEL =====================
+ \begin{table}[H]
+    \setlength{\tabcolsep}{26pt}
+    \centering
+    \caption{Tabel Hasil Pengukuran Tengangan Masuk dan Tengangan Keluar Rangkaian RC High Pass Filter}
+    \label{tab:highpass}
+    \begin{tabular}{ccc}
+        \hline \hline
+        \textbf{Frekuensi} & \textbf{$V_{in}$} & \textbf{$V_{out}$} \\
+        (Hz) & (mV) & (mV) \\
+        \hline
+        25 & 2 & 0,3 \\
+        50 & 3,2 & 0,2 \\
+        100 & 3,5 & 0,2  \\
+        250 & 14,1 & 0,8 \\
+        500 & 10,3 & 0,5 \\
+        1000 & 10,5 & 0,6 \\
+        2000 & 10 & 0,5 \\
+        3000 & 11,8 & 0,7 \\
+        4000 & 12 & 0,7 \\
+        5000 & 13 & 0,8 \\
+        \hline \hline 
+    \end{tabular}
+\end{table}
+
+ \begin{table}[H]
+    \setlength{\tabcolsep}{17pt}
+    \centering
+    \caption{Tabel Hasil Perhitungan Nilai Gain Rangkaian RC Low Pass Filter}
+    \label{tab:perhitungan_lowpass}
+    \begin{tabular}{cccc}
+        \hline \hline
+        \textbf{Frekuensi} & \textbf{$V_{in}$} & \textbf{$V_{out}$} & \textbf{Gain} \\
+        (Hz) & (mV) & (mV) & (dB) \\
+        \hline
+         25 & 22,2 & 22,1 & -0,039\\
+        50 & 25,6 & 25,5 & -0,034\\
+        100 & 26,4 & 26,2 & -0,066\\
+        250 & 28,1 & 27,9 & -0,062\\
+        500 & 29,5 & 29,2 & -0,088\\
+        1000 & 33,5 & 33,6 & 0,025\\
+        2000 & 30,2 & 30 & -0,057\\
+        3000 & 39,1 & 38,6 & -0,11\\
+        4000 & 37,6 & 37,4 & -0,046\\
+        5000 & 40,8 & 40,6 & -0,042\\
+        \hline \hline 
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \setlength{\tabcolsep}{17pt}
+    \centering
+    \caption{Tabel Hasil Perhitungan Nilai Gain Rangkaian RC High Pass Filter}
+    \label{tab:perhitungan_highpass}
+    \begin{tabular}{cccc}
+        \hline \hline
+        \textbf{Frekuensi} & \textbf{$V_{in}$} & \textbf{$V_{out}$} & \textbf{Gain} \\
+        (Hz) & (mV) & (mV) & (dB) \\
+        \hline
+        25 & 2 & 0,3 & -16,47  \\
+        50 & 3,2 & 0,2 & -24,08 \\
+        100 & 3,5 & 0,2 & -21,33  \\
+        250 & 14,1 & 0,8 & -24,92\\
+        500 & 10,3 & 0,5 & -26,27\\
+        1000 & 10,5 & 0,6 & -24,86\\
+        2000 & 10 & 0,5 & -26,02\\
+        3000 & 11,8 & 0,7 & -24,53\\
+        4000 & 12 & 0,7 & -24,68\\
+        5000 & 13 & 0,8 & -24,21\\
+        \hline \hline 
+    \end{tabular}
+\end{table}
+
+%=============== FIGURE ================
+
+\begin{figure}[H]
+    \centering
+    \includegraphics*[width=.5\textwidth]{Skema_E10_2.jpeg}
+    \caption{Skema Alat Praktikum Rangkaian Filter Pasif 2}
+    \label{fig:skema2}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Dalir_E10_1.jpeg}
+    \caption{Diagram Alir Praktikum Rangkaian Filter Pasif}
+    \label{fig:dalir1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Dalir_E10_2.jpeg}
+    \caption{Diagram Alir Praktikum Rangkaian Filter Pasif 2}
+    \label{fig:dalir2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{output.png}
+    \caption{Grafik Nilai Gain Terhadap Frekuensi pada Low Pass Filter}
+    \label{fig:graph_lpf}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{output2.png}
+    \caption{Grafik Nilai Gain Terhadap Frekuensi pada High Pass Filter}
+    \label{fig:graph_hpf}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{output3.png}
+    \caption{Grafik Gabungan Nilai Gain Terhadap Frekuensi pada Low Pass Filter dan High Pass Filter}
+    \label{fig:graph_lpf_hpf}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Simulasi_E10.png}
+    \caption{Simulasi Proteus Pada Rangkaian Band Pass Filter dan Band Stop Filter}
+    \label{fig:simulasi}
+\end{figure}
+
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+.
+
+\bibliography{bibliography}
+\bibliographystyle{unsrtnat}
+
+\newpage
+
+\end{document}

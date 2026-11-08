@@ -7,6 +7,7 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
 \usepackage{graphicx}
+\usepackage[numbers]{natbib}
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{geometry}
@@ -49,7 +50,7 @@
     bottom=1.78cm,
 }
 % The paper headers
-\markboth{Karakteristik Dioda (E5){\_}5001251011{\_}(1 – ?){\_}Kelompok 5}%
+\markboth{Karakteristik Dioda (E5){\_}5001251011{\_}(1 - 5){\_}Kelompok 5}%
 {Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
@@ -62,7 +63,7 @@
 
 \author{%%%% author names
     \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
-    , \IEEEauthorblockN{Nama Asisten Laboratorium}% delete this line if not needed
+    , \IEEEauthorblockN{Pradhipa Anggara Kusuma}% delete this line if not needed
     , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
     % duplicate the line above as many times as needed to list all authors
     \\%%%% author affiliations
@@ -75,19 +76,33 @@
 
 \maketitle
 \begin{abstract}
-berisi judul percobaan, tujuan percobaan, metodologi singkat (berisi prinsip percobaan dan variasi yang digunakan), hasil yang didapatkan dan ringkasan kesimpulan. Minimal 200 kata dan maksimal 300 kata, beserta 3-5 kata kunci urut abjad.
+Karakteristik Dioda bertujuan untuk memahami sifat semikonduktor dan aplikasinya pada dioda, memahami prinsip kerja dioda, memahami mode operasi dioda sebagai forward bias dan reverse bias, dan membuktikan mode operasi dioda sebagai penyearah arus. Karakteristik tegangan-arus diperoleh dengan menaikkan tegangan sumber DC secara bertahap dan mencatat arus menggunakan multimeter digital, sedangkan keluaran rangkaian penyearah diamati menggunakan osiloskop dengan masukan AC berfrekuensi $50\,Hz$ dan amplitudo $5\,V$. Hasil pengukuran menunjukkan bahwa pada \textit{forward bias} arus mulai mengalir pada tegangan $0.6\,V$ dan meningkat secara linear setelahnya hingga mencapai $411\,mA$ pada $5\,V$. Pada \textit{reverse bias}, arus mulai terukur pada tegangan $3.2\,V$ dan meningkat secara eksponensial, yang diinterpretasikan sebagai batas \textit{breakdown voltage}. Rangkaian penyearah menghasilkan sinyal keluaran sinusoidal yang hanya berada pada polaritas positif. Hasil ini sesuai dengan prinsip bahwa dioda mengalirkan arus saat \textit{forward bias} dan menghambatnya saat \textit{reverse bias}.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Tuliskan 4 atau 5 buah kata kunci atau frasa menurut urutan alfabet dipisahkan dengan tanda koma.
+Dioda, Forward Bias, Reverse Bias, Penyearah Arus.
 \end{IEEEkeywords}
 
 \section{PENDAHULUAN}
 \noindent
-\raisebox{-1.5ex}{\Huge P} ARAGRAF pertama berisi latar belakang yang mendasari adanya praktikum dan dihubungkan ke tujuan dilakukannya praktikum.
-Paragraf kedua dan seterusnya membahas tentang dasar teori yang mendasari prinsip kerja praktikum. Jangan lupa untuk memberikan sitasi dengan format IEEE untuk dasar teori yang dikutip dari sumber referensi. Sumber yang dicantumkan pada bagian pendahuluan dapat berasal dari sumber yang valid seperti literatur textbook, jurnal/paper dengan sumber yang jelas. Minimal 5 sumber referensi, bebas indo atau luar.
+\raisebox{-1.5ex}{\Huge D}IODA merupakan salah satu komponen penting dalam elektronika. Komponen ini salah satu pengaplikasian semikonduktor dengan dua terminal yang memungkinkan arus listrik mengalir hanya ke satu arah (\textit{forward bias}) sekaligus menghalangi arus pada arah sebaliknya (\textit{reverse bias}) oleh karena itu, dioda sering disebut sebagai penyearah. Dioda dapat diibaratkan sebagai katup satu arah dalam suatu sistem elektronik. Karena hampir semua perangkat elektronik memerlukan arus searah (DC), dioda banyak digunakan untuk menyearahkan arus bolak-balik (AC) menjadi DC.
 
+Semikonduktor merupakan sebuah komponen yang memiliki tingkat konduktivitas listrik yang dapat berubah sesuai dengan perlakuan terhadap material tersebut. Hal ini erat kaitannya dengan teori pita energi.
+Berdasarkan teori pita energi, bahan dibedakan menurut celah energi (\textit{Band Gap}) antara pita valensi dan pita konduksi. Semikonduktor memiliki celah energi antara material konduktor dan isolator yang sangat bergantung pada suhu dan \textit{doping}. \textit{Doping} sendiri merupakan metode untuk menambahkan materi pengotor yang berfungsi untuk menambahkan elektron atau hole pada material semikonduktor murni. \textit{Doping} sendiri memiliki dua tipe, yaitu tipe-n dan tipe-p.
+Masing-masing dari tipe ini membawa antara elektron atau hole yang berperan penting dalam terjadinya pergerakan muatan sehingga terjadi arus yang mengalir\cite{neamenSemiconductorPhysicsDevices2012}, \cite{yuFundamentalsSemiconductorsPhysics2010}.
 
+Dioda adalah komponen elektronik dua terminal yang pada dasarnya terbuat dari sambungan PN, yaitu pertemuan semikonduktor tipe-p (pembawa mayoritas berupa hole) dengan semikonduktor tipe-n (pembawa mayoritas berupa elektron) dalam satu kristal, biasanya silikon. Terminal di sisi p disebut anoda dan terminal di sisi n disebut katoda. Fungsi utamanya adalah mengalirkan arus dengan mudah pada satu arah dan menghambatnya pada arah sebaliknya, sehingga sering disebut komponen penyearah. 
+Sifat ini muncul dari apa yang terjadi di sekitar sambungan. Begitu kedua jenis semikonduktor bertemu, elektron berdifusi dari sisi-n ke sisi-p dan hole berdifusi ke arah sebaliknya karena adanya perbedaan konsentrasi. Pembawa yang berpindah itu meninggalkan ion donor positif di sisi-n dan ion akseptor negatif di sisi-p, yang tidak dapat bergerak. Wilayah ini disebut daerah deplesi karena hampir tidak memiliki pembawa bebas. Muatan ion-ion tersebut membentuk medan listrik internal yang melawan difusi lebih lanjut, hingga tercapai kesetimbangan antara arus difusi dan arus drift. Beda potensial yang terbentuk, disebut potensial bawaan, bernilai sekitar 0,6 sampai 0,8 V pada silikon \cite{yuFundamentalsSemiconductorsPhysics2010}, \cite{dorfIntroductionElectricCircuits2010}, \cite{hayt_kemmerly_2019}.
+
+Forward bias (bias maju) adalah kondisi ketika tegangan luar dipasang pada sambungan PN dengan polaritas yang searah dengan arah konduksi dioda, yaitu terminal positif sumber dihubungkan ke sisi p (anoda) dan terminal negatif ke sisi n (katoda). Pada kondisi ini sambungan PN yang tadinya berada dalam kesetimbangan akan bergeser, dan dioda mulai mengalirkan arus.
+Didalam dioda, terdapat daerah deplesi dengan medan listrik internal dan potensial bawaan $V_0$ (sekitar 0,6 sampai 0,8 V pada silikon) yang menghalangi pembawa mayoritas menyeberang. Tegangan maju V yang diberikan bekerja berlawanan dengan potensial bawaan tersebut, sehingga tinggi penghalang efektif turun menjadi $V_0 - V$. Akibatnya daerah deplesi menyempit, medan listrik internal melemah, dan keseimbangan antara arus difusi dan arus drift terganggu, arus difusi pembawa mayoritas menjadi jauh lebih dominan daripada arus drift. Elektron dari sisi-n mengalir ke sisi-p, sedangkan hole dari sisi-p mengalir ke sisi-n.
+Pembawa yang menyeberang itu menjadi pembawa minoritas di sisi seberang (elektron di daerah p, hole di daerah n), peristiwa yang disebut injeksi pembawa minoritas. Konsentrasi pembawa minoritas di tepi daerah deplesi naik secara eksponensial terhadap tegangan, sebanding dengan $\exp(V/V_T)$. Pembawa tersebut kemudian berdifusi menjauhi sambungan sambil berekombinasi dengan pembawa mayoritas, sementara sumber luar terus memasok pembawa mayoritas baru melalui kontak logam. Dengan demikian arus total yang mengalir kontinu, terdiri dari arus difusi pembawa minoritas dekat sambungan dan arus drift pembawa mayoritas di bagian yang jauh dari sambungan. Inilah sebabnya arus dioda mengikuti persamaan Shockley,
+yang naik secara eksponensial pada bias maju\cite{neamenSemiconductorPhysicsDevices2012}, \cite{dorfIntroductionElectricCircuits2010}, \cite{alexander2021fundamentals}.
+
+Reverse bias (bias mundur) adalah kondisi ketika tegangan luar dipasang pada sambungan PN dengan polaritas yang berlawanan dengan arah konduksi dioda, yaitu terminal negatif sumber dihubungkan ke sisi p (anoda) dan terminal positif ke sisi n (katoda). Pada kondisi ini dioda pada dasarnya menghambat arus, hanya ada arus yang sangat kecil yang mengalir.
+Tegangan mundur $V_R$ bekerja searah dengan potensial bawaan $V_0$, sehingga tinggi penghalang efektif naik menjadi $V_0 + V_R$. Elektron di sisi-n tertarik menjauhi sambungan menuju terminal positif, sedangkan hole di sisi-p tertarik menjauhi sambungan menuju terminal negatif. Akibatnya ion donor dan akseptor yang tak bergerak di tepi sambungan semakin terbuka, daerah deplesi melebar, dan medan listrik internal menguat. Penghalang yang lebih tinggi ini membuat hampir tidak ada pembawa mayoritas yang mampu menyeberang, sehingga arus difusi menurun drastis.
+
+Dioda rectifier (dioda penyearah) adalah dioda sambungan PN yang dirancang khusus untuk mengubah arus bolak-balik (AC) menjadi arus searah (DC) dengan memanfaatkan sifat konduksi satu arahnya. Berbeda dengan dioda sinyal yang dioptimalkan untuk kecepatan dan arus kecil, dioda penyearah dibuat untuk menangani arus maju yang besar (dari ratusan mA hingga ratusan ampere) dan tegangan mundur yang tinggi (puluhan hingga ribuan volt). Karena itu sambungan dan kemasannya lebih besar agar mampu membuang panas, dan kecepatan switching-nya umumnya bukan prioritas\cite{alexander2021fundamentals}.
 
 \section{METODOLOGI PENELITIAN}
 
@@ -100,64 +115,76 @@ Selanjutnya, \textit{Project Board} sebagai tempat untuk memasangkan komponen el
 
 \subsection{\textit{Skema Alat}}
 
-Skema alat pada praktikum ini ...
+Skema alat yang digunakan pada praktikum ini dapat
+dilihat pada bagian lampiran gambar \ref{fig:skema1}, gambar \ref{fig:skema2}, dan gambar \ref{fig:skema3}.
 
 \subsection{\textit{Langkah Kerja}}
 
-Praktikum ini dimulai dengan alat dan bahan disiapkan terlebih dahulu. Kemudian rangkaian \textit{Forward Bias} dirangkai pada \textit{Project Board} sesuai skema pada gambar \ref{...}.
+Praktikum ini dimulai dengan alat dan bahan disiapkan terlebih dahulu. Kemudian rangkaian \textit{Forward Bias} dirangkai pada \textit{Project Board} sesuai skema.
 Tegangan sumber dinaikkan secara bertahap dari $0\,V$ hingga $5\,V$, dengan kenaikan $0.2\,V$ setiap langkah.
 Nilai arus yang muncul pada Multimeter dipantau dan dicatat dan kemudian dianalisis untuk dibuat kurva karakteristik I-V dari dioda tersebut.
-Selanjutnya, rangkaian \textit{Reverse Bias} dirangkai pada \textit{Project Board} sesuai pada skema gambar \ref{...}. Hal yang sama dilakukan pada rangkaian ini dengan perbedaan pada titik akhir tegangan pada $15\,V$.
+Selanjutnya, rangkaian \textit{Reverse Bias} dirangkai pada \textit{Project Board} sesuai pada skema. Hal yang sama dilakukan pada rangkaian ini dengan perbedaan pada titik akhir tegangan pada $15\,V$.
 Nilai arus yang muncul pada Multimeter dipantau dan dicatat kemudian dilakukan analisa dan dibuat kurva karakteristik I-V dari dioda tersebut.
-Terakhir, rangkaian Penyearah Arus dirangkai pada \textit{Project Board} sesuai dengan skema pada gambar \ref{...}. \textit{Function Generator} diatur pada frekuensi $50\,hz$ dengan amplitudo tegangan AC pada $5\,V$. Bentuk sinyal yang keluar pada osiloskop diamati dan disimpan serta dilakukan analisis secara kualitatif.
+Terakhir, rangkaian Penyearah Arus dirangkai pada \textit{Project Board} sesuai dengan skema. \textit{Function Generator} diatur pada frekuensi $50\,hz$ dengan amplitudo tegangan AC pada $5\,V$. Bentuk sinyal yang keluar pada osiloskop diamati dan disimpan serta dilakukan analisis secara kualitatif.
 
 
 \subsection{\textit{Diagram Alir}}
 
-Diagram alir dari praktikum ini diberikan pada lampiran pada gambar \ref{...}
+Diagram alir dari praktikum ini diberikan pada lampiran pada gambar \ref{fig:dalir1}, gambar \ref{fig:dalir2}, dan gambar \ref{fig:dalir3}
 
 \section{HASIL DAN PEMBAHASAN}
 \subsection{\textit{Analisis Data}}
 
 Berikut ini adalah hasil dari pengukuran dari dioda, tabel dari pengukuran arus saat \textit{Forward Bias} ada pada \ref{tab:reverse} dan untuk \textit{Reverse Bias} ada pada \ref{tab:reverse}
 
-\subsection{\textit{Analisis Perhitungan}}
-Dalam bagian perhitungan ini, dilakukan penentuan nilai yang akan dihitung dengan menggunakan satu sampel data sebagai dasar perhitungan. Setelah itu, dilakukan perhitungan galat eror atau standar deviasi jika diperlukan untuk mengukur tingkat kesalahan atau penyimpangan dalam data yang diperoleh.
 
 \subsection{\textit{Grafik}}
-Berikut ini adalah grafik 
+Berikut ini adalah grafik Tegangan-arus pada saat \textit{Forward Bias} dan \textit{Reverse Bias} terdapat pada gambar \ref{fig:graphs} dan hasil dari pengukuran pada rangkaian penyearah pada gambar \ref{fig:oscilloscope}.
 \begin{figure}
     \centering
     \includegraphics*[width=1\linewidth]{Grafik_Dioda.jpeg}
     \caption{Grafik Tegangan-Arus pada dioda pada \textit{Forward Bias} dann \textit{Reverse Bias}}
+    \label{fig:graphs}
 
 \end{figure}
 
+
 \subsection{Pembahasan}
 
-Pembahasan ini akan berisikan beberapa paragraf yang mencakup bagian-bagian sebagai berikut. Jelaskan judul praktikum, dan tujuan dilakukannya praktikum serta metodologi singkat praktikum, dalam hal ini sertakan juga prinsip kerja utama (dasar teori)yang digunakan untuk mendasari praktikum ini.
+Praktikum Karakteristik Dioda bertujuan untuk memahami sifat semikonduktor dan aplikasinya pada dioda, memahami prinsip kerja dioda, memahami mode operasi dioda sebagai \textit{Forward Bias} dan \textit{Reverse Bias}, dan membuktikan mode operasi dioda sebagai penyearah gelombang pada rangkaian dioda \textit{bridge}.
+Rangkaian \textit{Forward Bias}, \textit{Reverse Bias}, dan Penyearah dirangkai sesuai skema. Untuk rangkaian \textit{Forward Bias} dan \textit{Reverse Bias}, arus diukur menggunakan Multimeter digital kemudian dicatat dan dibuat kurva Tegangan-arus sesuai gambar \ref{fig:graphs}. Untuk rangkaian penyearah diukur dengan osiloskop kemudian dipantau bentuk fungsi yang keluar pada osiloskop seperti pada gambar \ref{fig:oscilloscope}.
+Prinsip kerja dari praktikum ini adalah dengan memanfaatkan sifat dari dioda yang menyearahkan arus sehingga memblokir arus yang datang berlawanan meskipun dalam batasan tertentu. \textit{Forward Bias} dimanfaatkan dengan cara menghubungkan sumber tegangan pada anoda dan \textit{Reverse Bias} juga dimanfaatkan dengan cara menghubungkan sumber tegangan pada katoda, dan penyearah menggunakan kedua mode operasi tersebut dan mengaplikasikannya untuk menyearahkan tegangan AC.
 
-Jelaskan secara kualitatif data yang kamu dapatkan dengan variasi yang diberikan. Jangan hanya disebutkan, tapi dijelaskan data yang kamu miliki itu seperti apa.
+Data hasil pengukuran menunjukkan bahwa pada rangkaian \textit{Forward Bias}, arus mulai mengalir pada saat tegangan $0.6\,V$ dan meningkat secara linear setelahnya.
+Pada rangkaian \textit{Reverse Bias}, arus mulai mengalir pada tegangan $3.2\,V$ dan meningkat secara eksponensial setelahnya. 
+Pada rangkaian penyearah arus, layar pada osiloskop menunjukkan sebuah grafik sinusoidal namun nilainya hanya pada ordinat positif saja.
+Dioda bekerja dengan cara memisahkan bagian positif dan negatif oleh Zona Deplesi. Saat mode operasi \textit{Forward Bias}, zona deplesi ini akan mengecil sehingga arus akan dapat mengalir melalui dioda jika tegangan lebih tinggi dari tegangan yang dibutuhkan.
+Saat mode operasi \textit{Reverse Bias}, zona deplesi semakin melebar sehingga arus tidak akan bisa melalui dioda kecuali saat memasuki \textit{Breakdown Voltage}. Hal ini lah yang menentukan ada tidaknya arus yang dapat memlalui dioda.
 
-Jelakan dan intrepertasikan grafik yang kalian dapatkan sesuai dengan grafik yang ada pada bagian sebelumnya. Jelaskan juga nilai yang parameter-parameter yang kamu dapatkan pada grafik pada bagian sebelumnya.
+Pada percobaan kali ini, data menunjukkan bahwa tegangan yang dibutuhkan untuk arus dapat melewati dioda setidaknya harus mencapai $0.6\,V$ pada \textit{Forward Bias}, dan pada \textit{Reverse Bias} tegangan yang dibutuhkan agar arus dapat mengalir adalah $3.2\,V$ yang mengindikasikan bahwa nilai tersebut adalah batas \textit{breakdown voltage}. 
+Sementara itu, untuk rangkaian arus penyearah bekerja dengan menggabungkan \textit{Forward Bias} dan \textit{Reverse Bias} untuk tegangan AC. 
+Saat tegangan input AC berada pada siklus positif, dioda mengalami \textit{forward bias}, sehingga dioda bertindak sebagai sakelar tertutup dan mengalirkan arus ke beban. Sebaliknya, saat siklus negatif, dioda mengalami \textit{reverse bias} sehingga dioda bertindak sebagai sakelar terbuka, dan menghentikan aliran arus. Hasilnya, sinyal output yang keluar dari dioda selalu memiliki polaritas tunggal (DC), meskipun nilainya masih bergelombang (\textit{ripple}).
 
-Jawablah pertanyaan-pertanyaan pada Post-lab secara implisit dan terstruktur berupa paragraf-paragraf pada bagian pembahasan (kalau bisa yang nyambung yah, jangan tiba-tiba loncat pembahasan). Tidak perlu menjawab ulang pertanyaan post lab yang telah dijawab pada bagian sebelumnya.
-
-Pembahasan minimal 1 halaman. Dan jauh lebih baik kalau pembahasan juga disertakan sitasi dari pernyataan yang mendukung statement yang kalian tulis.
+Sumber error yang paling umum adalah burden voltage amperemeter. Amperemeter memiliki hambatan dalam yang menimbulkan jatuh tegangan (beberapa mV hingga ratusan mV pada range kecil), sehingga tegangan yang sebenarnya jatuh pada dioda lebih kecil daripada yang dikira. Voltmeter yang memiliki hambatan dalam sekitar 10 M$\Omega$ juga menarik arus yang ikut terbaca. Pada bias maju hal ini tidak terlalu berpengaruh, tetapi pada bias mundur arus bocor dioda bisa sebanding dengan arus voltmeter. Karena itu, pada bias maju voltmeter sebaiknya dipasang langsung di terminal dioda dengan amperemeter di luarnya, sedangkan pada bias mundur susunannya dibalik, yaitu amperemeter langsung seri dengan dioda. Selain itu, akurasi dan resolusi multimeter (spesifikasinya berbentuk $\pm$($\%$ pembacaan + digit)) menyebabkan error relatif membesar bila pembacaan berada di bawah range, offset nol pada range µA atau nA bisa mendominasi, dan toleransi resistor pembatas langsung masuk ke perhitungan bila arus dihitung dari $I = V_R/R$. Riak, drift, dan batas arus pada catu daya, serta hambatan kontak pada kabel dan breadboard, juga menggeser hasil ukur.
+Suhu merupakan salah satu penyumbang error terbesar. Arus jenuh balik $I_s$ naik sekitar dua kali lipat setiap kenaikan pada silikon, sedangkan tegangan maju turun pada arus tetap. Dioda juga memanas sendiri pada arus besar (self-heating), sehingga pembacaan bergeser seiring waktu. Pada arus besar, hambatan seri ($r_s$) membuat kurva I-V menyimpang dari bentuk eksponensial, dan bila data dipaksa mengikuti persamaan Shockley, nilai faktor idealitas n dan $I_s$ yang diperoleh menjadi bias. Nilai n sendiri tidak konstan mendekati 2 pada arus kecil akibat arus rekombinasi di daerah deplesi, dan berubah lagi pada arus besar akibat injeksi tinggi. Arus bocor yang terukur pada bias mundur pun biasanya lebih besar daripada $I_s$ ideal karena arus generasi di daerah deplesi dan kebocoran permukaan, serta naik sedikit seiring tegangan. Ditambah lagi, dua dioda bertipe sama dapat memiliki karakteristik berbeda, sehingga satu sampel tidak mewakili tipenya.
+Pada bias mundur, arus yang sangat kecil membuat pengukuran rentan terhadap gangguan eksternal. Kebocoran lewat breadboard, kabel, kotoran, atau kelembapan dapat setara dengan arus yang ingin diukur. Dioda berkemasan kaca atau transparan juga menghasilkan arus foto yang terbaca sebagai arus bocor. Interferensi 50 Hz dari jala-jala menambah noise sehingga perlu kabel pendek atau shielding, dan pembacaan harus menunggu hingga kapasitansi sambungan selesai terisi agar nilainya stabil. Pada dioda Zener, arus di daerah lutut sangat sensitif terhadap tegangan dan suhu, dan disipasi daya selama pengukuran dapat menggeser Vz. Pada rangkaian penyearah dengan kapasitor filter, arus dioda berupa pulsa sempit, sehingga multimeter yang bukan true RMS atau yang responsnya terbatas dapat salah baca secara sistematis osiloskop dengan resistor shunt lebih tepat dipakai.
 
 \section{KESIMPULAN}
 
-Berisi poin-poin yang menyatakan jawaban dari tujuan praktikum.
+Kesimpulan dari praktikum Karakteristik Dioda ini yaitu:
 \renewcommand{\labelenumi}{\theenumi.}
 \begin{enumerate}
-    \item Poin-poin wajib dituliskan dengan angka (1, 2, 3, …, dan seterusnya).
-    
-    \item Kesimpulan tidak boleh ditulis “telah dipahami”, tapi harus dijelaskan sebagai kesimpulan.
+    \item Semikonduktor memiliki sifat konduktivitas listrik yang dapat diubah sesuai dengan perlakuan pada materialnya, dan hal ini dipakai dalam sistem sambungan PN dalam dioda.
+    \item Prinsip kerja dioda adalah dengan memisahkan bagian positif dan negatif oleh zona deplesi, dan zona ini akan membesar atau mengecil tergantung dimana sumber tegangan terhubung pada dioda (katoda atau anoda).
+    \item Mode operasi forward bias terjadi ketika tegangan luar dipasang pada sambungan PN dengan polaritas yang searah, menyebabkan zona deplesi mengecil dan arus dapat mengalir melalui dioda.
+    \item Mode operasi reverse bias terjadi ketika tegangan luar dipasang pada sambungan PN dengan polaritas yang berlawanan, menyebabkan zona deplesi membesar dan arus tidak dapat melewati dioda.
+    \item Rangkaian penyearah arus dioda adalah rangkaian khusus yang mengubah arus bolak-balik (AC) menjadi arus searah DC dengan memanfaatkan mode operasi Forward bias dan Reverse bias pada dioda tersebut.
 
 \end{enumerate}
 
 
 \vspace*{1em}
+\newpage
 \section*{LAMPIRAN}
 
  %========================= TABEL =====================
@@ -191,7 +218,7 @@ Berisi poin-poin yang menyatakan jawaban dari tujuan praktikum.
 \begin{table}[h!]
     \setlength{\tabcolsep}{14pt}
     \centering
-    \caption{Tabel hasil pengukura \textit{Reverse Bias}}
+    \caption{Tabel hasil pengukuran \textit{Reverse Bias}}
     \label{tab:reverse}
     \begin{tabular}{cc|cc}
         \hline\hline
@@ -216,29 +243,67 @@ Berisi poin-poin yang menyatakan jawaban dari tujuan praktikum.
     \end{tabular}
 
 \end{table}
- 
+ %===================== Figure =======================
 
+ \begin{figure}[h!]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Skema_E5_1.jpeg}
+    \caption{Skema Alat 1}
+    \label{fig:skema1}
+ \end{figure}
+
+
+ \begin{figure}[h!]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Skema_E5_2.jpeg}
+    \caption{Skema Alat 2}
+    \label{fig:skema2}
+ \end{figure}
+
+
+ \begin{figure}[h!]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Skema_E5_3.jpeg}
+    \caption{Skema Alat 3}
+    \label{fig:skema3}
+ \end{figure}
+
+
+ \begin{figure}[h!]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Dalir_E5_1.jpeg}
+    \caption{Diagram Alir 1}
+    \label{fig:dalir1}
+ \end{figure}
+
+ \begin{figure}[h!]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Dalir_E5_2.jpeg}
+    \caption{Diagram Alir 2}
+    \label{fig:dalir2}
+ \end{figure}
+
+ \begin{figure}[h!]
+    \centering
+    \includegraphics*[width=0.9 \linewidth]{Dalir_E5_3.jpeg}
+    \caption{Diagram Alir 3}
+    \label{fig:dalir3}
+ \end{figure}
+
+ \begin{figure}
+    \centering
+    \includegraphics*[width=1\linewidth]{Grafik_E5.jpeg}
+    \caption{Hasil pengukuran fungsi rangkaian penyearah}
+    \label{fig:oscilloscope}
+\end{figure}
+
+\newpage
 \section*{UCAPAN TERIMAKASIH}
-Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Arraya Luthvia Rahmayadi sebagai Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
 .
 
-\begin{thebibliography}{00}
-
-\bibitem{b1} M. H. Loke, \textit{Electrical Imaging Surveys for Environmental and Engineering Studies}. A practical guide to 2-D and 3-D surveys. Penang, Malaysia: Loke, 1999.
-
-\bibitem{b2} W. M. Telford, L. P. Geldart, and R. E. Sheriff, \textit{Applied Geophysics}, 2nd ed. Cambridge, UK: Cambridge University Press, 1990.
-
-\bibitem{b3} J. M. Reynolds, \textit{An Introduction to Applied and Environmental Geophysics}, 2nd ed. Chichester, West Sussex, UK: John Wiley \& Sons, 2011.
-
-\bibitem{b4} D. S. Parasnis, \textit{Principles of Applied Geophysics}, 5th ed. London, UK: Chapman and Hall, 1997.
-
-\bibitem{b5} G. R. Keller and A. W. Ibrahim, "Geophysical Methods in Geology," in \textit{Encyclopedia of Physical Science and Technology}, 3rd ed., R. A. Meyers, Ed. New York, NY, USA: Academic Press, 2003, pp. 523-541.
-
-\bibitem{b6} A. Samouëlian, I. Cousin, A. Tabbagh, A. Bruand, and G. Richard, "Electrical resistivity survey in soil science: a review," \textit{Soil and Tillage Research}, vol. 83, no. 2, pp. 173-193, Sep. 2005.
-
-\bibitem{b7} H. M. Al-Shukri and A. I. Al-Sudani, "Application of 1D inversion of Schlumberger sounding data to delineate groundwater aquifers," \textit{Journal of Applied Geophysics}, vol. 128, pp. 78-85, May 2016.
-
-\end{thebibliography}
+\bibliography{bibliography}
+\bibliographystyle{unsrtnat}
 
 \newpage
 

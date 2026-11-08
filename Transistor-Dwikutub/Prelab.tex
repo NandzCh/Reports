@@ -1,0 +1,104 @@
+\documentclass{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{array}
+\usepackage{circuitikz}
+\usepackage{siunitx}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\newcommand{\n}{\newline}
+\newcommand{\italic}{\textit}
+\newcommand{\itembf}{\item \textbf}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+
+
+\title{\textbf{Prelab: Transistor Dwikutub (E6)}}
+\author{Ananda Akbar Choiruna \\ 5001251011 \\ Departemen Fisika, Insitut Teknologi Sepuluh Nopember}
+\date{4 November 2026}
+\begin{document}
+\maketitle
+\begin{enumerate}
+   \itembf{Jelaskan prinsip kerja semikonduktor yang mendasari transistor dwikutub!}\n
+   Silikon murni (intrinsik) memiliki pembawa muatan yang sedikit pada suhu ruang. Konduktivitasnya diatur melalui doping, yaitu penambahan atom pengotor ke dalam kristal silikon. Doping dengan atom pentavalen (misalnya fosfor) menghasilkan semikonduktor tipe-N, sedangkan doping dengan atom trivalen (misalnya boron) menghasilkan semikonduktor tipe-P. Transistor dwikutub terdiri dari tiga lapisan semikonduktor: emitor, basis, dan kolektor. Prinsip kerja transistor dwikutub didasarkan pada pengendalian aliran arus antara emitor dan kolektor melalui basis. Ketika arus kecil mengalir ke basis, ia memungkinkan arus yang lebih besar mengalir dari emitor ke kolektor, sehingga transistor dapat berfungsi sebagai penguat atau saklar.
+
+   \itembf{Sebutkan dan jelaskan daerah karakteristik pada transistor dwikutub!}\n
+   Karakteristik BJT (konfigurasi emitor bersama) disajikan dalam dua kurva, Karakteristik masukan ($I_B$ terhadap $V_{BE}$) dan karakteristik keluaran ($I_C$ terhadap $V_{CE}$). Daerah karakteristik pada transistor dwikutub meliputi:
+    Karakteristik masukan ($I_B$ terhadap $V_{BE}$): mirip kurva dioda maju, dengan $V_{BE}\approx0{,}7\ \text{V}$ untuk silikon. 
+    Karakteristik keluaran ($I_C$ terhadap $V_{CE}$ dengan $I_B$ sebagai parameter): memuat tiga daerah kerja, yaitu cut-off, aktif, dan saturasi (dibahas pada nomor 7).
+    Selain itu ada daerah breakdown ketika $V_{CE}$ melampaui $BV_{CEO}$.
+
+    \itembf{Jelaskan hubungan prinsip kerja transistor dwikutub dan transistor diode!}\n
+    BJT dapat dimodelkan secara kualitatif sebagai dua dioda yang saling berhadapan (back-to-back) dengan satu terminal bersama di basis. Dioda pertama menghubungkan emitor ke basis, sedangkan dioda kedua menghubungkan basis ke kolektor. Ketika arus kecil mengalir ke basis, dioda pertama menjadi forward-biased, memungkinkan arus yang lebih besar mengalir dari emitor ke kolektor melalui dioda kedua. Dengan demikian, prinsip kerja transistor dwikutub dapat dipahami sebagai pengendalian aliran arus melalui dua dioda yang saling berinteraksi.
+
+    \itembf{Jelaskan perbedaan terminal basis, kolektor, dan emitor serta mekanismenya pada
+    transistor PNP dan NPN! Sertakan gambar yang menunjukkan daerah tersebut!}\n
+    Emitter adalah terminal dengan doping tinggi yang berfungsi sebagai sumber pembawa muatan. 
+    Basis adalah terminal dengan doping rendah yang berfungsi sebagai perantara antara emitor dan kolektor.
+    Kolektor adalah temrinal dengan doping sedang yang berfungsi sebagai pengumpul pembawa muatan.
+    Pada transistor NPN, arus mengalir dari emitor (N) ke kolektor (N) melalui basis (P), sedangkan pada transistor PNP, arus mengalir dari kolektor (P) ke emitor (P) melalui basis (N). 
+    Mekanisme ini melibatkan injeksi pembawa muatan dari emitor ke basis, di mana sebagian besar pembawa muatan ini kemudian diteruskan ke kolektor.
+    \begin{figure}[H]
+        \centering
+        \includegraphics*[width=0.6\textwidth]{transistor-type.png}
+    \end{figure}
+
+    \itembf{Jelaskan mekanisme daerah operasi tersebut pada transistor NPN dan PNP!}\n
+    Daerah operaso transistor dwikutub meliputi cut-off, aktif, dan saturasi. Pada daerah cut-off, baik junction emitor-basis maupun junction kolektor-basis berada dalam kondisi reverse-biased, sehingga arus kolektor ($I_C$) hampir nol.
+    Pada daerah aktif, junction emitor-basis berada dalam kondisi forward-biased, sedangkan junction kolektor-basis berada dalam kondisi reverse-biased, sehingga arus kolektor ($I_C$) mengalir dan transistor dapat berfungsi sebagai penguat.
+    Pada daerah saturasi, baik junction emitor-basis maupun junction kolektor-basis berada dalam kondisi forward-biased, sehingga arus kolektor ($I_C$) mencapai nilai maksimum dan transistor berfungsi sebagai saklar tertutup. Mekanisme in berlaku pada kedua jenis transistor, yaitu NPN dan PNP, dengan arah arus yang berbeda sesuai dengan polaritas masing-masing.
+
+    \itembf{Jelaskan konsep transistor sebagai penguat dan saklar!}\n
+    Transistor dapat berfungsi sebagai penguat ketika berada dalam daerah aktif dan sebagai saklar ketika berada dalam daerah cut-off atau saturasi.
+    Sebagai penguat, transistor mengendalikan arus kolektor ($I_C$) yang lebih besar dengan arus basis ($I_B$) yang lebih kecil, sehingga menghasilkan penguatan arus.
+    Sebagai saklar, transistor dapat mengalirkan arus penuh dari emitor ke kolektor ketika berada dalam daerah saturasi (saklar tertutup) dan menghentikan aliran arus ketika berada dalam daerah cut-off (saklar terbuka). Mekanisme ini memungkinkan transistor digunakan dalam berbagai aplikasi elektronik, termasuk penguat sinyal dan pengendali daya.
+
+    \itembf{Jelaskan pengertian daerah operasi yaitu daerah aktif, cut-off, dan saturasi!}\n
+    Daerah operasi transistor dwikutub meliputi:
+    \begin{itemize}
+        \item \textbf{Daerah Cut-off:} Pada daerah ini, baik junction emitor-basis maupun junction kolektor-basis berada dalam kondisi reverse-biased, sehingga arus kolektor ($I_C$) hampir nol.
+        \item \textbf{Daerah Aktif:} junction emitor-basis berada dalam kondisi forward-biased, sedangkan junction kolektor-basis berada dalam kondisi reverse-biased, sehingga arus kolektor ($I_C$) mengalir dan transistor dapat berfungsi sebagai penguat.
+        \item \textbf{Daerah Saturasi:} Pada daerah ini, baik junction emitor-basis maupun junction kolektor-basis berada dalam kondisi forward-biased, sehingga arus kolektor ($I_C$) mencapai nilai maksimum dan transistor berfungsi sebagai saklar tertutup.
+    \end{itemize}
+
+    \itembf{Carilah datasheet BC547 dan 2N3906, serta analisis daerah operasi salah satu kurva
+karakteristik dari grafik yang Anda ambil!}\n
+\begin{figure}[H]
+    \centering
+    \includegraphics*[width=0.5\textwidth]{Screenshot_2026-11-04_11-06-56.png}
+\end{figure}
+Daerah cut-off. Pada $I_B=0$, $I_C\approx I_{CEO}$ (nanoampere), sehingga kurva berimpit dengan sumbu $V_{CE}$. Pada garis beban, titik ini berada di $V_{CE}=V_{CC}=10\ \text{V}$ dan $I_C\approx0$.
+Daerah aktif. Kurva hampir mendatar. Pada $I_B=30\ \mu\text{A}$ terbaca $I_C\approx6\ \text{mA}$, sehingga $\beta=I_C/I_B\approx200$. Nilai ini berada dalam kelompok B BC547, yang menurut datasheet memiliki $h_{FE}$ 200-450.
+Perbandingan dengan 2N3906 (PNP). Bentuk kurvanya sama, tetapi seluruh tegangan dan arah arus dibalik ($V_{EC}$, $I_C$ keluar dari kolektor). Menurut datasheet, $V_{CEO}$ = 40 V, $h_{FE}$ minimum 100 dengan maksimum 300 pada $I_C=10$ mA, dan $V_{CE(sat)}$ maksimum 0,25 V pada $I_C=10$ mA, $I_B=1$ mA. Perhatikan bahwa 2N3906 diuji pada rasio $I_C/I_B=10$ (forced beta), sedangkan BC547 pada rasio 20. Karena itu, nilai $V_{CE(sat)}$ keduanya tidak dibandingkan secara langsung.
+
+    \itembf{Analisis daerah-daerah operasi pada transistor tersebut!}\n
+    Daerah cut-off. Pada $I_B=0$, $I_C\approx I_{CEO}$ (nanoampere), sehingga kurva berimpit dengan sumbu $V_{CE}$. Pada garis beban, titik ini berada di $V_{CE}=V_{CC}=10\ \text{V}$ dan $I_C\approx0$.
+Daerah aktif. Kurva hampir mendatar. Pada $I_B=30\ \mu\text{A}$ terbaca $I_C\approx6\ \text{mA}$, sehingga $\beta=I_C/I_B\approx200$.
+    
+\begin{figure}[H]
+    \centering
+    \includegraphics*[width=0.5\textwidth]{Screenshot_2026-11-04_11-23-07.png}
+\end{figure}
+    \itembf{}
+\end{enumerate}
+\newpage
+\begin{figure}
+    \centering
+    \includegraphics*[width=1 \textwidth]{prelab_E6.jpeg}
+\end{figure}
+\end{document}
