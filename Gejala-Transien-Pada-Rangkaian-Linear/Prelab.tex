@@ -1,0 +1,111 @@
+\documentclass{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{array}
+\usepackage{circuitikz}
+\usepackage{siunitx}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\newcommand{\n}{\newline}
+\newcommand{\italic}{\textit}
+\newcommand{\itembf}{\item \textbf}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+
+
+\title{\textbf{Prelab: Gejala Transien Pada Rangkaian Linear (E7)}}
+\author{Ananda Akbar Choiruna \\ 5001251011 \\ Departemen Fisika, Insitut Teknologi Sepuluh Nopember}
+\date{13 November 2026}
+\begin{document}
+\maketitle
+\begin{enumerate}
+   \itembf{Apa perbedaan utama rangkaian linier dan non-linier}\n
+   Perbedaan mendasarnya adalah berlaku atau tidaknya prinsip superposisi. Suatu rangkaian disebut linier jika responsnya memenuhi sifat aditivitas dan homogenitas, yaitu jika masukan $x_1$ menghasilkan keluaran $y_1$ dan masukan $x_2$ menghasilkan $y_2$, maka masukan $ax_1 + bx_2$ menghasilkan keluaran $ay_1 + by_2$. Konsekuensinya, rangkaian linier tersusun dari komponen yang hubungan arus-tegangannya linier (resistor, kapasitor, induktor dengan nilai konstan, serta sumber bebas dan sumber terkendali linier), dan persamaan rangkaiannya berupa persamaan aljabar atau persamaan diferensial linier berkoefisien konstan. Persamaan seperti ini punya solusi analitik yang sistematis, dan jika masukannya sinusoidal, keluarannya tetap sinusoidal dengan frekuensi yang sama (hanya amplitudo dan fasenya berubah). Rangkaian non-linier memuat komponen yang hubungan $v$-$i$-nya bukan garis lurus, misalnya dioda dengan $I_D = I_S\left(e^{V_D/nV_T}-1\right)$ atau transistor pada daerah kerja tertentu. Pada rangkaian seperti itu superposisi tidak berlaku, respons tidak sebanding dengan masukan, dan frekuensi baru (harmonik) dapat muncul pada keluaran. Karena itu rangkaian non-linier umumnya dianalisis dengan cara grafis (garis beban), model piecewise-linear, atau linierisasi di sekitar titik kerja.
+
+   \itembf{Mengapa digunakan Hukum Tegangan Kirchhoff untuk menganalisis rangkaian linear}\n
+   Hukum tegangan Kirchhoff (KVL) menyatakan bahwa jumlah aljabar tegangan sepanjang loop tertutup sama dengan nol:
+
+$$\sum_k v_k = 0$$
+
+Hukum ini merupakan pernyataan kekekalan energi: muatan yang mengelilingi satu loop penuh tidak boleh memperoleh atau kehilangan energi bersih. Secara lebih mendasar, KVL berasal dari hukum Faraday, $\oint \mathbf{E}\cdot d\mathbf{l} = -\dfrac{d\Phi}{dt}$, dengan asumsi model parameter terkumpul (lumped): dimensi rangkaian jauh lebih kecil daripada panjang gelombang sinyal, dan fluks magnetik yang berubah terkurung di dalam komponen (induktor), bukan di luar loop. Dalam model itu, efek fluks diwakili oleh tegangan induktor $L\,di/dt$, sehingga jumlah tegangan loop tetap nol. KVL dipakai bersama KCL (kekekalan muatan) dan hubungan konstitutif tiap komponen ($v=Ri$, $i=C\,dv/dt$, $v=L\,di/dt$). Pada rangkaian linier, kombinasi ini menghasilkan sistem persamaan linier yang pasti dapat diselesaikan, baik sebagai persamaan aljabar (kondisi tunak) maupun persamaan diferensial linier (kondisi transien). Itulah alasan KVL menjadi alat utama analisis rangkaian linier, termasuk untuk menurunkan persamaan RL, RC, dan RLC seri.
+    \itembf{Hubungan tegangan dan kuat arus pada resistor, kapasitor, dan induktor}\n
+    Pada resistor, tegangan sebanding dengan arus sesaat menurut hukum Ohm, $v = Ri$, sehingga daya sesaatnya $p = vi = i^2R = v^2/R$ selalu tak negatif. Resistor tidak menyimpan energi, melainkan mengubahnya menjadi panas secara tak terbalikkan. Pada kapasitor, arus sebanding dengan laju perubahan tegangan, bukan tegangannya sendiri:
+
+$$i = C\frac{dv}{dt}\qquad\Longleftrightarrow\qquad v(t) = v(0) + \frac{1}{C}\int_0^t i\,d\tau$$
+
+Karena $q = Cv$ dan $i = dq/dt$, kapasitor menyimpan energi dalam medan listrik sebesar $W_C = \tfrac12 Cv^2$. Kapasitor bertindak sebagai rangkaian terbuka bagi arus DC tunak (karena $dv/dt = 0$ berarti $i=0$). Pada induktor, tegangan sebanding dengan laju perubahan arus:
+
+$$v = L\frac{di}{dt}\qquad\Longleftrightarrow\qquad i(t) = i(0) + \frac{1}{L}\int_0^t v\,d\tau$$
+
+Induktor menyimpan energi dalam medan magnet sebesar $W_L = \tfrac12 Li^2$ dan bertindak sebagai hubung singkat bagi arus DC tunak (karena $di/dt=0$ berarti $v=0$). Jadi resistor bersifat disipatif dan “tanpa memori”, sedangkan kapasitor dan induktor bersifat penyimpan energi dan “berinteraksi dengan riwayat” sinyal lewat turunan atau integralnya. Sifat inilah yang menimbulkan persamaan diferensial dan gejala transien.
+
+\itembf{Solusi umum persamaan diferensial orde-1 (RL dan RC) dan orde-2 (RLC seri)}\n
+Rangkaian RL seri. KVL dengan sumber DC $V_s$ yang dipasang pada $t=0$ memberi
+
+$$L\frac{di}{dt} + Ri = V_s \;\Longrightarrow\; \frac{di}{dt} + \frac{R}{L}\,i = \frac{V_s}{L}$$
+
+Persamaan ini diselesaikan dengan menjumlahkan solusi homogen dan solusi partikular. Solusi homogen berasal dari $\dfrac{di_h}{dt} + \dfrac{R}{L}i_h = 0$, dengan coba-coba $i_h = Ae^{st}$ diperoleh $s = -R/L$, sehingga $i_h = Ae^{-Rt/L}$. Solusi partikular untuk masukan konstan adalah $i_p = V_s/R$ (tinggal setel $di/dt=0$). Konstanta $A$ ditentukan oleh kondisi awal $i(0^+) = i(0^-) = I_0$ (arus induktor kontinu), yaitu $A = I_0 - V_s/R$. Maka
+
+$$\boxed{i(t) = \frac{V_s}{R} + \left(I_0 - \frac{V_s}{R}\right)e^{-t/\tau_L},\qquad \tau_L = \frac{L}{R}}$$
+
+Untuk kasus tanpa sumber ($V_s=0$) sisa solusinya hanyalah $i(t) = I_0 e^{-t/\tau_L}$.
+
+Rangkaian RC seri. Dengan $i = C\,dv_C/dt$, KVL memberi
+
+$$RC\frac{dv_C}{dt} + v_C = V_s$$
+
+Persamaan ini berbentuk sama dengan RL (analog satu-satu: $i \leftrightarrow v_C$, $L/R \leftrightarrow RC$, $V_s/R \leftrightarrow V_s$). Solusi homogennya $v_h = Ae^{-t/RC}$, solusi partikularnya $v_p = V_s$, dan kondisi awal $v_C(0^+) = v_C(0^-) = V_0$ (tegangan kapasitor kontinu) memberi
+
+$$\boxed{v_C(t) = V_s + \left(V_0 - V_s\right)e^{-t/\tau_C},\qquad \tau_C = RC}$$
+
+Kedua kasus dapat dirangkum dalam satu pola: $x(t) = x_\infty + \left(x_0 - x_\infty\right)e^{-t/\tau}$, dengan $x_0$ nilai awal, $x_\infty$ nilai akhir, dan $\tau$ konstanta waktu.
+
+Rangkaian RLC seri. Pada loop yang sama, KVL berbunyi $L\,di/dt + Ri + \dfrac1C\int i\,dt = v_s(t)$. Dengan $i = dq/dt$, diperoleh persamaan orde-2 untuk muatan kapasitor:
+
+$$L\frac{d^2q}{dt^2} + R\frac{dq}{dt} + \frac{q}{C} = v_s(t) \;\Longrightarrow\; \frac{d^2q}{dt^2} + 2\alpha\frac{dq}{dt} + \omega_0^2\,q = \frac{v_s}{L}$$
+
+dengan koefisien redaman $\alpha = \dfrac{R}{2L}$ dan frekuensi resonansi alami $\omega_0 = \dfrac{1}{\sqrt{LC}}$. Solusi umumnya adalah $q(t) = q_h(t) + q_p(t)$. Solusi homogen mengikuti persamaan karakteristik
+
+$$s^2 + 2\alpha s + \omega_0^2 = 0 \;\Longrightarrow\; s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$$
+
+Bergantung pada tanda diskriminan $\alpha^2 - \omega_0^2$, ada tiga bentuk solusi homogen:
+
+$$q_h(t)=\begin{cases} A_1e^{s_1t} + A_2e^{s_2t}, & \alpha>\omega_0 \ \text{(overdamped)}\\[4pt] (A_1 + A_2t)\,e^{-\alpha t}, & \alpha=\omega_0 \ \text{(critically damped)}\\[4pt] e^{-\alpha t}\left(B_1\cos\omega_d t + B_2\sin\omega_d t\right),\ \ \omega_d=\sqrt{\omega_0^2-\alpha^2}, & \alpha<\omega_0 \ \text{(underdamped)}\end{cases}$$
+
+Dua konstanta ($A_1,A_2$ atau $B_1,B_2$) ditentukan oleh dua kondisi awal, yaitu $q(0^+)$ dan $\dot q(0^+) = i(0^+)$. Untuk sumber DC, solusi partikularnya adalah $q_p = CV_s$.
+
+\itembf{Konstanta waktu RL dan RC serta makna matematisnya terhadap kondisi transien}\n
+konstanta waktu RL adalah $\tau_L = L/R$ dan konstanta waktu RC adalah $\tau_C = RC$. Keduanya bersatuan detik, sebab $\mathrm{H}/\Omega = \mathrm{s}$ dan $\Omega\cdot\mathrm{F} = \mathrm{s}$. Secara matematis, $\tau$ adalah waktu yang dibutuhkan suku transien $e^{-t/\tau}$ untuk menyusut menjadi $1/e \approx 0{,}368$ dari nilai awalnya. Artinya, pada $t=\tau$ sebuah besaran yang sedang naik menuju nilai akhir sudah menempuh $1 - e^{-1} \approx 63{,}2\%$ dari seluruh perubahannya, dan yang sedang turun tinggal $36{,}8\%$ dari nilai awal. Ada pula tafsir geometris: turunan di $t=0$ adalah $\dfrac{d}{dt}\left[x_\infty + (x_0-x_\infty)e^{-t/\tau}\right]_{t=0} = -\dfrac{x_0-x_\infty}{\tau}$, sehingga garis singgung kurva di $t=0$ memotong nilai akhir $x_\infty$ tepat di $t=\tau$. Setelah $2\tau$, $3\tau$, $4\tau$, dan $5\tau$ suku transien tinggal sekitar $13{,}5\%$, $5\%$, $1{,}8\%$, dan $0{,}67\%$, sehingga secara praktis rangkaian dianggap telah mencapai keadaan tunak setelah sekitar $5\tau$. Semakin besar $\tau$, semakin lambat transien berlangsung. Untuk RC, hal ini berarti $R$ atau $C$ yang lebih besar memperlambat pengisian. Untuk RL, $L$ yang lebih besar atau $R$ yang lebih kecil memperlambat pertumbuhan arus. Dengan demikian, $\tau$ adalah satu bilangan yang merangkum seberapa cepat rangkaian “melupakan” kondisi awalnya dan menyesuaikan diri dengan sumber.
+
+\itembf{Kondisi transien rangkaian RLC berdasarkan solusi umum}\n
+Solusi lengkap RLC adalah jumlah respons alami (transien) dan respons paksa (tunak). Karena $R>0$, bagian alami selalu meluruh sehingga hanya respons paksa yang tersisa saat $t\to\infty$ (untuk sumber DC, $q\to CV_s$ dan $i\to0$). Karakter transiennya ditentukan oleh perbandingan $\alpha$ dan $\omega_0$. Pada kondisi overdamped ($\alpha>\omega_0$, atau $R > 2\sqrt{L/C}$), kedua akar $s_{1,2}$ real dan negatif, sehingga respons berupa jumlah dua eksponensial yang meluruh tanpa osilasi, dengan akar yang lebih kecil besarnya (yang lebih dekat ke nol) menentukan kelambatan akhir. Pada kondisi critically damped ($\alpha=\omega_0$, atau $R = R_{cr} = 2\sqrt{L/C}$), kedua akar real kembar sehingga muncul faktor $te^{-\alpha t}$. Kondisi ini adalah kasus peluruhan tercepat yang tidak berosilasi, dan karenanya sering dipilih untuk sistem yang butuh settling cepat tanpa overshoot. Pada kondisi underdamped ($\alpha<\omega_0$, atau $R<2\sqrt{L/C}$), akarnya kompleks konjugat $s=-\alpha\pm j\omega_d$, sehingga respons berupa osilasi sinusoidal berfrekuensi $\omega_d$ yang diselubungi eksponensial $e^{-\alpha t}$. Ukuran redamannya dapat dinyatakan oleh rasio redaman $\zeta = \alpha/\omega_0$ ($\zeta>1$, $=1$, $<1$ untuk ketiga kasus) atau faktor kualitas $Q = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{1}{2\zeta}$. Pada kasus underdamped, selubung peluruhannya mempunyai konstanta waktu $1/\alpha = 2L/R$, jadi konsepnya sejajar dengan $\tau$ pada RL dan RC: waktu untuk mencapai keadaan tunak kira-kira $4/\alpha$ sampai $5/\alpha$.
+
+\itembf{Cara kerja fisis induktor dan kapasitor sebagai penyebab transien, serta kaitannya dengan jawaban sebelumnya}\n
+Secara fisis, gejala transien muncul karena induktor dan kapasitor adalah penyimpan energi yang tidak dapat mengubah tingkat energinya secara seketika. Daya adalah laju perubahan energi, $p = dW/dt$, sehingga perubahan energi yang tiba-tiba memerlukan daya tak hingga, yang mustahil bagi sumber dan komponen nyata. Pada induktor, energi tersimpan dalam medan magnet, $W_L = \tfrac12 Li^2$. Bila arus mencoba berubah, fluks berubah dan membangkitkan ggl lawan sesuai hukum Lenz, $v_L = L\,di/dt$, yang menentang perubahan itu. Jika arus melompat, $di/dt\to\infty$ dan tegangan tak hingga, sehingga arus induktor harus kontinu: $i_L(0^+) = i_L(0^-)$. Pada kapasitor, energi tersimpan dalam medan listrik antar pelat, $W_C = \tfrac12 Cv^2$. Tegangan hanya bisa berubah ketika muatan dipindahkan ke atau dari pelat, dan itu memerlukan waktu karena $i = C\,dv/dt$; jika tegangan melompat, arus tak hingga, sehingga $v_C(0^+) = v_C(0^-)$.
+
+Karena itu, pada saat saklar ditutup dan sumber tiba-tiba menyajikan tegangan baru, kondisi awal tetap dipertahankan oleh elemen penyimpan, sedangkan nilai akhirnya ditentukan sumber (induktor menjadi hubung singkat, kapasitor menjadi terbuka pada DC). Selisih antara keduanya diselesaikan secara bertahap lewat aliran energi, dan lintasan bertahap itulah transiennya. Dalam rangkaian RL, sumber memompa energi ke medan magnet melalui resistor sampai arus mencapai $V_s/R$; makin besar $L$, makin banyak energi yang dibutuhkan per satuan arus sehingga makin lambat ($\tau = L/R$ membesar). Dalam rangkaian RC, muatan mengalir lewat $R$ untuk mengisi kapasitor; $R$ membatasi laju muatan dan $C$ menentukan berapa muatan yang diperlukan untuk menaikkan tegangan, sehingga $\tau = RC$. Dengan demikian, jawaban nomor 5 bukan sekadar rumus: $\tau$ adalah rasio antara “kapasitas simpan” (L atau C) dan “hambatan aliran” (R, atau $1/R$ pada RL). Dalam rangkaian RLC, ada dua penyimpan energi sekaligus, sehingga energi dapat bolak-balik antara medan magnet dan medan listrik dengan frekuensi sekitar $\omega_0$, sementara resistor menguras energi pada setiap siklus:
+
+$$\frac{d}{dt}\left(\tfrac12 Li^2 + \tfrac12 Cv_C^2\right) = -Ri^2 $$
+
+Jika disipasi $R$ kecil dibanding pertukaran energi ($\alpha<\omega_0$), osilasi sempat terjadi dan meluruh dengan selubung $e^{-\alpha t}$ (underdamped). Jika disipasi besar ($\alpha>\omega_0$), energi habis sebelum sempat bolak-balik sehingga tidak ada osilasi (overdamped), dan kasus critically damped adalah batas di antara keduanya. Maka seluruh jawaban sebelumnya terhubung: sifat konstitutif komponen (nomor 3) dan KVL (nomor 2) menghasilkan persamaan diferensial (nomor 4), solusi umumnya membawa konstanta waktu atau parameter redaman (nomor 5 dan 6), dan semuanya dapat ditelusuri ke satu sebab fisis yang sama, yaitu bahwa energi pada L dan C tidak bisa berubah seketika.
+
+(ya allah kok akehmen persamaan...) somthing
+
+
+\end{enumerate}
+\end{document}

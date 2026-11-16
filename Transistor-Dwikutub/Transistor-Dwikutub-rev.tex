@@ -1,0 +1,394 @@
+%====== Setup =====================
+\documentclass[journal]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- Encoding & tipografi
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}      % justifikasi teks lebih rapi
+
+% --- Matematika, gambar, warna
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[table]{xcolor}
+
+% --- Tabel & daftar
+\usepackage{booktabs}       % garis tabel profesional
+\usepackage{array}
+\usepackage{enumitem}
+
+% --- Sitasi
+\usepackage[numbers,sort&compress]{natbib}
+
+% --- Margin
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+
+% --- Nama otomatis dalam Bahasa Indonesia
+\renewcommand{\abstractname}{Abstrak}
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}
+\renewcommand{\refname}{REFERENSI}
+\renewcommand{\figurename}{Gambar}
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+% --- Pengaturan tabel
+\renewcommand{\arraystretch}{1.15}
+
+% --- Header halaman
+\markboth{Transistor Dwikutub (E6){\_}5001251011{\_}(1 - 7){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Transistor Dwikutub (E6)}
+
+\author{%
+    \IEEEauthorblockN{Ananda Akbar Choiruna,
+    Muhamad Adiva Oktavian,
+    Fahmi Astuti, and
+    Suyatno}
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)\\
+    Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia\\
+    \textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+
+\begin{abstract}
+    Praktikum Transistor Dwikutub bertujuan untuk memahami prinsip dari kerja transistor PNP dan NPN, menganalisis karakteristik transistor sebagai penguat, Menganalisis nilai konstanta penguatan arus pada transistor, dan mempelajari mekanisme transistor sebagai saklar.
+    Prinsip kerja dari Transistor Dwikutub adalah dengan memanfaatkan dua jenis pembawa muatan: elektron dan lubang. Pada transistor NPN, elektron berperan sebagai pembawa muatan mayoritas, yang bergerak dari emitor menuju kolektor melalui daerah basis yang tipis, sedangkan pada transistor PNP, aliran arus utama didorong oleh lubang yang bergerak ke arah sebaliknya. Praktikum ini mengukur nilai dari Ic terhadap Vce dan menghitung nilai hFE-nya dengan memvariasikannya. Data yang diperoleh menunjukkan nilai hFE yang naik secara signifikan pada Vce tertentu dan mulai stabil setelahnya. Nilai hFE yang relatif konstan pada
+rentang tertentu menunjukkan kestabilan transistor dalam
+memperkuat sinyal.
+    Selain itu, pada rangkaian saklar, lampu LED mulai menyala pada tegangan kurang lebih 0.6 V dan redup pada tegangan dibawah itu. Hal ini menunjukkan adanya mode operasi cut-off dan mude operasi saturasi pada transistor dwikutub. Perbedaan dari nilai teori ini menunjukkan adanya faktor error pada komponen elektronik yang dipakai. Secara keseluruhan, Hasil ini
+membuktikan bahwa transistor mampu berfungsi efektif
+sebagai penguat sinyal maupun saklar elektronik tergantung
+pada konfigurasi bias dan arah arus yang digunakan.
+\end{abstract}
+
+\begin{IEEEkeywords}
+daerah cut-off, hFE, saturasi, Saklar, dan Transistor
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\IEEEPARstart{T}{RANSISTOR} merupakan komponen penting dalam bidang elektronika, yang memainkan peran utama dalam berbagai perangkat sehari-hari, termasuk radio, televisi, komputer, dan perangkat komunikasi. Untuk memaksimalkan manfaat transistor, perlu untuk memahami cara kerja transistor PNP dan NPN, karena kedua jenis ini memiliki arah aliran arus dan karakteristik yang berbeda.
+Kemampuan untuk menganalisis karakteristik transistor sebagai penguat sangatlah penting, mengingat fungsi utamanya adalah memperkuat sinyal lemah untuk digunakan dalam rangkaian elektronik. Memahami konstanta penguatan arus juga sangat penting untuk menentukan seberapa efektif transistor dalam memperkuat sinyal. Memahami cara kerja transistor sebagai sakelar sangat membantu dalam menerapkan sistem otomatisasi, seperti pencahayaan otomatis, pengendalian motor, atau rangkaian logika digital.
+
+Semikonduktor tipe-n dan tipe-p adalah dua jenis bahan semikonduktor yang dibedakan berdasarkan jenis doping (pengotor), yang ditambahkan untuk mengubah sifat listriknya. Semikonduktor tipe-n terbentuk ketika bahan semikonduktor murni, seperti silikon, didoping dengan unsur yang memiliki kelebihan elektron valensi, seperti fosfor maupun arsenik, sehingga mayoritas pembawa muatan berupa elektron bebas.
+Sebaliknya, semikonduktor tipe-p terbentuk dengan menambahkan unsur-unsur yang kekurangan elektron valensi (seperti boron maupun gallium), yang menghasilkan lubang sebagai pembawa muatan mayoritas. Kedua jenis semikonduktor ini memainkan peran penting dalam pembentukan komponen elektronik seperti dioda, transistor, dan sirkuit terpadu (IC), di mana perbedaan muatan antara tipe-n dan tipe-p memungkinkan aliran arus listrik yang terkendali. Sambungan antara semikonduktor tipe-n dan tipe-p menciptakan daerah batas yang disebut sambungan (junction), yang menjadi dasar kerja berbagai perangkat elektronik modern\cite{neamenSemiconductorPhysicsDevices2012}.
+
+Transistor merupakan komponen aktif dalam elektronika
+yang berfungsi sebagai penguat, saklar, dan pengendali arus
+listrik dalam berbagai rangkaian. Secara umum, transistor
+terbuat dari bahan semikonduktor seperti silikon atau
+germanium yang disusun membentuk dua jenis sambungan,
+yaitu PNP dan NPN, yang memungkinkan pengaturan aliran
+arus listrik melalui pengendalian kecil pada terminal basis.
+Komponen ini berperan penting dalam memperkuat sinyal
+listrik yang lemah menjadi lebih kuat, sehingga banyak
+digunakan dalam perangkat seperti amplifier, radio,
+komputer, dan sistem komunikasi. Selain itu, transistor juga
+memiliki kemampuan untuk bekerja sebagai saklar elektronik
+yang dapat membuka atau menutup aliran arus dengan CEpat
+tanpa bagian mekanik. Keunggulan transistor dibandingkan
+komponen tabung hampa udara adalah ukurannya yang kecil,
+efisiensi tinggi, serta daya tahan yang lebih lama. Dalam
+perkembangan teknologi modern, transistor menjadi dasar
+dari pembuatan sirkuit terpadu (IC) dan
+prosesor mikro yang digunakan hampir di seluruh perangkat
+digital\cite{alexander2021fundamentals}, \cite{dorfIntroductionElectricCircuits2010}.
+
+Transistor dwikutub atau Bipolar Junction Transistor
+(BJT) merupakan komponen semikonduktor yang bekerja
+dengan menggunakan dua jenis pembawa muatan, yaitu
+elektron dan hole, untuk mengalirkan arus listrik. Komponen
+ini terdiri atas tiga lapisan semikonduktor yang membentuk
+dua sambungan pn yakni tipe NPN dan PNP yang memiliki
+arah arus dan karakteristik kerja yang berbeda. Transistor
+dwikutub memiliki tiga terminal utama, yaitu emitor, basis,
+dan kolektor, di mana arus kecil yang masuk melalui basis
+mampu mengendalikan arus besar antara kolektor dan emitor.
+Prinsip pengendalian arus inilah yang menjadikan BJT
+banyak digunakan sebagai penguat sinyal dan saklar
+elektronik dalam berbagai rangkaian. Selain berfungsi
+sebagai penguat, transistor ini juga berperan penting dalam
+sistem digital, rangkaian logika, dan perangkat komunikasi.
+Keunggulannya terletak pada kemampuan memperkuat
+sinyal dengan efisiensi tinggi serta kestabilan yang baik
+dalam berbagai kondisi kerja\cite{neamenSemiconductorPhysicsDevices2012}, \cite{horowitzArtElectronics2015}.
+
+Transistor memiliki dua mode operasi, yaitu sebagai penguat dan sebagai saklar. Peran penguat bertujuan
+untuk meningkatkan sinyal listrik yang lemah agar dapat
+memiliki amplitudo yang lebih tinggi tanpa mengubah bentuk
+gelombangnya, sehingga banyak dipakai dalam perangkat
+audio, sensor, dan sistem komunikasi. Dalam pengaturan ini,
+arus kecil yang mengalir ke terminal basis dapat mengatur
+arus yang lebih besar antara kolektor dan emitor, yang
+menghasilkan efek penguatan sinyal. Di sisi lain, fungsi
+saklar pada transistor digunakan untuk dengan CEpat
+memutuskan dan menghubungkan arus listrik berdasarkan
+sinyal yang diterima. Dalam mode saklar, transistor
+beroperasi pada dua keadaan ekstrem, yaitu jenuh (ON) dan
+cut-off (OFF)\cite{alexander2021fundamentals}, \cite{dorfIntroductionElectricCircuits2010}.
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{Alat dan Bahan}
+
+Praktikum ini menggunakan beberapa alat dan bahan berupa multimeter digital sebagai alat ukur utama, Resistor 1 $k\Omega$ sebagai hambatan utama, Transistor PNP sebagai objek praktikum, Catu Daya sebagai sumber arus, Project Board sebagai tempat merakit rangkaian, Kabel penghubung sebagai penghubung dari tiap komponen, LED sebagai lampu untuk mengecek arus yang masuk, dan terakhir Laptop yang terinstall Proteus untuk simulasi.
+
+\subsection{Skema Alat}
+
+Berikut ini adalah skema alat pada praktikum ini pada gambar \ref{fig:skema1} dan gambar \ref{fig:skema2}
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{skema_E6.jpeg}
+    \caption{Skema Alat Praktikum Transistor Dwikutub Rangkaian Saklar}
+    \label{fig:skema1}
+\end{figure}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{skema_E6_2.jpeg}
+    \caption{Skema Alat Praktikum Transistor Dwikutub Rangkaian Penguat}
+    \label{fig:skema2}
+\end{figure}
+
+\subsection{Langkah Kerja}
+
+Praktikum ini dimulai dengan alat-alat disiapkan dan diatur sesuai kebutuhan. Kemudian rangkaian Transistor sebagai saklar dirangkai sesuai skema. Nilai potensiometer diatur agar nilai $V_b$ menjadi 0. Nilai $V_b$ dinaikkan dengan memutar potensiometer. LED diamati saat nilai $V_b$ dinaikkan setiap 0.2 V dan potensiometer diputar hingga mencapai batas ujung potensiometer. Untuk rangkaian Transistor Dwikutub sebagai penguat disimulasikan pada software proteus.
+Nilai $I_c$ diamati setiap kenaikan $V_c$ dengan jarak tiap 0.05 V. Setelah itu, nilai $I_b$ dinaikkan 0.01 mA dan lakukan hal yang sama hingga $I_b$ bernilai 0.04 mA. Hasil dari simulasi dicatat dan dianalisis dengan dibentuk kurva $V_c$-$I_c$ dan dicari nilai hFE.
+
+\subsection{Diagram Alir}
+
+Berdasarkan langkah kerja yang telah dijelaskan, dapat
+dibuat diagram alir untuk masing-masing rangkaian serta
+dapat dilihat pada bagian lampiran, gambar \ref{fig:dalir_penguat} dan gambar \ref{fig:dalir_saklar}
+
+\subsection{Persamaan yang Digunakan}
+
+Praktikum ini menggunakan beberapa persamaan-persamaan untuk menganalisis data yang diperoleh dari pengukuran.
+Persamaan yang digunakan adalah persamaan untuk mencari nilai hFE,
+\begin{equation}
+    \text{hFE} = \frac{I_c}{I_b}
+\end{equation}
+Persamaan ini akan digunakan dalam menganalisis hasil pengukuran dari praktikum ini sehingga didapatkan informasi yang dicari.
+
+\section{HASIL DAN PEMBAHASAN}
+\subsection{Analisis Data}
+Berikut ini adalah hasil pengukuran yang telah dilakukan dalam praktikum ini. Untuk hasil pengukuran pada rangkaian transistor sebagai sakelar terdapat pada tabel \ref{tab:LED_cond}, dan untuk hasil pengukuran pada rangkaian transistor sebagai penguat arus terdapat pada lampiran; tabel \ref{tab:transistor_ic}.
+
+\begin{table}[!t]
+    \centering
+    \caption{Hasil Pengukuran Karakteristik Transistor pada LED}
+    \label{tab:LED_cond}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{$V_{b}$} & \textbf{Kondisi LED}  \\
+        (V) & (mati/nyala) \\
+        \midrule
+        0.15 & mati \\
+        0.25 & mati \\
+        0.35 & mati \\
+        0.45 & mati \\
+        0.55 & redup \\
+        0.65 & nyala \\
+        0.75 & nyala \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Analisis Perhitungan}
+Data yang telah diperoleh dari pengukuran kemudian diananlisis untuk menentukan nilai hFE. Sebagai contoh digunakan nilai $I_b = 0.01\, mA$, $V_{ce} = 0.5 \,V$, dan $I_c = 3.03\,mA$.
+\begin{align*}
+    \text{hFE} = \frac{I_{c}}{I_b} = \frac{3.03}{0.01} = 303
+\end{align*}
+Dengan mengetahui nilai hFE, kita dapat mengetahui penguatan arus yang dilakukan oleh transistor tersebut.
+
+\subsection{Grafik}
+Data yang telah didapatkan dibentuk sebuah kurva antara $V_{CE}$ dan $I_c$ sehingga akan didapatkan grafik pada gambar \ref{fig:graph},
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{output.png}
+    \caption{Grafik Perbadingan antara Nilai $V_{CE}$ dan $I_c$}
+    \label{fig:graph}
+\end{figure}
+
+Grafik tersebut menunjukkan hubungan antara $V_{CE}$ dan $I_c$
+untuk beberapa nilai $I_b$ yang berbeda, yaitu 0,01 mA, 0,02
+mA, 0,03 mA, dan 0,04 mA. Terlihat bahwa setiap kurva
+memiliki pola yang serupa, di mana $I_c$ meningkat seiring
+dengan kenaikan $V_{CE}$ pada awalnya, kemudian CEnderung
+mendatar setelah mencapai titik tertentu. Hal ini
+menunjukkan bahwa transistor bekerja dalam tiga daerah 3 kerja utama yaitu daerah cut-off, aktif, dan jenuh. Pada
+daerah awal ($V_{CE}$), arus kolektor masih sangat kecil karena
+transistor belum sepenuhnya aktif. Ketika $V_{CE}$ meningkat, $I_c$
+naik tajam menandakan transistor berada di daerah aktif, di
+mana arus kolektor bergantung pada $I_b$ dan transistor
+berfungsi sebagai penguat arus. Setelah mencapai titik
+tertentu, kenaikan $V_{CE}$ tidak lagi meningkatkan $I_c$ secara
+signifikan, yang menandakan transistor telah mencapai
+daerah jenuh. Selain itu, semakin besar $I_b$, semakin tinggi
+pula nilai $I_c$, yang menunjukkan bahwa arus kolektor
+berbanding lurus dengan arus basis sesuai prinsip penguatan
+pada transistor.
+
+\subsection{Pembahasan}
+Praktikum Transistor Dwikutub memiliki tujuan mempelajari prinsip kerja transistor
+tipe PNP dan NPN, menganalisis karakteristik transistor
+sebagai penguat dan saklar, serta menentukan nilai penguatan
+arus (hFE). Metode yang digunakan meliputi dua konfigurasi
+rangkaian, yaitu transistor sebagai penguat dan transistor
+sebagai saklar. Pada rangkaian penguat dilakukan
+pengukuran hubungan antara $V_{CE}$, $I_B$, dan $I_C$ dengan variasi
+arus basis, sedangkan pada rangkaian saklar diamati
+perubahan kondisi LED terhadap variasi tegangan basis ($V_B$).
+Data hasil pengukuran kemudian dianalisis untuk
+memperoleh karakteristik operasi transistor pada masing-
+masing fungsi.
+
+Transistor Dwikutub (BJT) bekerja dengan memanfaatkan dua jenis pembawa muatan: elektron dan lubang. Pada transistor NPN, elektron berperan sebagai pembawa muatan mayoritas, yang bergerak dari emitor menuju kolektor melalui daerah basis yang tipis, sedangkan pada transistor PNP, aliran arus utama didorong oleh lubang yang bergerak ke arah sebaliknya.
+Ketika sambungan basis-emitor diberi forward bias, transistor memasuki daerah aktif, dan arus kolektor mengalir sebanding dengan arus basis. Dalam kondisi bias balik, transistor memasuki daerah pemutusan, dan arus kolektor menjadi hampir nol. Dalam mode penguat, perubahan kecil pada arus basis mengakibatkan perubahan besar pada arus kolektor, sedangkan dalam mode saklar, transistor hanya beroperasi di antara dua keadaan ekstrem: pemutusan (OFF) dan saturasi (ON).
+
+Perbedaan antara transistor PNP dan NPN terletak pada jenis pembawa muatan yang dominan. Pada transistor NPN, elektron berperan sebagai pembawa muatan utama; karena elektron memiliki mobilitas yang lebih tinggi daripada lubang (holes) yang terdapat pada transistor PNP, transistor NPN menawarkan kecepatan switching dan efisiensi penguatan yang lebih baik. Selain itu, arah aliran arus dan polaritas bias pada kedua jenis transistor tersebut berlawanan.
+Transistor NPN bekerja ketika tegangan positif diberikan pada basis relatif terhadap emitor, sedangkan transistor PNP bekerja ketika tegangan negatif diberikan pada basis relatif terhadap emitor. Perbedaan-perbedaan ini menentukan arah aliran arus kolektor-emitor serta karakteristik operasional perangkat tersebut dalam suatu rangkaian.
+
+Kurva karakteristik yang diperoleh dari pengukuran menunjukkan hubungan antara $I_C$ dan $V_{CE}$ untuk berbagai nilai $I_B$. Peningkatan nilai $I_B$ menyebabkan peningkatan nilai $I_C$, yang menunjukkan bahwa terjadi penguatan arus. Kurva-kurva tersebut dibagi menjadi tiga daerah operasi: daerah cut-off, daerah aktif, dan daerah saturasi. Pada daerah cut-off, arus kolektor hampir nol.
+Di daerah aktif, arus kolektor meningkat sebanding dengan arus basis, dan transistor berfungsi sebagai penguat. Namun, di daerah saturasi, peningkatan nilai VCE tidak lagi memengaruhi IC,
+yang menunjukkan bahwa transistor tersebut beroperasi sepenuhnya sebagai konduktor.
+
+Dalam rangkaian saklar, transistor bekerja berdasarkan perubahan tegangan basis-emitor ($V_{BE}$). Ketika $V_{BE}$
+berada di bawah tegangan ambang (sekitar 0,55 V berdasarkan data hasil pengukuran), transistor berada
+dalam keadaan terputus dan arus kolektor tidak mengalir. Ketika VBE melebihi tegangan ambang, transistor memasuki keadaan saturasi, sehingga arus kolektor dapat mengalir sepenuhnya, yang menyebabkan LED menyala.
+Mekanisme ini menunjukkan fungsi transistor sebagai saklar elektronik yang mampu dengan cepat memutus atau menghubungkan aliran arus tanpa menggunakan komponen mekanis.
+
+Data pengukuran menunjukkan bahwa LED mulai menyala pada $V_{CE}$ $\approx$ 0,55-0,7 V, yang menandakan bahwa transistor mencapai keadaan saturasi. Di bawah rentang ini, LED tetap mati karena transistor masih berada di daerah cut-off. Fenomena ini sejalan dengan teori transistor sebagai sakelar, yang hanya memiliki dua keadaan operasi: ON dan OFF. Keadaan ON ditandai dengan arus kolektor maksimum, sedangkan keadaan OFF menandakan tidak adanya aliran arus sama sekali.
+
+Pemilihan jenis transistor pada rangkaian penguat dan rangkaian sakelar ditentukan oleh arah arus serta persyaratan pengoperasian rangkaian tersebut. Transistor NPN lebih umum digunakan dalam konfigurasi penguat karena mobilitas elektronnya yang tinggi menghasilkan respons yang lebih cepat dan efisiensi penguatan yang lebih tinggi. Sebaliknya, transistor PNP sering digunakan dalam rangkaian sakelar, khususnya dalam konfigurasi yang memerlukan logika negatif atau arah aliran arus yang berlawanan.
+
+Perbedaan yang tidak signifikan antara nilai pengukuran dan nilai teoritis pada rangkaian saklar terjadi karena beberapa faktor.
+Variasi resistansi internal transistor, perbedaan karakteristik antar unit transistor, bahkan yang sejenis sekalipun serta pengaruh suhu terhadap mobilitas pembawa muatan, semuanya dapat menyebabkan penyimpangan pada nilai $I_C$ dan $hFE$. Selain itu, fluktuasi kecil pada sumber tegangan DC, serta resistansi kontak antar jalur pada papan sirkuit, juga berpotensi memengaruhi stabilitas arus dan tegangan.
+
+\section{KESIMPULAN}
+
+Kesimpulan dari praktikum Transistor Dwikutub yaitu:
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}[leftmargin=*, itemsep=3pt, topsep=3pt]
+    \item Prinsip kerja dari Transistor Dwikutub adalah dengan memanfaatkan dua jenis pembawa muatan: elektron dan lubang. Pada transistor NPN, elektron berperan sebagai pembawa muatan mayoritas, yang bergerak dari emitor menuju kolektor melalui daerah basis yang tipis, sedangkan pada transistor PNP, aliran arus utama didorong oleh lubang yang bergerak ke arah sebaliknya.
+
+    \item Transistor memiliki operasi penguat dimana saat nilai dari tegangan yang masuk dari $I_{c}$ lebih besar dari nilai cut-off, maka arus akan mengalir keluar dari emitor dan nilainya dapat ditentukan dengan mengukur hFE.
+
+    \item Nilai konstanta arus atau sering disebut hFE dapat ditentukan dengan membagi nilai $I_c$ dengan $I_b$ dan nilai hFE dapat menentukan daerah dari arus yang keluar dari transistor (saturasi atau aktif).
+
+    \item Transistor memiliki operasi cut-off dimana saat nilai tegangan dibawah nilai batas (sekitar 0,55 V berdasarkan data hasil pengukuran), transistor berada
+dalam keadaan terputus dan arus kolektor tidak mengalir.
+\end{enumerate}
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+.
+
+\bibliography{bibli}
+\bibliographystyle{unsrtnat}
+
+%============== LAMPIRAN
+\clearpage
+\section*{LAMPIRAN}
+
+\begin{table}[!t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \caption{Hasil Pengukuran Karakteristik Transistor: $I_c$ terhadap $V_{CE}$ untuk Tiap Nilai $I_b$}
+    \label{tab:transistor_ic}
+    \begin{tabular}{ccccc}
+        \toprule
+        & \multicolumn{4}{c}{$I_c$ (mA)} \\
+        \cmidrule(lr){2-5}
+        $V_{CE}$ (V) & $I_b = 0,01$ mA & $I_b = 0,02$ mA & $I_b = 0,03$ mA & $I_b = 0,04$ mA \\
+        \midrule
+        0,05 & 0,16 & 0,25 & 0,32 & 0,38 \\
+        0,1  & 0,65 & 0,88 & 1,05 & 1,18 \\
+        0,15 & 1,38 & 1,78 & 2,03 & 2,22 \\
+        0,2  & 2,13 & 2,77 & 3,13 & 3,37 \\
+        0,25 & 2,7  & 3,72 & 4,24 & 4,57 \\
+        0,3  & 2,95 & 4,51 & 5,31 & 5,76 \\
+        0,35 & 3,01 & 4,95 & 6,22 & 6,89 \\
+        0,4  & 3,03 & 5,09 & 6,81 & 7,87 \\
+        0,45 & 3,03 & 5,12 & 7,03 & 8,56 \\
+        0,5  & 3,03 & 5,13 & 7,08 & 8,86 \\
+        0,55 & 3,04 & 5,13 & 7,09 & 8,93 \\
+        0,6  & 3,04 & 5,14 & 7,1  & 8,95 \\
+        0,65 & 3,04 & 5,14 & 7,11 & 8,96 \\
+        0,7  & 3,05 & 5,15 & 7,12 & 8,97 \\
+        0,75 & 3,05 & 5,15 & 7,12 & 8,98 \\
+        0,8  & 3,05 & 5,16 & 7,13 & 8,99 \\
+        0,85 & 3,05 & 5,16 & 7,14 & 9    \\
+        0,9  & 3,06 & 5,17 & 7,14 & 9,01 \\
+        0,95 & 3,06 & 5,17 & 7,15 & 9,02 \\
+        1    & 3,06 & 5,18 & 7,16 & 9,02 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[!t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{8pt}
+    \caption{Hasil Perhitungan Penguatan Arus ($h_{FE}$) Transistor terhadap $V_{CE}$ untuk Tiap Nilai $I_b$}
+    \label{tab:transistor_hfe}
+    \begin{tabular}{ccccc}
+        \toprule
+        & \multicolumn{4}{c}{$h_{FE}$} \\
+        \cmidrule(lr){2-5}
+        $V_{CE}$ (V) & $I_b = 0,01$ mA & $I_b = 0,02$ mA & $I_b = 0,03$ mA & $I_b = 0,04$ mA \\
+        \midrule
+        0,05 & 16  & 12,5  & 10,67  & 9,5    \\
+        0,1  & 65  & 44    & 35     & 29,5   \\
+        0,15 & 138 & 89    & 67,67  & 55,5   \\
+        0,2  & 213 & 138,5 & 104,33 & 84,25  \\
+        0,25 & 270 & 186   & 141,33 & 114,25 \\
+        0,3  & 295 & 225,5 & 177    & 144    \\
+        0,35 & 301 & 247,5 & 207,33 & 172,25 \\
+        0,4  & 303 & 254,5 & 227    & 196,75 \\
+        0,45 & 303 & 256   & 234,33 & 214    \\
+        0,5  & 303 & 256,5 & 236    & 221,5  \\
+        0,55 & 304 & 256,5 & 236,33 & 223,25 \\
+        0,6  & 304 & 257   & 236,67 & 223,75 \\
+        0,65 & 304 & 257   & 237    & 224    \\
+        0,7  & 305 & 257,5 & 237,33 & 224,25 \\
+        0,75 & 305 & 257,5 & 237,33 & 224,5  \\
+        0,8  & 305 & 258   & 237,67 & 224,75 \\
+        0,85 & 305 & 258   & 238    & 225    \\
+        0,9  & 306 & 258,5 & 238    & 225,25 \\
+        0,95 & 306 & 258,5 & 238,33 & 225,5  \\
+        1    & 306 & 259   & 238,67 & 225,5  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{diagram_alir_penguat.png}
+    \caption{Diagram Alir Rangkaian Transistor Sebagai Penguat}
+    \label{fig:dalir_penguat}
+\end{figure}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\columnwidth]{diagram_alir_saklar.png}
+    \caption{Diagram Alir Rangkaian Transistor Sebagai Saklar}
+    \label{fig:dalir_saklar}
+\end{figure}
+
+\end{document}
