@@ -1,0 +1,213 @@
+\documentclass{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{array}
+\usepackage{circuitikz}
+\usepackage{siunitx}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\newcommand{\n}{\newline}
+\newcommand{\italic}{\textit}
+\newcommand{\itembf}{\item \textbf}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+
+
+\title{\textbf{Prelab: Op-Amp Sebagai Penguat Sinyal (E8)}}
+\author{Ananda Akbar Choiruna \\ 5001251011 \\ Departemen Fisika, Insitut Teknologi Sepuluh Nopember}
+\date{19 November 2026}
+\begin{document}
+\maketitle
+\begin{enumerate}
+    \itembf{Jelaskan apa yang kamu ketahui tentang penguat operasional dan karakteristik op-amp yang
+ideal!}\n
+Penguat operasional (op-amp) adalah penguat tegangan DC-coupled berpenguatan sangat tinggi dengan dua masukan, yaitu masukan membalik (inverting, $V_-$) dan tak-membalik (non-inverting, $V_+$), serta satu keluaran. Op-amp hanya menguatkan selisih kedua masukannya:
+
+\[V_{out} = A_{OL}\,(V_+ - V_-)\]
+
+dengan $A_{OL}$ adalah penguatan lingkar terbuka (open-loop gain). Op-amp hampir selalu dipakai dengan umpan balik negatif, sehingga karakteristik rangkaian ditentukan oleh komponen eksternal, bukan oleh op-amp itu sendiri.
+Op-amp ideal memiliki karakteristik berikut:
+\begin{itemize}
+\item Penguatan lingkar terbuka tak hingga ($A_{OL}\to\infty$).
+\item Resistansi masukan tak hingga ($R_{in}\to\infty$), sehingga arus masukan $I_+ = I_- = 0$.
+\item Resistansi keluaran nol ($R_{out}=0$), sehingga keluaran berperilaku sebagai sumber tegangan ideal.
+\item Lebar pita (bandwidth) tak hingga dan slew rate tak hingga.
+\item CMRR tak hingga, yaitu sinyal mode-bersama sepenuhnya ditolak.
+\item Tegangan offset nol: $V_{out}=0$ ketika $V_+=V_-$.
+\item Noise nol.
+\end{itemize}
+
+Dari $A_{OL}\to\infty$ dan keluaran yang terhingga, diperoleh konsekuensi penting:
+
+\[V_+ - V_- = \frac{V_{out}}{A_{OL}} \to 0 \;\Rightarrow\; V_+ \approx V_-\]
+
+Kondisi ini disebut virtual short. Bersama $I_\pm = 0$, kedua aturan ini menjadi dasar seluruh analisis rangkaian op-amp ideal. Op-amp nyata seperti LM741 memiliki nilai tipikal $A_{OL}\approx 2\times10^5$, $R_{in}\approx 2\ \text{M}\Omega$, $R_{out}\approx 75\ \Omega$, gain-bandwidth product sekitar 1 MHz, slew rate sekitar 0,5 V/µs, dan CMRR sekitar 90 dB (datasheet TI/National Semiconductor).
+
+
+\itembf{Sebutkan dan jelaskan fungsi setiap bagian pada operational amplifier tipe LM741!}\n
+LM741 dikemas dalam 8 pin. Pin 2 adalah masukan membalik, pin 3 masukan tak-membalik, pin 6 keluaran, pin 7 catu positif ($V_{CC}^+$), dan pin 4 catu negatif ($V_{CC}^-$). Pin 1 dan 5 adalah offset null untuk meniadakan tegangan offset dengan potensiometer, sedangkan pin 8 tidak terhubung (NC).
+
+Di dalam chip, rangkaian terdiri dari empat blok utama:
+\begin{itemize}
+
+\item Tingkat masukan diferensial. Tingkat ini menguatkan selisih $V_+ - V_-$ dan menolak sinyal mode-bersama. Ia memberikan resistansi masukan tinggi dan noise rendah. Beban aktif berupa current mirror meningkatkan penguatan tingkat ini dan mengubah keluaran diferensial menjadi keluaran tunggal.
+\item Tingkat penguat tegangan (tingkat penguatan). Tingkat ini memberikan sebagian besar penguatan tegangan, dengan konfigurasi emitor bersama dan beban aktif. Di dalamnya terdapat kapasitor kompensasi sekitar 30 pF yang bekerja dengan efek Miller. Kapasitor ini membuat respons frekuensi seperti penapis lolos-rendah satu kutub dominan sehingga rangkaian stabil pada umpan balik negatif (internally compensated), tetapi membatasi bandwidth dan slew rate.
+\item Tingkat keluaran. Tingkat ini berupa penguat push-pull kelas AB yang berfungsi sebagai penyangga arus. Ia memberi resistansi keluaran rendah sehingga mampu menggerakkan beban. Dengan bias kelas AB, distorsi crossover diminimalkan.
+\item Rangkaian bias dan proteksi. Current source dan current mirror menyediakan arus bias yang stabil bagi semua tingkat. Resistor pembatas arus di tingkat keluaran bersama transistor proteksi melindungi chip dari hubung singkat keluaran (short-circuit protection).
+\end{itemize}
+
+\itembf{Jelaskan perbedaan penguat operasional inverting dan non-inverting!}\n
+Perbedaan utamanya terletak pada masukan mana yang menerima sinyal. Pada penguat inverting, sinyal masuk melalui $R_1$ ke terminal $V_-$, resistor umpan balik $R_f$ menghubungkan keluaran ke $V_-$, dan $V_+$ dihubungkan ke ground. Pada penguat non-inverting, sinyal langsung masuk ke $V_+$, sedangkan $V_-$ dihubungkan ke pembagi tegangan $R_f$–$R_1$ dari keluaran.
+
+Penurunan penguatan inverting. Karena $V_+=0$, aturan virtual short memberi $V_-=0$ (disebut virtual ground). Arus yang mengalir melalui $R_1$ adalah:
+
+\[I_1 = \frac{V_{in}-V_-}{R_1} = \frac{V_{in}}{R_1}\]
+
+Karena $I_-=0$, seluruh arus ini melewati $R_f$. Tegangan keluaran adalah:
+
+\[V_{out} = V_- - I_1 R_f = 0 - \frac{V_{in}}{R_1}R_f\]
+\[\boxed{A_{v,inv} = \frac{V_{out}}{V_{in}} = -\frac{R_f}{R_1}}\]
+
+Tanda negatif menyatakan beda fasa $180^\circ$ antara masukan dan keluaran. Resistansi masukan rangkaian ini adalah $R_{in}=R_1$, karena $V_-$ adalah virtual ground.
+
+Penurunan penguatan non-inverting. Tegangan di $V_-$ adalah hasil pembagi tegangan dari keluaran:
+
+\[V_- = V_{out}\,\frac{R_1}{R_1+R_f}\]
+
+Dengan virtual short, $V_-=V_+=V_{in}$, sehingga:
+
+\[V_{in} = V_{out}\,\frac{R_1}{R_1+R_f}\]
+\[\boxed{A_{v,non} = \frac{V_{out}}{V_{in}} = 1+\frac{R_f}{R_1}}\]
+
+Keluarannya sefasa dengan masukan dan penguatannya selalu $\ge 1$. Resistansi masukannya sangat tinggi, yaitu setara resistansi masukan diferensial op-amp. Jika $R_f=0$ dan $R_1=\infty$, diperoleh $A_v=1$, yang disebut voltage follower atau penyangga (buffer).
+
+\itembf{Apakah konfigurasi rangkaian penguat operasional berpengaruh pada output sinyal listrik yang
+dihasilkan? Jelaskan!}\n
+Konfigurasi sangat berpengaruh, dalam empat aspek.
+
+Fasa dan besar penguatan: Dari penurunan nomor 3, konfigurasi inverting menghasilkan keluaran berlawanan fasa dengan penguatan $-R_f/R_1$, sedangkan non-inverting menghasilkan keluaran sefasa dengan penguatan $1+R_f/R_1$.
+
+Impedansi: Inverting memiliki $R_{in}=R_1$ yang relatif rendah, sedangkan non-inverting memiliki $R_{in}$ sangat tinggi. Akibatnya, sumber sinyal dengan impedansi keluaran tinggi akan mengalami loading pada konfigurasi inverting, sehingga sinyal efektif yang masuk menjadi lebih kecil.
+
+Lebar pita: Karena $A_{OL}$ pada LM741 turun terhadap frekuensi, kita modelkan:
+
+\[A_{OL}(s)=\frac{A_0}{1+s/\omega_b}\]
+
+Dengan faktor umpan balik $\beta = \dfrac{R_1}{R_1+R_f}$, penguatan lingkar tertutup adalah:
+
+\[A_{CL}(s)=\frac{A_{OL}}{1+\beta A_{OL}}=\frac{A_0}{1+\beta A_0+s/\omega_b}=\frac{\dfrac{A_0}{1+\beta A_0}}{1+\dfrac{s}{\omega_b(1+\beta A_0)}}\]
+
+Frekuensi potong $-3$ dB adalah $\omega_{-3\text{dB}}=\omega_b(1+\beta A_0)\approx \beta A_0\omega_b$. Karena $A_0\omega_b=\omega_T$ (gain-bandwidth product), maka:
+
+\[f_{-3\text{dB}}\approx \beta\, f_T=\frac{f_T}{1/\beta}\]
+
+Artinya, semakin besar penguatan yang dipilih, semakin sempit bandwidth-nya. Untuk LM741 dengan $f_T\approx1$ MHz dan penguatan 10 kali, $f_{-3\text{dB}}\approx100$ kHz.
+
+Penguatan tidak ideal. Pada $A_{OL}$ terhingga, penguatan inverting menjadi $-\dfrac{R_f/R_1}{1+(1+R_f/R_1)/A_{OL}}$ (penurunannya ada di nomor 7). Kesalahan penguatan ini juga bergantung pada konfigurasi.
+
+Konfigurasi juga menentukan batas keluaran. Jika $|V_{out}|$ yang diminta melebihi tegangan saturasi $V_{sat}$ (sedikit di bawah tegangan catu), sinyal terpotong (clipping).
+
+\itembf{Bagaimana konsep ground dan tegangan negatif pada rangkaian elektronik? Dan jelaskan
+pengertian sinyal dalam rangkaian elektronik}\n
+Ground adalah titik referensi tegangan (0 V) yang dipakai sebagai acuan pengukuran semua potensial di rangkaian. Ground belum tentu berarti terhubung ke bumi (earth). Ground dapat berupa ground sinyal, ground catu (chassis), atau ground bumi. Tegangan sendiri selalu merupakan beda potensial, sehingga “0 V” hanyalah kesepakatan titik acuan.
+
+Tegangan negatif berarti potensial suatu titik lebih rendah daripada ground. Pada rangkaian dengan catu simetris ($\pm V_{CC}$, misalnya $+15$ V, 0 V, $-15$ V), tegangan negatif memungkinkan keluaran op-amp berayun ke bawah 0 V sehingga sinyal AC yang berpolaritas bolak-balik dapat dikuatkan tanpa pergeseran level.
+
+Sinyal adalah besaran listrik (tegangan atau arus) yang berubah terhadap waktu dan membawa informasi, misalnya suara dari mikrofon, keluaran sensor suhu, atau data digital. Sinyal analog bernilai kontinu, sedangkan sinyal digital hanya mengambil nilai diskret (dua level untuk biner). Sebuah sinyal dapat dinyatakan sebagai gabungan komponen DC (rata-rata) dan komponen AC (fluktuasi), misalnya $v(t)=V_{DC}+V_m\sin(\omega t)$.
+
+\itembf{Apa yang terjadi pada sinyal output jika tegangan negatif tidak digunakan, namun diganti
+dengan ground?}\n
+Jika pin 4 ($V_{CC}^-$) dihubungkan ke ground, op-amp bekerja dengan catu tunggal. Keluaran tidak dapat lebih rendah dari potensial pin 4, sehingga $V_{out}\ge V_{CC}^- = 0$ (bahkan pada LM741 sekitar 1–2 V di atas rel negatif, karena tingkat keluarannya bukan rail-to-rail). Akibatnya, separuh siklus negatif dari sinyal AC terpotong dan keluaran tampak seperti sinyal tersearah yang terdistorsi. Selain itu, rentang tegangan mode-bersama masukan LM741 hanya sekitar $V_{CC}^-+2$ V sampai $V_{CC}^+-2$ V, sehingga masukan di sekitar 0 V sudah berada di luar rentang kerja yang dijamin, dan perilakunya tidak bisa diandalkan.
+
+Agar sinyal AC tetap dikuatkan secara utuh dengan catu tunggal, perlu dibuat virtual ground (bias offset), misalnya $V_{CC}/2$ dengan pembagi tegangan, dan sinyal dikopel melalui kapasitor. Alternatif lain adalah memakai op-amp yang dirancang untuk catu tunggal dan rail-to-rail, seperti LM358 atau MCP6002.
+
+\itembf{Jelaskan konsep gain pada penguat operasional inverting dan non-inverting!}\n
+Gain (penguatan) adalah perbandingan keluaran terhadap masukan:
+
+\[A_v=\frac{V_{out}}{V_{in}}\]
+
+Penguatan sering dinyatakan dalam desibel:
+
+\[{A_v\,[\text{dB}] = 20\log_{10}\left|\frac{V_{out}}{V_{in}}\right|}\]
+
+Pada op-amp ideal, gain lingkar tertutup hanya ditentukan oleh rasio resistor (hasilnya telah diturunkan di nomor 3), yaitu $-R_f/R_1$ untuk inverting dan $1+R_f/R_1$ untuk non-inverting.
+
+Pada op-amp nyata, $A_{OL}$ terhingga sehingga ada koreksi. Inverting: $V_+=0$ dan $V_-=-V_{out}/A_{OL}$. Arus melalui $R_1$ sama dengan arus melalui $R_f$ (karena $I_-=0$):
+
+\[i_1=\frac{V_{in}-V_-}{R_1}=\frac{V_{in}+V_{out}/A_{OL}}{R_1}\]
+\[V_{out}=V_- - i_1R_f=-\frac{V_{out}}{A_{OL}}-\frac{R_f}{R_1}\left(V_{in}+\frac{V_{out}}{A_{OL}}\right)\]
+
+Dengan mengumpulkan suku $V_{out}$:
+
+\[{V_{out}\left[1+\frac{1}{A_{OL}}+\frac{R_f}{R_1A_{OL}}\right]=-\frac{R_f}{R_1}V_{in}}\]
+\[{A_{v,inv}=-\frac{R_f/R_1}{1+\dfrac{1+R_f/R_1}{A_{OL}}}}\]
+
+Non-inverting: $V_{out}=A_{OL}(V_{in}-\beta V_{out})$ dengan $\beta=\dfrac{R_1}{R_1+R_f}$, sehingga:
+
+\[A_{v,non}=\frac{A_{OL}}{1+\beta A_{OL}}=\frac{1+R_f/R_1}{1+\dfrac{1+R_f/R_1}{A_{OL}}}\]
+
+Untuk $A_{OL}\gg 1+R_f/R_1$, kedua persamaan menyusut ke hasil ideal. Dengan $A_{OL}\approx2\times10^5$ dan penguatan 10, kesalahannya hanya sekitar $5\times10^{-5}$, yaitu sangat kecil. Satu hal yang perlu diperhatikan adalah bahwa keluaran tidak dapat melebihi $\pm V_{sat}$, berapa pun besar penguatan teoretisnya.
+
+\itembf{Bagaimana nilai total penguatan jika penguat operasional dirangkai secara berurutan?}\n
+Pada rangkaian kaskade, keluaran tingkat pertama menjadi masukan tingkat kedua. Untuk $n$ tingkat:
+
+\[V_1=A_{v1}V_{in},\quad V_2=A_{v2}V_1=A_{v1}A_{v2}V_{in},\quad\ldots\]
+\[\boxed{A_{v,total}=A_{v1}\cdot A_{v2}\cdots A_{vn}}\]
+
+Dalam desibel, perkalian menjadi penjumlahan karena sifat logaritma:
+
+\[{A_{v,total}\,[\text{dB}]=A_{v1}\,[\text{dB}]+A_{v2}\,[\text{dB}]+\cdots+A_{vn}\,[\text{dB}]}\]
+
+Contohnya, inverting dengan $R_f/R_1=10$ ($A_{v1}=-10$) dilanjutkan non-inverting dengan $1+R_f/R_1=11$ ($A_{v2}=11$), sehingga $A_{v,total}=-110$ atau $40+20,83\approx 60,8$ dB. Tanda total ditentukan oleh jumlah tingkat inverting: jumlah ganjil membuat keluaran berbalik fasa, jumlah genap membuatnya sefasa. Pada kaskade op-amp ideal, tidak ada efek loading antar tingkat karena $R_{out}=0$, sehingga rumus perkalian berlaku persis. Pada op-amp nyata, $R_{out}$ yang kecil dan $R_{in}$ tingkat berikutnya perlu diperhitungkan.
+
+Satu konsekuensi penting adalah penyempitan bandwidth. Untuk $n$ tingkat identik, masing-masing berfrekuensi potong $f_H$, besar penguatan total ternormalisasi adalah:
+
+\[{|H(f)|=\left[\frac{1}{1+(f/f_H)^2}\right]^{n/2}}\]
+
+Frekuensi potong total diperoleh dengan menetapkan $|H|^2=\tfrac12$:
+
+\[\left[1+\left(\frac{f}{f_H}\right)^2\right]^{n}=2\;\Rightarrow\; f_{H,total}=f_H\sqrt{2^{1/n}-1}\]
+
+Untuk dua tingkat, $f_{H,total}\approx0,64f_H$. Jadi walaupun penguatan total bertambah, lebar pita berkurang.
+
+\itembf{Pada kondisi apa penguat operasional inverting dan non-inverting digunakan dalam aplikasi
+rangkaian elektronik? Jelaskan alasannya!}\n
+Inverting dipilih ketika pembalikan fasa tidak menjadi masalah atau justru dibutuhkan, dan ketika sumber sinyal memiliki impedansi keluaran rendah. Karena simpul $V_-$ adalah virtual ground, konfigurasi ini cocok untuk summing amplifier (pencampur audio, DAC pembobot resistor), pengubah arus ke tegangan (transimpedance, misalnya untuk fotodioda), integrator, diferensiator, dan penapis aktif. Penguatannya presisi dan dapat diatur dari kurang dari satu (atenuasi) sampai besar, hanya dengan rasio resistor.
+
+Non-inverting dipilih ketika fasa sinyal harus dipertahankan dan ketika sumber sinyal berimpedansi tinggi atau lemah. Impedansi masukannya sangat tinggi sehingga tidak membebani sumber. Aplikasi tipikalnya adalah buffer (voltage follower) antara sumber berimpedansi tinggi dan beban, penguat sinyal sensor (termokopel, elektroda pH, sensor piezo, mikrofon kondensor), dan tingkat masukan penguat instrumentasi. Kekurangannya, penguatan minimum adalah 1 (tidak dapat meredam sinyal) dan tidak ada virtual ground.
+
+\itembf{Bagaimana bentuk grafik tegangan input dan output pada rangkaian penguat operasional
+inverting dan non-inverting? Lalu analisis kedua grafik tersebut!}\n
+Misalkan masukan berupa sinyal sinus $V_{in}(t)=V_m\sin(\omega t)$, dengan contoh $R_1=10\ \text{k}\Omega$, $R_f=100\ \text{k}\Omega$, dan catu $\pm15$ V (saturasi LM741 sekitar $\pm13$ V sampai $\pm14$ V).
+
+Inverting. Keluarannya adalah:
+
+$$V_{out}(t)=-\frac{R_f}{R_1}V_m\sin(\omega t)=-10\,V_m\sin(\omega t)=10\,V_m\sin(\omega t+180^\circ)$$
+
+Pada grafik terhadap waktu, masukan dan keluaran adalah dua gelombang sinus berfrekuensi sama dengan amplitudo keluaran 10 kali amplitudo masukan. Keduanya berlawanan fasa: saat masukan mencapai puncak positif, keluaran berada di puncak negatif, dan sebaliknya. Keduanya memotong sumbu nol pada waktu yang sama. Jika digambar sebagai kurva transfer $V_{out}$ terhadap $V_{in}$, hasilnya adalah garis lurus bergradien negatif ($-10$) yang mendatar di $\pm V_{sat}$.
+
+Non-inverting. Keluarannya adalah:
+
+$$V_{out}(t)=\left(1+\frac{R_f}{R_1}\right)V_m\sin(\omega t)=11\,V_m\sin(\omega t)$$
+
+Pada grafik, keluaran sefasa dengan masukan (puncak dan lembah bersamaan) dengan amplitudo 11 kali amplitudo masukan. Kurva transfernya adalah garis lurus bergradien positif ($+11$) yang juga mendatar pada $\pm V_{sat}$.
+
+Analisis. Pada kedua konfigurasi, bentuk gelombang dan frekuensi dipertahankan karena rangkaian bersifat linear, dan yang berubah hanyalah amplitudo serta fasa. Selama $|V_{out}|<V_{sat}$, hubungan masukan–keluaran linear. Jika $V_m=2$ V, keluaran teoretis 20 V (inverting) atau 22 V (non-inverting), melampaui $V_{sat}$, sehingga puncak gelombang terpotong rata (clipping) di sekitar $\pm13$ V dan menghasilkan distorsi harmonik. Perbedaan lain: pada frekuensi tinggi, amplitudo keluaran turun dan fasanya tertinggal karena keterbatasan bandwidth ($f_{-3\text{dB}}\approx f_T/11\approx 91$ kHz untuk kasus ini), dan pada amplitudo besar dengan frekuensi tinggi keluaran dapat berbentuk segitiga karena batas slew rate ($0,5$ V/µs). Di praktikum, perbedaan fasa dapat diperiksa dengan osiloskop mode dua kanal atau mode XY, yang untuk inverting menampilkan garis miring turun dan untuk non-inverting garis miring naik.
+
+\end{enumerate}
+\end{document}
