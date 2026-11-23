@@ -1,0 +1,460 @@
+%======Setup=====================
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[numbers]{natbib}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+
+\newcommand{\n}{\newline}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+\captionsetup[figure]{justification=centering}
+\captionsetup{font=footnotesize}
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Gejala Transien Pada Rangkaian Linear (E7){\_}5001251011{\_}(1 - 5){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Gejala Transien Pada Rangkaian Linear (E7)\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
+    , \IEEEauthorblockN{Maulidina Rahma Azaria}% delete this line if not needed
+    , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+    Praktikum Gejala transien pada Rangkaian Linear bertujuan mengamati respons transien pada rangkaian RL, RC, dan RLC seri ketika diberi sumber tegangan gelombang persegi, serta mengukur konstanta waktu ($\tau$) pada rangkaian RL dan RC. Rangkaian disusun pada \textit{project board} menggunakan resistor, kapasitor, dan induktor, dengan \textit{function generator} sebagai sumber sinyal dan osiloskop untuk mengamati perubahan tegangan terhadap waktu. Konstanta waktu hasil pengukuran dihitung dari data tegangan dan waktu pada kurva osiloskop berdasarkan solusi persamaan diferensial rangkaian, kemudian dibandingkan dengan nilai teoretis dari komponen yang digunakan. Hasil pengamatan menunjukkan bahwa rangkaian RL dan RC memberikan respons eksponensial tanpa osilasi, sedangkan rangkaian RLC menghasilkan osilasi teredam sebelum mencapai keadaan tunak. Namun, konstanta waktu hasil pengukuran jauh lebih kecil daripada nilai teoretis, sehingga galat relatif pada kedua rangkaian mendekati 100\%. Penyimpangan ini diduga berasal dari ketidaksempurnaan sambungan, toleransi komponen, interferensi sinyal, dan ketelitian pembacaan osiloskop. Secara kualitatif, bentuk respons yang teramati sesuai dengan teori bahwa kapasitor dan induktor menyebabkan peralihan bertahap, sedangkan resistor menentukan kecepatannya.
+\end{abstract}
+
+\begin{IEEEkeywords}
+    Gejala Transien, Induktor, Kapasitor, Resistor, dan Rangkaian Linear. 
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge H} AMPIR semua perangkat elektronik, mulai dari charger ponsel hingga lampu kilat kamera, bekerja dengan rangkaian listrik yang sering dinyalakan, dimatikan, atau berubah kondisinya. Saat perubahan itu terjadi, arus dan tegangan tidak langsung mencapai nilai akhirnya, tetapi melewati masa peralihan terlebih dahulu. Masa peralihan inilah yang disebut gejala transien. Mempelajarinya penting karena lonjakan arus atau tegangan sesaat dapat merusak komponen, sedangkan lamanya masa peralihan menentukan seberapa cepat suatu rangkaian merespons, misalnya pada rangkaian pewaktu dan penyaring sinyal. Untuk memahaminya, perlu mengenal terlebih dahulu jenis rangkaian, komponen penyusunnya, dan bagaimana komponen itu membentuk masa peralihan.
+
+Rangkaian linear adalah rangkaian yang komponennya memiliki hubungan arus dan tegangan yang berbanding lurus, sehingga pengaruh beberapa sumber listrik dapat dihitung satu per satu lalu dijumlahkan. Resistor, kapasitor, dan induktor termasuk komponen linear. Rangkaian seperti ini dianalisis dengan dua aturan dasar Kirchhoff: jumlah tegangan dalam satu lintasan tertutup sama dengan nol ($\sum v = 0$), dan jumlah arus yang masuk ke suatu titik sama dengan jumlah arus yang keluar ($\sum i = 0$). Karena komponennya linear, persamaan yang terbentuk juga berbentuk linear dan dapat diselesaikan secara sistematis. Inilah alasan gejala transien pada rangkaian linear dapat diprediksi dengan baik\cite{alexander2021fundamentals},\cite{hayt_kemmerly_2019}.
+
+Resistor bekerja dengan cara menghambat gerak muatan listrik. Di dalam bahan resistor, elektron yang bergerak terus-menerus bertumbukan dengan atom-atom penyusun bahan tersebut. Tumbukan ini membuat gerak elektron terhambat dan sebagian energinya berubah menjadi panas. Cara kerjanya mirip air yang mengalir melalui pipa sempit, semakin sempit pipanya, semakin sulit air mengalir. Hubungan antara tegangan $V$, arus $I$, dan hambatan $R$ dirumuskan oleh hukum Ohm:
+$V = I R$
+Resistor tidak menyimpan energi, sehingga arus dan tegangannya langsung mengikuti perubahan sumber tanpa jeda. Karena itu, resistor tidak menciptakan masa peralihan sendiri. Perannya adalah mengatur seberapa cepat atau lambat kapasitor atau induktor yang terhubung dengannya menyesuaikan diri, sehingga nilai hambatan ikut menentukan lamanya gejala transien~\cite{dorfIntroductionElectricCircuits2010}.
+
+Kapasitor tersusun dari dua pelat konduktor yang dipisahkan oleh bahan penyekat (dielektrik), sehingga muatan tidak dapat melompat langsung dari satu pelat ke pelat lainnya. Ketika kapasitor dihubungkan ke sumber tegangan, elektron menumpuk di satu pelat dan meninggalkan pelat yang lain. Penumpukan muatan berlawanan ini membentuk medan listrik di antara kedua pelat, dan di sinilah energi disimpan. Proses ini mirip mengisi tangki air: pada awalnya air masuk dengan deras, tetapi semakin penuh tangki, semakin lambat aliran masuknya. Demikian pula, arus pengisian kapasitor besar di awal lalu mengecil, karena tegangan kapasitor yang terus naik semakin mengimbangi tegangan sumber. Akibatnya, tegangan kapasitor tidak dapat berubah secara mendadak dan selalu naik atau turun secara bertahap. Saat sumber dilepas dan kapasitor dihubungkan ke beban, muatan yang tersimpan mengalir keluar sehingga tegangannya turun perlahan, yang disebut proses pengosongan~\cite{dorfIntroductionElectricCircuits2010}.
+
+Induktor merupakan komponen yang umumnya berupa kawat yang digulung membentuk kumparan. Ketika arus mengalir melalui kawat, muncul medan magnet di sekitarnya, dan gulungan kawat membuat medan ini menjadi kuat serta terkonsentrasi. Di sinilah energi disimpan dalam bentuk medan magnet. Jika arus berubah, medan magnet ikut berubah, dan perubahan medan ini membangkitkan tegangan di dalam kumparan itu sendiri. Arah tegangan tersebut selalu melawan perubahan arus yang menyebabkannya, sebagaimana dijelaskan oleh hukum Faraday dan hukum Lenz. Karena itu, induktor bersifat seperti benda berat yang sulit dipercepat atau dihentikan secara tiba-tiba. Berbeda dari kapasitor, pada induktor yang tidak dapat berubah mendadak adalah arusnya. Kapasitor dan induktor sama-sama bersifat menyimpan dan menunda, sehingga keduanya menjadi penyebab utama munculnya masa peralihan pada rangkaian~\cite{alexander2021fundamentals,horowitzArtElectronics2015}.
+
+Orde rangkaian ditentukan oleh jumlah komponen penyimpan energi di dalamnya. Rangkaian orde-1, yaitu RC (resistor-kapasitor) atau RL (resistor-induktor), hanya memiliki satu penyimpan energi. Pada rangkaian RC, resistor membatasi arus yang mengisi kapasitor sehingga proses pengisian berlangsung bertahap. Pada rangkaian RL, induktor melawan kenaikan arus sehingga arus naik perlahan menuju nilai akhirnya. Kecepatan respons keduanya diukur dengan konstanta waktu $\tau$, yaitu ukuran lamanya rangkaian menyesuaikan diri:
+\begin{equation}    
+\tau = RC \quad \text{(RC)}, \qquad \tau = \frac{L}{R} \quad \text{(RL)}
+\end{equation}
+Semakin besar nilai $\tau$, semakin lambat rangkaian merespons. Rangkaian orde-2, seperti RLC, memiliki dua penyimpan energi, yaitu kapasitor dan induktor, sehingga energi dapat berpindah bolak-balik di antara keduanya, dari medan listrik kapasitor ke medan magnet induktor, lalu kembali lagi, seperti ayunan yang bergerak bolak-balik. Resistor bertugas meredam ayunan ini dengan mengubah sebagian energi menjadi panas pada setiap putaran. Jika peredaman besar, rangkaian kembali ke kondisi akhirnya dengan lambat tanpa berayun. Jika peredaman pas, kembalinya paling cepat tanpa berayun. Jika peredaman kecil, arus dan tegangan berayun naik-turun sebelum akhirnya tenang~\cite{hayt_kemmerly_2019,alexander2021fundamentals,horowitzArtElectronics2015}.
+
+Gejala transien adalah perubahan sementara arus dan tegangan yang terjadi ketika kondisi rangkaian berubah, misalnya saat saklar dibuka atau ditutup, sampai komponen penyimpan energi selesai menyesuaikan diri dengan kondisi baru. Tanggapan rangkaian dapat dipandang sebagai gabungan dua bagian, yaitu bagian transien yang perlahan menghilang, dan bagian tunak (steady state) yang menetap setelahnya. Pada rangkaian orde-1, bagian transien mengecil secara bertahap dan umumnya dianggap selesai setelah sekitar lima kali konstanta waktu, karena saat itu rangkaian sudah mencapai sekitar 99$\%$ dari nilai akhirnya. Dengan demikian, resistor menentukan kecepatan peralihan, kapasitor dan induktor menyebabkan peralihan itu ada karena sifat keduanya yang menyimpan energi dan menolak perubahan mendadak, dan orde rangkaian menentukan apakah peralihan berlangsung mulus atau berayun. Pemahaman inilah yang dibutuhkan untuk merancang rangkaian yang aman dan andal~\cite{hayt_kemmerly_2019, alexander2021fundamentals}.
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+
+Pada praktikum ini terdapat beberapa alat dan bahan yang digunakan, di antaranya \textit{Function Generator} sebagai penghasil sinyal dan tegangan, Osiloskop sebagai alat ukur dan visualiasi sinyal, \textit{Project Board} sebagai tempat merakit rangkaian, Kapasitor 10$\mu F$ sebagai komponen utama, resistor 1 $k\Omega$ sebagai penghambat dan induktor 100 $mH$ sebagai induktansinya. 
+
+\subsection{\textit{Skema Alat}}
+Berikut ini adalah skema alat pada praktikum kali ini, skema alat diberikan pada Gambar~\ref{fig:skema1}, Gambar~\ref{fig:skema2}, dan Gambar~\ref{fig:skema3}.
+
+\subsection{\textit{Langkah Kerja}}
+Praktikum ini dimulai dengan rangkaian RL dirangkai sesuai dengan skema kemudian dan diatur pada sinyal \textit{square}, hasil keluaran sinyal dari osiloskop diamati dan didokumentasikan.
+Selanjutnya, rangkaian RC dirangkai sesuai dengan skema dan sinyalnya diatur pada square kemudian hasil keluarannya pada osiloskop di amati dan didokumentasikan.
+Setelah itu, Rangkaian RLC dirangkai sesuai dengan skema dan sinyalnya diatur pada square kemudian hasil keluarannya pada osiloskop di amati dan didokumentasikan.
+
+\subsection{\textit{Diagram Alir}}
+Berikut ini adalah diagram alir dari praktikum ini, diberikan pada Lampiran, Gambar~\ref{fig:dalir1}, Gambar~\ref{fig:dalir2}, dan Gambar~\ref{fig:dalir3}.
+
+\subsection{\textit{Persamaan yang Digunakan}}
+Praktikum ini menggunakan beberapa persamaan-persamaan untuk menganalisis data yang diperoleh dari pengukuran.
+Persamaan yang digunakan antara lain, persamaan untuk mencari nilai konstanta waktu rangkaian RL berdasarkan komponen,
+\begin{equation}
+    \tau = \frac{L}{R}
+\end{equation}
+Persamaan untuk mencari nilai konstanta waktu RL berdasarkan data pengukuran,
+\begin{equation}
+    \tau = \frac{-t}{\ln{\frac{V_c}{V_0}}}
+\end{equation}
+Persamaan untuk mencari nilai konstanta waktu rangkaian RC berdasarkan komponen,
+\begin{equation}
+    \tau = RC
+\end{equation}
+Persamaan untuk mencari nilai konstanta waktu RC berdasarkan data pengukuran,
+\begin{equation}
+    \tau = \frac{-t}{\ln\!\left(1-\dfrac{V_C}{\epsilon_0}\right)}
+\end{equation}
+dan terakhir, persamaan untuk mencari error dari hasil pengukuran dan perhitungan,
+\begin{equation}
+    \text{Error} = \frac{|\text{Teoritis} - \text{Pengukuran}|}{\text{Teoritis}}\times 100
+\end{equation}
+Persamaan tersebut akan digunakan untuk melakukan analisis terhadap data yang didapatkan dari pengukuran.
+
+
+
+\section{HASIL DAN PEMBAHASAN}
+\subsection{\textit{Analisis Data}}
+Berikut ini adalah hasil pengukuran yang dilakukan pada praktikum ini:
+\begin{table}
+    \setlength{\tabcolsep}{30pt}
+    \centering
+    \caption{Tabel Hasil Pengukuran Rangkaian RL}
+    \label{tab:hasil_RL}
+    \begin{tabular}{cc}
+        \hline\hline 
+        \textbf{Parameter} & \textbf{Nilai Pengukuran} \\
+        \hline
+        $V_{pp}$ & 808.mV \\
+        $V_L$ & 561.6 mV \\
+        $t_L$ & $1.22 \times 10^{-8}$ s \\
+        \hline \hline
+    \end{tabular}
+\end{table}
+
+\begin{table}
+    \setlength{\tabcolsep}{30pt}
+    \centering
+    \caption{Tabel Hasil Pengukuran Rangkaian RC}
+    \label{tab:hasil_RC}
+    \begin{tabular}{cc}
+        \hline\hline 
+        \textbf{Parameter} & \textbf{Nilai Pengukuran} \\
+        \hline
+        $V_{pp}$ & 56.0 mV \\
+        $V_C$ & 52.8 mV \\
+        $t_C$ & $1.6 \times 10^{-8}$ s \\
+        \hline \hline
+    \end{tabular}
+\end{table}
+Data ini kemudian akan diolah dan dianalisis pada bagian berikutnya. 
+\subsection{\textit{Analisis Perhitungan}}
+Pada praktikum kali ini, idapatkan hasil perhitungan
+rangkaian RL dan RC untuk mengetahui nilai
+konstanta waktu menggunakan rumus pada persamaan diatas.
+\begin{align*}
+R &= 1k \Omega = 1000 \Omega \\
+L &= 100 mH = 0.1 H \\
+C &= 10 \mu F = 10^{-5} F
+\end{align*}
+Maka untuk mencari $\tau_C$ dan $\tau_L$,
+\begin{align*}
+\tau_L &= \frac{L}{R} = \frac{0.1}{1000} = 10^{-4} \\
+\tau_C &= RC = 1000 \times 10^{-5} = 10^{-2}
+\end{align*}
+Kemudian untuk mencari nilai $\tau_C$ dan $\tau_L$ dengan nilai hasil pengamatan, maka,
+\begin{align*}
+\tau_L &= \frac{-t}{\ln{\frac{V_c}{V_0}}} = \frac{-1.22 \times 10^{-8}}{\ln{\frac{561.6}{808}}} = 3.354\times10^{-8}\\
+\tau_C &= \frac{-t}{\ln\!\left(1-\dfrac{V_C}{\epsilon_0}\right)} = \dfrac{1.6\times10^{-8}}{2.862}\approx 5.6\times10^{-9}
+\end{align*}
+
+Kemudian setelah didapatkan nilainya, dicari nilai error antara nilai teoretis dan nilai pengukuran.
+\begin{align*}
+ \text{Error} &= \frac{|\text{Teoritis} - \text{Pengukuran}|}{\text{Teoritis}}\times 100 \\&= \frac{| 10^{-4} - 3.354\times10^{-8}|}{10^{-4}} \times 100 = 99.96646\%
+\\ \\
+\text{Error} &= \frac{|\text{Teoritis} - \text{Pengukuran}|}{\text{Teoritis}}\times 100 \\&= \frac{  10^{-2} - 5.6\times10^{-9}}{10^{-2}}\times 100 = 99.999944\%
+\end{align*}
+
+Hasil Pengukuran disajikan dalam tabel~\ref{tab:hasil_perhitungan}
+
+\begin{table}
+    \setlength{\tabcolsep}{12pt}
+    \centering
+    \caption{Tabel Hasil Perhitungan Nilai Konstanta Waktu}
+    \label{tab:hasil_perhitungan}
+    \begin{tabular}{cccc}
+        \hline\hline 
+        \textbf{Parameter} & \textbf{Pengukuran} & \textbf{Teoritis} & \textbf{Error} \\
+        \hline
+        $\tau_L$ & $3.354\times10^{-8}$ & $10^{-4}$ &$9.96646\%$ \\
+        $\tau_C$ & $5.6\times10^{-9}$ & $10^{-2}$ & $9.999944\%$ \\
+        \hline \hline
+    \end{tabular}
+\end{table}
+
+\subsection{\textit{Grafik}}
+Pada grafik rangkaian RL seri orde-1 (Gambar~\ref{fig:grafik1}) terlihat bahwa arus
+atau tegangan meningkat secara bertahap saat sumber
+tegangan diberikan, kemudian menurun perlahan ketika
+sumber dilepaskan. Hal ini terjadi karena induktor menahan
+perubahan arus secara tiba-tiba akibat sifatnya yang
+menyimpan energi dalam bentuk medan magnet. Kurva naik
+dan turunnya menunjukkan karakteristik eksponensial yang
+khas pada gejala transien. Waktu yang dibutuhkan hingga
+arus mencapai keadaan tunak ditentukan oleh konstanta
+waktu. Semakin besar induktansi atau semakin kecil
+resistansi, maka respon transien akan berlangsung lebih lama.
+
+Pada grafik rangkaian RC seri orde-1 (Gambar~\ref{fig:grafik2}) terlihat bahwa
+tegangan kapasitor meningkat perlahan dari nol menuju nilai
+maksimum ketika proses pengisian terjadi, kemudian
+menurun kembali saat kapasitor melepaskan muatannya.
+Gejala ini menggambarkan proses transien yang dipengaruhi
+oleh kemampuan kapasitor menyimpan energi listrik dalam
+bentuk medan listrik. Bentuk kurva eksponensial
+menandakan bahwa tegangan tidak berubah secara instan,
+melainkan bergantung pada konstanta waktu. Nilai $\tau$
+menentukan seberapa cepat kapasitor terisi atau terlepas
+muatannya. Semakin besar nilai resistansi atau kapasitansi,
+semakin lama waktu yang dibutuhkan untuk mencapai
+keadaan stabil.
+
+Grafik rangkaian RLC seri orde-2 (Gambar~\ref{fig:grafik3}) menunjukkan adanya
+osilasi atau getaran tegangan yang menurun terhadap waktu
+sebelum mencapai keadaan tunak. Fenomena ini muncul
+akibat adanya kombinasi energi antara induktor dan kapasitor
+yang saling bertukar melalui proses resonansi. Pada awalnya,
+energi yang tersimpan dalam kapasitor berpindah ke
+induktor, menghasilkan ayunan tegangan yang berkurang
+secara bertahap karena adanya redaman oleh resistor. Bentuk
+gelombang menunjukkan karakteristik underdamped
+response yang khas pada sistem orde dua. Semakin besar nilai
+resistansi, amplitudo osilasi akan berkurang lebih cepat
+hingga sistem mencapai kondisi stabil.
+
+\subsection{Pembahasan}
+Praktikum Gejala Transien Pada Rangkaian Linear bertujuan untuk mengamati dan menganalisis respons transien pada rangkaian RL, RC, dan RLC ketika sumber
+tegangan DC diberikan atau dihentikan secara tiba-tiba, mengukur konstanta waktu (time constant) pada rangkaian RL dan RC, serta memahami
+pengaruhnya terhadap durasi gejala transien, dan membandingkan dan menginterpretasikan respons transien dari ketiga jenis rangkaian untuk
+memahami perbedaan karakteristik masing-masing. Metodologi percobaan
+dilakukan dengan menyusun tiga rangkaian berbeda yaitu
+RL, RC, dan RLC pada project board sesuai dengan skema
+yang telah ditentukan. Audio generator digunakan untuk
+menghasilkan sinyal square wave sebagai sumber tegangan,
+sedangkan osiloskop dimanfaatkan untuk mengamati
+perubahan tegangan terhadap waktu. Hasil pengamatan
+direkam dalam bentuk grafik untuk dianalisis dan
+dibandingkan dengan teori.
+
+Prinsip kerja rangkaian ini didasarkan pada sifat
+komponen pasif dalam menyimpan dan melepas energi. Pada
+rangkaian RL, induktor menahan perubahan arus secara
+mendadak karena menyimpan energi dalam bentuk medan
+magnet. Pada rangkaian RC, kapasitor berperan menyimpan
+energi dalam bentuk medan listrik yang menyebabkan
+tegangan tidak langsung berubah. Sedangkan pada rangkaian
+RLC, interaksi antara induktor dan kapasitor menghasilkan
+pertukaran energi yang menimbulkan osilasi sebelum
+akhirnya teredam oleh resistor. Proses pengisian dan
+pelepasan energi inilah yang menyebabkan terjadinya respon
+transien sebelum sistem mencapai kondisi stabil. Dengan
+demikian, setiap jenis rangkaian menunjukkan karakteristik
+unik yang bergantung pada nilai resistansi, induktansi, dan
+kapasitansi yang dimilikinya.
+
+Berdasarkan hasil pengamatan pada ketiga grafik, rangkaian orde-1 dan orde-2 menunjukkan perbedaan karakteristik respon transien yang mendasar sebelum mencapai keadaan tunak. Rangkaian RL seri (Gambar~\ref{fig:grafik1}) dan RC seri (Gambar~\ref{fig:grafik2}) sama-sama menghasilkan kurva naik dan turun secara eksponensial tanpa osilasi, di mana kecepatan respon keduanya dikendalikan oleh konstanta waktu ($\tau = L/R$ pada induktor yang menahan perubahan arus melalui medan magnet, serta $\tau = RC$ pada kapasitor yang menahan perubahan tegangan melalui medan listrik). Sebaliknya, rangkaian RLC seri orde-2 (Gambar~\ref{fig:grafik3}) memunculkan osilasi tegangan teredam (underdamped response) akibat terjadinya pertukaran energi secara bolak-balik antara medan listrik kapasitor dan medan magnet induktor, dengan resistor yang berperan meredam amplitudo ayunan agar sistem segera stabil.
+
+Hasil dari analisis data menunjukkan bahwa konstanta waktu ($\tau$) untuk rangkaian RL sebesar $3.354\times10^{-8}$ dan untuk RC sebesar $5.6\times10^{-9}$. Nilai ini dibandingkan dengan dengan tingkat kesalahan $99\%$ untuk keduanya. Dari data ini terlihat
+bahwa respon transien rangkaian RC berlangsung lebih lama
+dibandingkan RL, karena kapasitor memerlukan waktu lebih
+banyak untuk mengisi dan mengosongkan muatan
+dibandingkan induktor dalam menyimpan energi magnetik.
+Sedangkan pada RLC, fenomena osilasi menunjukkan
+adanya keseimbangan energi antara dua elemen penyimpan
+yang bekerja bergantian.
+
+Gejala fisis pada rangkaian bermula saat tegangan sumber diterapkan, memicu respons kapasitor maupun induktor untuk melawan perubahan arus atau tegangan secara instan. Selama fase transien awal ini, energi terkumpul dalam bentuk medan listrik pada kapasitor dan medan magnet pada induktor. Seiring berjalannya waktu, aliran energi antara komponen penyimpan tersebut dan resistor mengakibatkan disipasi daya berupa panas. Setelah melewati beberapa periode konstanta waktu ($\tau$), fluktuasi arus dan tegangan meluruh hingga sistem mencapai keadaan tunak (steady state), di mana transfer energi berhenti secara signifikan dan seluruh komponen beroperasi secara stabil pada nilai arus serta tegangan yang konstan.
+
+Apabila resistor dihilangkan dari masing-masing
+rangkaian, maka karakteristik kurva tegangan akan berubah
+drastis. Pada rangkaian RL dan RC, ketiadaan resistor
+menyebabkan tidak adanya faktor redaman, sehingga
+perubahan arus dan tegangan menjadi terlalu cepat dan
+mendekati perubahan instan. Sedangkan pada rangkaian
+RLC, ketiadaan resistor mengakibatkan sistem berosilasi
+terus-menerus tanpa redaman, membentuk respon undamped
+oscillation. Hal ini menunjukkan pentingnya resistor sebagai
+elemen peredam yang menentukan kestabilan sistem transien.
+
+Faktor error dalam percobaan ini dapat disebabkan oleh
+ketidaksempurnaan sambungan pada rangkaian, toleransi
+nilai komponen pasif seperti resistor, kapasitor, dan induktor
+yang berbeda dari nilai nominalnya, serta interferensi sinyal
+dari perangkat sekitar yang memengaruhi hasil pengukuran
+osiloskop. Selain itu, penyimpangan juga dapat timbul akibat
+ketidakstabilan sumber sinyal dari audio generator atau
+adanya pengaruh frekuensi lingkungan. Semua faktor
+tersebut dapat menyebabkan perbedaan antara hasil
+perhitungan teoritis dan hasil pengukuran eksperimen.
+
+
+\section{KESIMPULAN}
+
+Kesimpulan dari praktikum Gejala Transien pada Rangkaian Linear ini yaitu:
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}
+    \item Berdasarkan hasil pengamatan, respon transien pada
+rangkaian RL, RC, dan RLC menunjukkan perilaku
+yang berbeda ketika sumber tegangan diberikan atau
+dihentikan secara tiba-tiba. Pada rangkaian RL, arus
+meningkat secara bertahap karena induktor menahan
+perubahan arus mendadak. Pada rangkaian RC,
+tegangan kapasitor berubah perlahan mengikuti proses
+pengisian dan pengosongan muatan. Sementara pada
+rangkaian RLC, tampak adanya osilasi teredam akibat
+interaksi antara induktor dan kapasitor yang saling
+bertukar energi hingga mencapai kondisi steady state.
+
+\item Dari hasil pengukuran, konstanta waktu ($\tau$) pada
+rangkaian RL diperoleh sebesar $3.354\times10^{-8}$ s, sedangkan
+pada rangkaian RC sebesar $5.6\times10^{-9}$. Nilai tersebut
+menunjukkan bahwa konstanta waktu berbanding lurus
+dengan durasi gejala transien yang terjadi semakin besar
+nilai $\tau$, semakin lama waktu yang dibutuhkan untuk
+mencapai keadaan stabil. Hal ini membuktikan bahwa
+nilai induktansi, kapasitansi, serta resistansi
+berpengaruh langsung terhadap cepat atau lambatnya
+respon sistem terhadap perubahan tegangan.
+
+\item Hasil perbandingan menunjukkan bahwa respon
+transien pada ketiga rangkaian memiliki karakteristik
+yang khas. Rangkaian RL menunjukkan respon arus
+eksponensial tanpa osilasi, rangkaian RC
+memperlihatkan perubahan tegangan eksponensial
+akibat pengisian dan pengosongan kapasitor, sedangkan
+rangkaian RLC menampilkan respon berosilasi yang
+teredam karena kombinasi energi antara induktor dan
+kapasitor.
+
+\end{enumerate}
+
+
+\vspace*{1em}
+\newpage
+\section*{LAMPIRAN}
+
+ %========================= TABEL =====================
+ %========================= figure 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.5\textwidth]{Skema_E7_RC.jpeg}
+    \caption{Skema Alat Rangkaian RC}
+    \label{fig:skema1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.5\textwidth]{Skema_E7_RL.jpeg}
+    \caption{Skema Alat Rangkaian RL}
+    \label{fig:skema2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.5\textwidth]{Skema_E7_RLC.jpeg}
+    \caption{Skema Alat Rangkaian RLC}
+    \label{fig:skema3}
+\end{figure}
+
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.4\textwidth]{Dalir_E7_1.jpeg}
+    \caption{Diagram Alir Rangkaian RL}
+    \label{fig:dalir1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.4\textwidth]{Dalir_E7_2.jpeg}
+    \caption{Diagram Alir Rangkaian RC}
+    \label{fig:dalir2}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.4\textwidth]{Dalir_E7_3.jpeg}
+    \caption{Diagram Alir Rangkaian RLC}
+    \label{fig:dalir3}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.4\textwidth]{Grafik_E7_1.jpeg}
+    \caption{Grafik Hasil Osiloskop Rangkaian RL}
+    \label{fig:grafik1}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.4\textwidth]{Grafik_E7_2.jpeg}
+    \caption{Grafik Hasil Osiloskop Rangkaian RC}
+    \label{fig:grafik2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.4\textwidth]{Grafik_E7_3.jpeg}
+    \caption{Grafik Hasil Osiloskop Rangkaian RLC}
+    \label{fig:grafik3}
+\end{figure}
+
+
+
+\newpage
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+.
+
+\bibliography{bibliography}
+\bibliographystyle{unsrtnat}
+
+\newpage
+
+\end{document}
