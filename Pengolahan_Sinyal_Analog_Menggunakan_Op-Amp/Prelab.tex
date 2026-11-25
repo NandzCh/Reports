@@ -1,0 +1,309 @@
+\documentclass{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{array}
+\usepackage{circuitikz}
+\usepackage{siunitx}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\newcommand{\n}{\newline}
+\newcommand{\italic}{\textit}
+\newcommand{\itembf}{\item \textbf}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+
+
+\title{\textbf{Prelab: Pengolahan Sinyal Analog Menggunakan Op-Amp (E9)}}
+\author{Ananda Akbar Choiruna \\ 5001251011 \\ Departemen Fisika, Insitut Teknologi Sepuluh Nopember}
+\date{30 Oktober 2026}
+\begin{document}
+\maketitle
+\begin{enumerate}
+   \itembf{Jelaskan pengertian dan prinsip kerja penguat operasional sebagai komparator, diferensial,
+integrator, dan diferensiator}\n
+\begin{itemize}
+\item \textbf{Komparator:} membandingkan dua tegangan dan memberi keluaran biner:
+
+\[
+V_{out} =
+\begin{cases}
++V_{sat}, & V_+ > V_- \\
+-V_{sat}, & V_+ < V_-
+\end{cases}
+\]
+
+Karena $A_{OL}$ sangat besar (sekitar $10^5$), selisih input yang sangat kecil sudah cukup untuk membuat keluaran jenuh:
+
+\[|V_+ - V_-| > \frac{V_{sat}}{A_{OL}} \approx \text{beberapa } \mu\text{V}\]
+
+\item \textbf{Penguat Diferensial:} Rangkaian ini menguatkan selisih dua sinyal dan menolak sinyal yang sama pada kedua input (common-mode). Konfigurasinya memakai $R_1$ dan $R_2$ pada jalur $V_1$, serta $R_3$ dan $R_4$ pada jalur $V_2$.
+\[\boxed{V_{out} = \frac{R_2}{R_1}\,(V_2 - V_1)}\]
+
+\item \textbf{Integrator:} Konfigurasinya adalah inverting dengan resistor $R$ di input dan kapasitor $C$ di umpan balik.
+
+Penurunan: terminal inverting adalah virtual ground, sehingga arus input $i = \dfrac{V_{in}}{R}$. Arus ini seluruhnya mengalir ke kapasitor:
+
+\[i_C = C\frac{d(0 - V_{out})}{dt} = -C\frac{dV_{out}}{dt} = \frac{V_{in}}{R}\]
+
+Integrasikan kedua sisi:
+
+\[\boxed{V_{out}(t) = -\frac{1}{RC}\int_0^t V_{in}(t')\,dt' + V_{out}(0)}\]
+
+\item \textbf{Diferensiator:} Ini adalah kebalikan integrator: $R$ dan $C$ bertukar posisi, dengan $C$ di input dan $R$ di umpan balik.
+
+Penurunan: arus melalui kapasitor $i = C\dfrac{dV_{in}}{dt}$ mengalir seluruhnya ke $R$:
+
+\[V_{out} = -R\,i\]
+\[\boxed{V_{out}(t) = -RC\,\frac{dV_{in}(t)}{dt}}\]
+
+Domain frekuensi:
+
+\[H(j\omega) = -j\omega RC \;\Rightarrow\; |H| = \omega RC, \quad \angle H = -90^\circ\]
+
+Gain naik $+20$ dB/dekade, sehingga berperilaku seperti high-pass. Contoh: gelombang segitiga menjadi gelombang kotak.
+
+\end{itemize}
+
+\itembf{Jelaskan bagaimana tegangan keluaran yang dihasilkan oleh komparator apabila tegangan
+masukan pada terminal non-inverting lebih besar dibandingkan terminal inverting, serta jika
+kondisinya terbalik, dan jelaskan alasan terjadinya perbedaan tersebut!}\n
+
+Pada saat kondisi input non-inverting besar, keluarannya akan menjadi $+V_{sat}$ dan saat kondisi input inverting lebih besar, keluarannya menjadi $V_{sat}$.
+$V_{sat}$ adalah tegangan jenuh keluaran, yaitu level tertinggi atau terendah yang bisa dicapai op-amp. Nilainya ditentukan oleh tegangan catu daya.
+Alasan perbedaan keluaran tersebut antara lain:
+\begin{itemize}
+
+\item Model op-amp tanpa umpan balik.\n
+Op-amp memperkuat selisih kedua inputnya:
+\[V_{out} = A_{OL}\,(V_+ - V_-)\]
+Pada komparator tidak ada umpan balik negatif, sehingga gain yang bekerja adalah gain loop terbuka $A_{OL}$. Nilainya sangat besar, sekitar $10^5$ untuk op-amp serbaguna.
+
+\item Tegangan keluaran dibatasi catu daya.\n
+Rumus di atas hanya berlaku selama keluaran berada di antara kedua rail. Keluaran fisik tidak bisa melebihi catu daya, sehingga:
+\[-V_{sat} \le V_{out} \le +V_{sat}\]
+Contoh dengan $V_+ = 1{,}001$ V, $V_- = 1{,}000$ V, dan $A_{OL}=10^5$. Selisih inputnya hanya 1 mV, tetapi secara teoretis:
+\[V_{out} = 10^5 \times 1\ \text{mV} = 100\ \text{V}\]
+Nilai ini jauh melampaui catu daya, sehingga keluaran terkunci di $+V_{sat}$. Jika $V_+$ dan $V_-$ ditukar, hasil teoretisnya $-100$ V, dan keluaran terkunci di $-V_{sat}$.
+
+\item Daerah transisi yang sangat sempit.\n
+Keluaran hanya berada di antara dua level jika selisih input sangat kecil:
+
+\[|V_+ - V_-| < \frac{V_{sat}}{A_{OL}}\]
+
+Dengan $V_{sat}=12$ V dan $A_{OL}=10^5$, lebarnya sekitar $120\ \mu$V. Selisih sekecil ini praktis tidak teramati, sehingga komparator tampak hanya punya dua keadaan.
+
+\end{itemize}
+
+\itembf{Penguat operasional sebagai diferensial, integrator, dan diferensiator dapat melakukan
+perhitungan matematis secara analog, seperti pengurangan, integral, dan turunan. Mengapa
+perhitungan matematis tersebut dapat direpresentasikan dalam bentuk rangkaian elektronika?}\n
+
+Perhitungan matematis dapat direpresentasikan oleh rangkaian op-amp karena persamaan fisika rangkaian dan operasi matematika memiliki bentuk yang sama. Rangkaian elektronika analog tidak “menghitung angka” seperti komputer digital, tetapi menyelesaikan persamaan diferensial/integral secara kontinu melalui hukum Kirchhoff dan sifat komponen.
+\begin{enumerate}
+    \item \textbf{Tegangan dan arus sebagai variabel analog.}  
+    Besaran fisik \(V(t)\) dan \(I(t)\) dipakai sebagai ``angka'' yang berubah terhadap waktu.
+
+    \item \textbf{Resistor melakukan penskalaan/perbandingan.}  
+    Hukum Ohm:
+    \[
+        V=IR
+    \]
+    sehingga rasio resistor dapat merepresentasikan penguatan atau pengurangan.
+
+    \item \textbf{Kapasitor menyimpan muatan dan menghasilkan integral/turunan.}  
+    Hubungan dasar kapasitor:
+    \[
+        Q=CV,\qquad I=C\frac{dV}{dt},\qquad V=\frac{1}{C}\int I\,dt.
+    \]
+    Inilah dasar operasi \textbf{integrator} dan \textbf{diferensiator}.
+
+    \item \textbf{Op-amp dengan umpan balik memaksa hubungan tertentu.}  
+    Karena penguatan op-amp sangat besar, dengan umpan balik negatif terbentuk \emph{virtual ground}. Akibatnya arus masukan dipaksa mengalir melalui elemen umpan balik, sehingga persamaan rangkaian menjadi persamaan matematis yang diinginkan.
+\end{enumerate}
+
+\itembf{Sebutkan perbedaan antara op-amp sebagai rangkaian integrator dan diferensiator berdasarkan
+persamaan, elemen feedback, gain, noise, dan kegunaanya}\n
+Berikut perbedaan rangkaian op-amp integrator dan diferensiator ditinjau dari persamaan, elemen umpan balik (feedback), gain, noise, dan kegunaannya.
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|p{2.8cm} |p{5.2cm}| p{5.2cm}|}
+\toprule
+\textbf{Aspek} & \textbf{Integrator} & \textbf{Diferensiator} \\
+\midrule
+
+\textbf{Persamaan} &
+\[
+V_{\mathrm{out}}=-\frac{1}{RC}\int V_{\mathrm{in}}(t)\,dt
+\]
+Keluaran sebanding dengan integral masukan terhadap waktu. &
+\[
+V_{\mathrm{out}}=-RC\,\frac{dV_{\mathrm{in}}(t)}{dt}
+\]
+Keluaran sebanding dengan turunan masukan terhadap waktu. \\
+\midrule
+\textbf{Elemen feedback} &
+Kapasitor \(C\) berada di jalur umpan balik; resistor \(R\) di masukan. &
+Resistor \(R\) berada di jalur umpan balik; kapasitor \(C\) di masukan. \\
+\midrule
+\textbf{Gain} &
+Fungsi alih:
+\[
+\frac{V_{\mathrm{out}}(s)}{V_{\mathrm{in}}(s)}=-\frac{1}{sRC}
+\]
+Gain berbanding terbalik dengan frekuensi. Pada DC (\(s=0\)) gain tak hingga (secara ideal), sehingga cenderung jenuh/drift. &
+Fungsi alih:
+\[
+\frac{V_{\mathrm{out}}(s)}{V_{\mathrm{in}}(s)}=-sRC
+\]
+Gain berbanding lurus dengan frekuensi. Pada frekuensi tinggi gain meningkat, sehingga rentan terhadap noise frekuensi tinggi dan osilasi. \\
+\midrule
+\textbf{Noise} &
+Bersifat low-pass terhadap noise: noise frekuensi tinggi diredam karena gain menurun pada frekuensi tinggi. Namun rentan terhadap drift DC dan offset karena penguatan DC sangat besar. &
+Bersifat high-pass terhadap noise: noise frekuensi tinggi diperkuat karena gain naik pada frekuensi tinggi. Sangat sensitif terhadap noise dan spike. \\
+\midrule
+\textbf{Kegunaan} &
+\begin{itemize}
+    \item Menghitung integral sinyal.
+    \item Pembentuk gelombang (mis.\ gelombang segitiga dari gelombang kotak).
+    \item Filter low-pass.
+    \item Pengolahan sinyal sensor dan rangkaian kontrol (aksi integral pada PID).
+\end{itemize} &
+\begin{itemize}
+    \item Menghitung turunan sinyal.
+    \item Deteksi tepi/pulsa (edge detection).
+    \item Pembentuk gelombang (mis.\ gelombang kotak dari gelombang segitiga).
+    \item Filter high-pass.
+\end{itemize} \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+\newpage
+\itembf{Buktikan persamaan matematis op-amp sebagai integrator dan diferensiator berdasarkan
+persamaan berikut}\n
+
+\textbf{Pembuktian Persamaan Op-Amp sebagai Integrator dan Diferensiator}
+
+Pembuktian ini didasarkan pada dua asumsi ideal op-amp dengan umpan balik negatif:
+\begin{enumerate}
+    \item \textbf{Virtual Ground:} Tegangan pada terminal masukan inverting (\(V_-\)) sama dengan terminal non-inverting (\(V_+\)). Jika \(V_+\) di-ground-kan (\(0\,\mathrm{V}\)), maka \(V_- = 0\,\mathrm{V}\).
+    \item \textbf{Arus Masukan Nol:} Karena impedansi masukan op-amp sangat besar (idealnya tak hingga), tidak ada arus yang mengalir masuk ke dalam terminal op-amp (\(I_- = 0\)).
+\end{enumerate}
+
+Berdasarkan Hukum Kirchhoff Arus (KCL) pada titik node inverting (\(V_-\)), arus yang mengalir melalui elemen masukan (\(I_{\mathrm{in}}\)) sama dengan arus yang mengalir melalui elemen umpan balik/feedback (\(I_f\)):
+\[
+I_{\mathrm{in}} = I_f
+\]
+
+\textbf{Pembuktian Rangkaian Integrator}
+Pada rangkaian integrator, resistor (\(R_1\)) dipasang di jalur masukan dan kapasitor (\(C_1\)) dipasang di jalur umpan balik.
+
+\begin{itemize}
+    \item Arus yang melewati resistor masukan \(R_1\):
+    \[
+    I_{\mathrm{in}} = \frac{V_{\mathrm{in}} - V_-}{R_1} = \frac{V_{\mathrm{in}} - 0}{R_1} = \frac{V_{\mathrm{in}}}{R_1}
+    \]
+    
+    \item Arus yang melewati kapasitor umpan balik \(C_1\). Hubungan arus dan tegangan pada kapasitor adalah \(I = C \frac{dV}{dt}\), sehingga:
+    \[
+    I_f = C_1 \frac{d(V_- - V_{\mathrm{out}})}{dt} = C_1 \frac{d(0 - V_{\mathrm{out}})}{dt} = -C_1 \frac{dV_{\mathrm{out}}}{dt}
+    \]
+\end{itemize}
+
+Substitusi ke persamaan KCL (\(I_{\mathrm{in}} = I_f\)):
+\[
+\frac{V_{\mathrm{in}}}{R_1} = -C_1 \frac{dV_{\mathrm{out}}}{dt}
+\]
+
+Susun ulang persamaan untuk mendapatkan \(dV_{\mathrm{out}}\):
+\[
+dV_{\mathrm{out}} = -\frac{1}{R_1 C_1} V_{\mathrm{in}} \, dt
+\]
+
+Integralkan kedua sisi terhadap waktu dari \(0\) sampai \(t\):
+\[
+\int_0^t dV_{\mathrm{out}} = -\frac{1}{R_1 C_1} \int_0^t V_{\mathrm{in}} \, dt
+\]
+
+\[
+V_{\mathrm{out}}(t) - V_{\mathrm{out}}(0) = -\frac{1}{R_1 C_1} \int_0^t V_{\mathrm{in}} \, dt
+\]
+
+Dengan menganggap kondisi awal \(V_{\mathrm{out}}(0) = 0\), maka terbukti:
+\[
+V_{\mathrm{out}} = -\frac{1}{R_1 C_1} \int_0^t V_{\mathrm{in}} \, dt
+\]
+
+\textbf{Pembuktian Rangkaian Diferensiator}
+Pada rangkaian diferensiator, posisi komponen ditukar: kapasitor (\(C_1\)) dipasang di jalur masukan dan resistor (\(R_1\)) dipasang di jalur umpan balik.
+
+\begin{itemize}
+    \item Arus yang melewati kapasitor masukan \(C_1\):
+    \[
+    I_{\mathrm{in}} = C_1 \frac{d(V_{\mathrm{in}} - V_-)}{dt} = C_1 \frac{d(V_{\mathrm{in}} - 0)}{dt} = C_1 \frac{dV_{\mathrm{in}}}{dt}
+    \]
+    
+    \item Arus yang melewati resistor umpan balik \(R_1\):
+    \[
+    I_f = \frac{V_- - V_{\mathrm{out}}}{R_1} = \frac{0 - V_{\mathrm{out}}}{R_1} = -\frac{V_{\mathrm{out}}}{R_1}
+    \]
+\end{itemize}
+
+Substitusi ke persamaan KCL (\(I_{\mathrm{in}} = I_f\)):
+\[
+C_1 \frac{dV_{\mathrm{in}}}{dt} = -\frac{V_{\mathrm{out}}}{R_1}
+\]
+
+Kalikan kedua sisi dengan \(-R_1\) untuk menyelesaikan persamaan terhadap \(V_{\mathrm{out}}\):
+\[
+V_{\mathrm{out}} = -R_1 C_1 \frac{dV_{\mathrm{in}}}{dt}
+\]
+
+Persamaan di atas terbukti sesuai dengan rumus diferensiator.
+
+\itembf{Jelaskan perbedaan antara rangkaian op-amp diferensial dan diferensiator!}\n
+Penguat diferensial melakukan operasi dengan mengurangi antara dua sinyal masukan secara linear, sementara operasi diferensiator melakukan operasi turunan dari sinyal masukan terhadap waktu. 
+
+\itembf{Jelaskan konsep pembagi tegangan yang dibentuk dengan 2 resistor, serta sebutkan persamaan
+tegangan keluarannya!}\n
+Ketika dua resistor dirangkai secara seri dan dihubungkan ke sumber tegangan ($V_{in}$), arus listrik (II) yang mengalir melalui kedua resistor tersebut adalah sama besar, karena tidak ada cabang di antara keduanya.
+
+Menurut Hukum Ohm, tegangan total ($V_{in}$) adalah hasil kali arus total dengan hambatan total seri ($R_1 + R_2$).
+
+Tegangan keluaran ($V_{out}$) biasanya diambil dari ujung resistor yang terhubung ke ground. Karena arus yang mengalir sama, maka tegangan pada $R_2$ adalah proporsi dari tegangan total berdasarkan perbandingan nilai resistansinya.
+\[V_{out} = V_{in}\left(\frac{R_2}{R_1 + R_2}\right)\]
+
+
+\itembf{Jelaskan bagaimana potensiometer dapat digunakan sebagai pengganti pembagi tegangan
+untuk mengatur tegangan keluaran?}
+Potensiometer pada dasarnya adalah dua resistor pembagi tegangan yang digabung menjadi satu komponen dengan nilai total yang tetap, namun titik tengahnya (wiper) dapat digeser.
+
+Jika terminal 1 dihubungkan ke tegangan masukan ($V_{in}$) dan terminal 3 dihubungkan ke ground, maka potensiometer bekerja persis seperti rangkaian pembagi tegangan dengan dua resistor.
+Tegangan keluaran ($V_{out}$) diambil dari terminal wiper (terminal 2), yang besarnya adalah tegangan pada bagian $R_2$. Menggunakan persamaan pembagi tegangan yang sama, kita dapatkan:
+\[V_{out} = V_{in}\left(\frac{R_2}{R_1 + R_2}\right)\]
+karena $R_1 + R_2 = R_{total}$, persamaannya dapar disederhanakan menjadi,
+\[V_{out} = V_{in}\left(\frac{R_2}{R_{total}}\right)\]
+
+\itembf{Pada rangkaian op-amp komparator, jika potensiometer diganti dengan sensor LDR (Light
+Dependent Resistor), apakah rangkaian tetap dapat berfungsi? Jelaskan}\n
+Pada dasarnya, potensiometer dan LDR sama-sama merupakan komponen aktif hambatan variabel. Perbedaanya hanyalah pada cara mengubah nilai hambatannya, di mana hambatan dari potensiometer diubah dengan menmutar kenop dan hambatan dari LDR diubah dengan menggunakan cahaya. 
+
+\end{enumerate}
+\end{document}
