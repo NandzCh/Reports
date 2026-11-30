@@ -1,0 +1,605 @@
+%======Setup=====================
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[numbers]{natbib}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{tabularx}
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+
+\newcommand{\n}{\newline}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+\captionsetup[figure]{justification=centering}
+\captionsetup{font=footnotesize}
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Op-Amp Sebagai Penguat Sinyal (E8){\_}5001251011{\_}(1 - 6){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Op-Amp Sebagai Penguat Sinyal (E8)\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
+    , \IEEEauthorblockN{Arraya Luthvia Rahmayadi}% delete this line if not needed
+    , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+   Penguat operasional (op-amp) merupakan salah satu
+komponen utama dalam sistem elektronika analog yang
+berfungsi untuk memperkuat sinyal listrik dengan karakteristik
+linier dan stabil. Percobaan ini berjudul Op-Amp Sebagai
+Penguat Sinyal yang bertujuan untuk memahami kondisi ideal
+penguat operasional, mempelajari cara kerja op-amp dalam
+konfigurasi inverting dan non-inverting, serta menganalisis
+hubungan antara tegangan masukan dan keluaran. Prinsip
+kerja op-amp didasarkan pada perbedaan tegangan antara
+terminal inverting dan non-inverting yang diperkuat melalui
+sistem umpan balik negatif untuk menghasilkan sinyal keluaran
+yang proporsional terhadap sinyal masukan. Metodologi
+percobaan meliputi perakitan rangkaian menggunakan IC
+LM741 dengan resistor sebagai pengatur gain, pemberian sinyal
+sinusoidal dari audio generator, serta pengamatan bentuk
+gelombang input dan output melalui osiloskop untuk
+menentukan karakteristik penguatan. Hasil pengukuran menunjukkan ketidaksesuaian nilai Gain pada kedua rangkaian, baik inverting maupun non-inverting. 
+Hal ini dapat terjadi karena beberapa faktor error yang mengubah nilai Gain dari nilai teoritisnya. Namun, sifat inverting dan non-inverting dari rangkaian masih tetap sesuai dengan teori.
+Secara
+umum, hasil percobaan membuktikan bahwa nilai penguatan
+dipengaruhi oleh karakteristik umpan balik
+yang digunakan. Kesimpulan dari percobaan ini adalah bahwa
+op-amp memiliki kemampuan memperkuat sinyal dengan
+stabil, di mana konfigurasi inverting dan non-inverting
+menunjukkan perbedaan utama pada fase sinyal dan nilai
+penguatannya, sesuai dengan teori dasar penguat operasional
+ideal.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Gain, Inverting, Op-Amp, Sinyal.
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge P} PENGUAT Operasional (Op-Amp) merupakan komponen
+elektronika penting yang banyak digunakan dalam
+berbagai perangkat sehari-hari seperti sistem audio, sensor,
+dan peralatan medis untuk memperkuat sinyal listrik yang
+lemah. Pemahaman terhadap kondisi ideal op-amp menjadi
+dasar penting agar karakteristik penguatan dapat
+dioptimalkan sesuai kebutuhan rangkaian. Dalam
+penerapannya, op-amp dapat dikonfigurasikan sebagai
+penguat inverting maupun non-inverting yang memiliki sifat
+dan fungsi berbeda. Melalui percobaan ini, dipelajari cara
+kerja kedua konfigurasi tersebut dalam memperkuat sinyal
+masukan. Selain itu, dilakukan pengukuran untuk mengetahui
+dan menghitung nilai penguatan (gain) yang dihasilkan dari
+masing-masing rangkaian. Analisis hubungan antara
+tegangan masukan dan tegangan keluaran juga dilakukan
+untuk memahami respon linier op-amp terhadap variasi
+sinyal. Dengan demikian, percobaan ini memberikan
+pemahaman menyeluruh tentang karakteristik penguat
+operasional yang mendasari kinerja banyak sistem elektronik
+modern.
+
+Penguat operasional (op-amp) bekerja berdasarkan
+prinsip perbedaan tegangan antara dua terminal masukannya,
+yaitu terminal inverting dan non-inverting, yang kemudian
+diperkuat oleh rangkaian internal op-amp dengan faktor
+penguatan (gain) yang sangat tinggi. Dalam penerapannya
+sebagai penguat sinyal, op-amp berfungsi untuk
+memperbesar amplitudo sinyal masukan tanpa mengubah
+bentuk gelombangnya. Prinsip kerja utamanya terletak pada
+pengendalian arus dan tegangan melalui umpan balik
+(feedback), baik negatif maupun positif, untuk mencapai
+kestabilan dan linearitas sinyal keluaran. Pada konfigurasi
+inverting, sinyal keluaran memiliki fasa yang berlawanan
+dengan masukan, sedangkan pada konfigurasi non-inverting,
+sinyal keluaran sefasa dengan masukan. Tegangan keluaran
+dihasilkan dari hasil kali antara penguatan rangkaian dan
+tegangan masukan, sehingga besar penguatan dapat diatur
+dengan memilih nilai resistor pada jalur umpan balik. Dengan
+karakteristik input impedansi tinggi dan output impedansi
+rendah, op-amp mampu memperkuat sinyal lemah tanpa
+menyebabkan beban berlebih pada sumber sinyal~\cite{alexander2021fundamentals},~\cite{dorfIntroductionElectricCircuits2010}.
+
+Pada konfigurasi inverting amplifier, penguat operasional
+(op-amp) bekerja dengan prinsip bahwa sinyal masukan
+diberikan pada terminal inverting melalui sebuah resistor
+input R1, sedangkan terminal non-inverting dihubungkan ke
+ground. Arus yang mengalir melalui R1 menuju titik inverting
+menghasilkan tegangan keluaran yang berfasa berlawanan
+dengan sinyal masukan, sehingga terjadi pembalikan fasa
+sebesar 180°. Nilai penguatan tegangan (gain) pada
+konfigurasi ini ditentukan oleh perbandingan antara resistor
+umpan balik Rf dan resistor input R1, dengan Rumus pada
+persamaan 1, di mana tanda negatif menunjukkan pembalikan
+fasa. Melalui sistem umpan balik negatif, kestabilan sinyal
+dan linearitas penguatan dapat dipertahankan dengan baik.
+Karena memiliki respon frekuensi yang lebar dan kestabilan
+yang tinggi, konfigurasi ini banyak digunakan untuk
+memperkuat sinyal lemah pada sistem pengukuran dan
+pengolahan sinyal audio. Dengan impedansi input yang
+relatif rendah dan kemampuan menjaga bentuk gelombang
+input, op-amp inverting menjadi salah satu konfigurasi dasar
+yang penting dalam perancangan penguat sinyal analog~\cite{horowitzArtElectronics2015},~\cite{nilsson_riedel_2019}.
+
+Pada konfigurasi non-inverting amplifier, penguat
+operasional (op-amp) berfungsi memperkuat sinyal masukan
+yang diberikan ke terminal non-inverting, sementara terminal
+inverting dihubungkan ke keluaran melalui resistor umpan
+balik Rf dan ke ground melalui resistor R1. Dalam konfigurasi
+ini, sinyal keluaran memiliki fasa yang searah atau sefasa
+dengan sinyal masukan, sehingga tidak terjadi pembalikan
+polaritas seperti pada konfigurasi inverting~\cite{hayt_kemmerly_2019}. 
+
+Penguat operasional ideal (ideal op-amp) merupakan
+model teoritis yang digunakan untuk memahami prinsip dasar
+kerja penguat sinyal dengan karakteristik sempurna. Dalam
+kondisi ideal, op-amp memiliki penguatan tegangan terbuka
+yang tak hingga, sehingga perbedaan tegangan antara
+terminal inverting dan non-inverting dianggap nol. Impedansi
+inputnya sangat tinggi, sehingga tidak ada arus yang mengalir
+masuk ke terminal input, sementara impedansi outputnya
+dianggap nol untuk memastikan transfer daya maksimum ke
+beban. Dengan karakteristik ini, sinyal keluaran sepenuhnya
+ditentukan oleh perbandingan resistor dalam rangkaian
+umpan balik dan sinyal masukan yang diberikan. Kondisi
+ideal juga menjamin bahwa sinyal diperkuat secara linier
+tanpa mengalami distorsi bentuk gelombang maupun
+penurunan amplitudo. Prinsip op-amp ideal ini menjadi dasar
+dalam merancang penguat sinyal, baik konfigurasi inverting
+maupun non-inverting, agar menghasilkan respon frekuensi
+dan kestabilan yang optimal. Walaupun tidak dapat
+sepenuhnya dicapai dalam praktik, model ideal sangat
+penting sebagai acuan analisis dan pembanding terhadap
+kinerja op-amp nyata dalam berbagai aplikasi elektronika
+analog~\cite{horowitzArtElectronics2015},~\cite{dorfIntroductionElectricCircuits2010}.
+
+Penguat operasional (op-amp) memiliki kegunaan yang
+sangat luas dalam sistem elektronika, terutama sebagai
+penguat sinyal pada berbagai perangkat analog. Dalam
+penerapannya, op-amp digunakan untuk memperbesar sinyal
+lemah dari sensor, mikrofon, atau transduser agar dapat
+diolah lebih lanjut oleh sistem elektronik. Op-amp juga
+banyak diaplikasikan sebagai penguat audio, penguat
+instrumen, dan penguat diferensial untuk meningkatkan
+kualitas serta ketepatan pengukuran sinyal. Selain itu, op-amp
+berperan dalam rangkaian filter aktif, pengendali otomatis,
+dan sistem kendali industri karena kemampuannya
+menghasilkan respon linier dan stabil. Dengan karakteristik
+input impedansi tinggi dan output impedansi rendah, op-amp
+mampu menjaga kestabilan sinyal tanpa membebani sumber.
+Dalam bidang komunikasi, op-amp digunakan untuk
+memperkuat sinyal transmisi serta sebagai buffer untuk
+mencegah penurunan amplitudo. Fleksibilitas dan
+kemampuannya dalam berbagai konfigurasi menjadikan op-
+amp sebagai komponen utama dalam pengolahan sinyal
+analog modern dan sistem elektronik presisi tinggi~\cite{allenSignalAnalysisTime2003}.
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+Alat dan bahan yang digunakan dalam praktikum ini di antaranya berupa \textit{Function Generator} sebagai sumber tegangan sekaligus sumber sinyal, Catu
+daya DC tipe Split PSU sebagai penyedia tegangan positif dan
+negatif yang diperlukan oleh op-amp untuk bekerja dalam
+mode simetris, Osiloskop sebagai alat untuk visualiasi sinyal keluaran, Resistor 1 $k\Omega$ dan 10 $k\Omega$ sebagai hambatan utama dalam rangkaian, Multimeter digital sebagai alat ukur tegangan Op-Amp LM741 sebagai penguat sinyal sekaligus objek praktikum, kabel jumper sebagai penghubung antar komponen, dan terakhir Project Board sebagai tempat merakit rangkaian. Komponen-komponen yang telah disebutkan nantinya akan dirakit pada Project Board sehingga pengukuran dapat dilakukan.  
+
+\subsection{\textit{Skema Alat}}
+Berikut ini adalah skema alat dari praktikum ini, yang akan dilampirkan pada gambar~\ref{fig:skema1}
+
+
+\subsection{\textit{Langkah Kerja}}
+Praktikum dimulai dengan alat dan bahan dirangkai
+seperti pada lampiran 1 kemudian nilai resistansi pada $R_1$
+dan $R_2$ diukur, rangkaian dihubungkan pada sumber tegangan 12V dan keluaran ke osiloskop, sinyal sebesar 10 Hz dimasukkan
+dengan amplitude sebesar 1 V dengan generator sinyal, sinyal
+keluaran pada osiloskop diamati dan gambar bentuk keluaran
+sinyal disimpan, selanjutnya sinyal keluaran dibandingkan
+dengan sinyal masukkan, tegangan masuk ($V_{in}$) dan tegangan
+keluar ($V_{out}$) diukur dengan multimeter, kemudian tegangan
+keluaran diukur pada penguat operasional.
+
+\subsection{\textit{Diagram Alir}}
+Diagram Alir dari praktikum ini dilampirkan, pada gambar~\ref{fig:dalir1} dan pada gambar~\ref{fig:dalir2}.
+
+\subsection{\textit{Persamaan yang Digunakan}}
+Persamaan yang digunakan dalam persamaan ini di antaranya adalah persamaan umtuk mencari nilai Gain,
+\begin{equation}
+    H(dB) = \frac{V_{out}}{V_{in}} 
+\end{equation}
+persamaan KCL,
+\begin{equation}
+    \Sigma I_{in} = \Sigma I_{out}
+\end{equation}
+persamaan KVL,
+\begin{equation}
+    \Sigma V = 0 
+\end{equation}
+dan persamaan untuk mencari nilai error
+\begin{equation}
+    \text{Error}(\%) = \frac{|H_{ukur} - H_{teori}|}{H_{teori}}\times 100\%
+\end{equation}
+
+\section{HASIL DAN PEMBAHASAN}
+\subsection{\textit{Analisis Data}}
+Berikut ini adalah data yang telah didapatkan dari pengukuran pada praktikum ini.
+Data diberikan pada tabel~\ref{tab:pengukuran} yang nantinya akan dianalisis pada bab berikutnya.
+
+\begin{table}
+    \setlength{\tabcolsep}{17pt}
+    \centering
+    \caption{Hasil Pengukuran dari Rangkaian Inverting dan Non-Inverting}
+    \label{tab:pengukuran}
+    \begin{tabular}{ccc}
+        \hline \hline
+        \textbf{Parameter} & \textbf{inverting} & \textbf{Non-inverting} \\
+        \hline
+        $R_f$ & $10\,k\Omega$ & $10\,k\Omega$ \\
+        $R_1$ & $1\,k\Omega$ & $1\,k\Omega$ \\
+        $V_{in}$  & 0.8 V & 2.8 V \\
+        $V_{out}$ & 2.4 V & 4 V \\ 
+        \hline \hline 
+    \end{tabular}
+\end{table}
+
+
+\subsection{\textit{Analisis Perhitungan}}
+Data yang telah didapatkan dianalisis menggunakan persamaan-persamaan yang telah disebutkan diatas. Untuk mencari nilai Gain dari rangkaian inverting, maka digunakan persamaan,
+\begin{align*}
+    \text{Gain} &= \frac{V_{out}}{V_{in}} \\
+    \text{Gain} &= \frac{2.4}{0.8} = 3\,dB 
+\end{align*}
+Selanjutnya untuk mencari nilai dari Gain resistor menggunakan persamaan,
+\begin{align*}
+    \Sigma V &= 0 \\
+    0 &= \frac{V_s}{R_1} + \frac{V_{out}}{R_f} \\
+    \frac{V_s}{R_1} &= -\frac{V_{out}}{R_f} \\
+    V_{out} &= -V_s\frac{R_f}{R_1} \\
+    \frac{V_{out}}{V_{in}} &= -\frac{R_f}{R_1} \\
+    \text{Gain} &= -\frac{R_f}{R_1}
+\end{align*}
+dengan menggunakan data $R_1$ dan $R_f$ dari hasil pengukuran,
+\begin{align*}
+    \text{Gain} &= -\frac{10^4}{10^3} \\
+     &= -10\,dB
+\end{align*}
+
+Kemudian untuk mencari nilai gain dari rangkaian non-inverting maka,
+\begin{align*}
+    \text{Gain} &= \frac{V_{out}}{V_{in}} \\
+    \text{Gain} &= \frac{4}{2.8} = 1.428
+\end{align*}
+dan kemudian untuk mencari nilai gain resistornya maka,
+\begin{align*}
+    \Sigma I_{in} &= \Sigma I_{out} \\
+    \frac{V_{out} - V_x}{R_f} &= \frac{V_x}{R_1} \\
+    \frac{V_{out}}{R_f} &= \frac{V_x}{R_f} + \frac{V_x}{R_1} \\
+    V_{out} &= V_x R_f \left(\frac{1}{R_1} + \frac{1}{R_f}\right) \\
+    V_{out} &= V_x\left(\frac{R_f}{R_1} + 1\right) \\
+    (V_{in} &= V_x) \\
+    \frac{V_{out}}{V_{in}} &= \frac{R_f}{R_1} + 1 \\
+    \text{Gain} &= \frac{R_f}{R_1} + 1  
+\end{align*}
+dengan menggunakan data hasil pengukuran, 
+\begin{align*}
+    \text{Gain} &= \frac{10^4}{10^3} + 1 = 11\,dB
+\end{align*}
+Untuk tegangan output pada konfigurasi rangkaian inverting,
+\begin{align*}
+     V_{out} &= -V_s\frac{R_f}{R_1} \\
+     V_{out} &= -0.8 \left(\frac{10^4}{10^3}\right) \\
+     V_{out} &= 8 V
+\end{align*}
+Dan tegangan output untuk rangkaian non-inverting,
+\begin{align*}
+     V_{out} &= V_{in}\left(\frac{R_f}{R_1} + 1\right) \\
+     V_{out} &= 2.8\left(\frac{10^4}{10^3} + 1\right) \\
+     V_{out} &= 30.8 V
+\end{align*}
+Selanjutnya untuk pengukuran nilai error rangkaian inverting,
+\begin{align*}
+    \text{Error}(\%) &= \left|\frac{G_{ukur} - G_{teori}}{G_{teori}}\right|\times 100\% \\
+    &= \left|\frac{-10-3}{-10}\right|\cdot100\% = 130\%
+\end{align*}
+dan kemudian non-inverting
+\begin{align*}
+    \text{Error}(\%) &= \left|\frac{G_{ukur} - G_{teori}}{G_{teori}}\right|\times 100\% \\
+    &= \left|\frac{11-1.428}{11}\right|\cdot100\% = 87.1\%
+\end{align*}
+seluruh hasil pengukuran dirangkum dalam tabel~\ref{tab:perhitungan}
+
+\begin{table}
+    \setlength{\tabcolsep}{10pt}
+    \centering
+    \caption{Hasil Perhitungan dari Rangkaian Inverting dan Non-Inverting}
+    \label{tab:perhitungan}
+    \begin{tabular}{cccc}
+        \hline \hline
+        \textbf{Rangkaian} & \textbf{Perhitungan} & \textbf{Pengukuran} & \textbf{Error} \\
+        \hline
+        Inverting & $10 dB$  & $3 dB$ & $130\%$ \\
+        Non-inverting & $11 dB$ & $1.428 dB$ & $87.1\%$ \\
+        \hline \hline 
+    \end{tabular}
+\end{table}
+
+\subsection{\textit{Grafik}}
+Disajikan grafik pada gambar~\ref{fig:grafik1} untuk rangkaian inverting
+dan pada gambar~\ref{fig:grafik2} untuk rangkaian non-inverting. Gambar
+yang dihasilkan pada osiloskop menunjukkan dua gelombang
+sinus, satu berwarna kuning dan satu berwarna biru untuk kedua
+rangkaian.
+
+
+\subsection{Pembahasan}
+Praktikum Op-Amp Sebagai Penguat Sinyal bertujuan untuk memahami kondisi ideal penguat
+operasional, memahami cara kerja penguat operasional sebagai
+penguat sinyal inverting dan non-inverting, mengetahui dan
+memahami nilai penguat pada rangkaian penguat operasional
+inverting dan non-inverting, dan memahami grafik tegangan
+masukkan dan keluaran pada rangkaian penguat operasional
+inverting dan non-inverting. Op-Amp bekerja dengan
+membandingkan perbedaan tegangan antara dua input
+(inverting dan non-inverting) dan menguatkan perbedaan
+tersebut dengan gain yang sangat tinggi, sehingga
+menghasilkan sinyal output yang lebih besar. Idealnya, op-amp
+memiliki impedansi input yang sangat tinggi dan impedansi
+output yang sangat rendah, dan mengatur feedback untuk
+mencapai kestabilan dan penguatan yang diinginkan. Selain itu
+praktikum ini menggunakan prinsip Op-Amp, rangkaian
+inverting dan non-inverting, dan Op-Amp LM741. Beberapa
+alat dan bahan yang dibutuhkan diantaranya multimeter digital,
+project board, kabel jumper male-to-male, audio generator,
+power supply, resistor ($1k\Omega$ dan $10k\Omega$), osiloskop, dan IC
+LM741. Langkah kerja dimulai dengan alat dan bahan
+dirangkai seperti pada Gambar~\ref{fig:skema1} kemudian nilai resistansi
+pada $R_1$
+dan $R_2$ diukur, rangkaian dihubungkan pada sumber
+tegangan 12V dan keluaran ke osiloskop, sinyal sebesar 10 Hz
+dimasukkan dengan amplitude sebesar 1 V dengan generator
+sinyal, sinyal keluaran pada osiloskop diamati dan gambar
+bentuk keluaran sinyal disimpan, selanjutnya sinyal keluaran
+dibandingkan dengan sinyal masukkan, tegangan masuk ($V_{in}$)
+dan tegangan keluar ($V_{out}$) diukur dengan multimeter,
+kemudian tegangan keluaran diukur pada penguat operasional.
+
+Secara fisis, perubahan bentuk dan amplitudo sinyal pada
+op-amp dapat diamati langsung melalui tampilan osiloskop.
+Pada rangkaian inverting, puncak gelombang keluaran
+bergerak berlawanan arah dengan puncak gelombang
+masukan, menandakan terjadinya pembalikan fasa.
+Amplitudo sinyal keluaran meningkat sesuai dengan rasio
+resistor umpan balik terhadap resistor input. Sedangkan pada
+rangkaian non-inverting, bentuk gelombang keluaran tetap
+sefasa dengan masukan namun dengan amplitudo yang lebih
+besar. Fenomena ini menunjukkan bahwa arus dan tegangan
+di dalam op-amp dikendalikan oleh umpan balik negatif
+untuk mencapai kestabilan tegangan output. Ketika frekuensi
+dinaikkan, respons fisis op-amp juga akan menunjukkan
+penurunan amplitudo karena keterbatasan bandwidth,
+sehingga penguatan tidak lagi linear pada frekuensi tinggi.
+
+Berdasarkan grafik hasil pengamatan, pada rangkaian
+inverting terlihat bahwa sinyal output memiliki amplitudo
+lebih besar dibandingkan sinyal input, namun dengan fase
+yang terbalik 180 derajat. Hal ini menunjukkan bahwa
+rangkaian berhasil memperkuat sinyal sambil membalik
+polaritasnya. Sedangkan pada rangkaian non-inverting,
+sinyal output tetap sefasa dengan input dan mengalami
+peningkatan amplitudo. Inti dari analisis grafik ini adalah
+bahwa perbedaan utama kedua rangkaian terletak pada
+pembalikan fasa dan impedansi input. Keduanya memperkuat
+sinyal, namun konfigurasi non-inverting mempertahankan
+fase yang sama dengan input dan lebih stabil terhadap
+perubahan impedansi sumber.
+
+Hasil pengukuran menunjukkan bahwa pada rangkaian inverting, tegangan masukan ($v_{in}$) sebesar 0.8 V dan menghasilkan tegangan keluaran sebesar 2.4 V.
+Pada rangkaian non-inverting, tegangan masukan sebesar 2.8 V dan menghasilkan tegangan keluaran sebesar 4 V. Setelah melalui perhitungan didapatkan nilai Gain pada rangkaian inverting sebesar 3 dB dan pada rangkaian non-inverting sebesar 1.42 dB.
+Jika dibandingkan dengan nilai teoretis maka akan menghasilkan nilai error sebesar $130\%$ pada rangkaian inverting dan $87.1\%$ pada rangkaian non-inverting. Hal ini menunjukkan adanya faktor lain yang menyebabkan adanya perbedaan nilai yang cukup besar dan ketidaksesuaiannya secara teoritis.
+
+Pemilihan nilai resistor pada rangkaian op-amp sangat
+penting karena menentukan besar kecilnya gain dan
+kestabilan sinyal. Faktor yang perlu diperhatikan meliputi
+toleransi resistor, disipasi daya, nilai impedansi input dan
+output, serta pengaruh noise. Resistor dengan toleransi
+rendah (misalnya $1\%$) menghasilkan hasil yang lebih akurat
+dibanding resistor dengan toleransi besar. Nilai resistor yang
+terlalu tinggi dapat meningkatkan noise termal dan
+membatasi bandwidth, sedangkan nilai yang terlalu rendah
+dapat membebani op-amp. Oleh karena itu, pemilihan resistor
+harus mempertimbangkan kompromi antara penguatan,
+stabilitas, dan kualitas sinyal keluaran.
+
+Jika nilai resistor pada rangkaian diubah menjadi $1k\Omega$
+dan $100k\Omega$, maka pengaruh terhadap tegangan keluaran dan
+gain sangat signifikan. Ketika nilai resistor umpan balik
+diperbesar, penguatan rangkaian akan meningkat karena
+proporsional dengan rasio $R_f$ terhadap $R_1$. Namun, jika nilai
+resistor terlalu besar, op-amp dapat menjadi tidak stabil dan
+menyebabkan distorsi atau saturasi sinyal. Sebaliknya, jika
+nilai resistor terlalu kecil, penguatan akan menurun dan daya
+output berkurang. Oleh karena itu, penentuan nilai resistor
+harus disesuaikan agar penguat bekerja dalam kondisi linier
+dan tidak melewati batas saturasi.
+
+Hambatan feedback berperan penting dalam menjaga
+stabilitas, linearitas, dan keakuratan penguatan pada penguat
+operasional. Hambatan ini mengendalikan arus balik dari
+output ke input, sehingga op-amp dapat mempertahankan
+tegangan keluaran yang proporsional terhadap masukan.
+Tanpa hambatan feedback, op-amp akan bekerja dalam
+kondisi open-loop dengan gain sangat tinggi dan tidak stabil.
+Dalam aplikasi nyata, feedback negatif digunakan untuk
+mengurangi distorsi, memperlebar bandwidth, serta
+meningkatkan kestabilan termal. Oleh karena itu, pemilihan
+dan perancangan hambatan feedback yang tepat menjadi
+kunci utama untuk memastikan kinerja optimal dari sistem
+penguat sinyal berbasis op-amp.
+
+Faktor error pada hasil percobaan ini dapat disebabkan
+oleh adanya toleransi pada komponen resistor yang
+digunakan, variasi kecil pada nilai tegangan sumber, serta
+ketidakstabilan sinyal dari generator yang memengaruhi nilai
+amplitudo input dan output. Selain itu, karakteristik op-amp
+yang tidak sepenuhnya ideal, seperti adanya offset tegangan,
+arus bias input, serta keterbatasan respon frekuensi pada
+frekuensi tertentu, juga dapat menyebabkan perbedaan antara
+hasil teoritis dan hasil pengukuran. Hambatan internal dari
+kabel penghubung dan variasi suhu lingkungan turut
+memengaruhi resistansi total rangkaian, sehingga
+menimbulkan deviasi kecil pada nilai gain yang terukur.
+Kombinasi dari faktor-faktor tersebut dapat mengakibatkan
+pergeseran amplitudo maupun perubahan fase sinyal yang
+akhirnya memunculkan selisih antara perhitungan teoritis dan
+data eksperimen.
+
+\section{KESIMPULAN}
+
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}
+    \item Kondisi ideal
+    penguat operasional (op-amp) adalah ketika memiliki
+    penguatan tegangan terbuka yang sangat besar,
+    impedansi input yang tinggi, dan impedansi output yang
+    sangat rendah sehingga sinyal keluaran hanya
+    bergantung pada perbandingan resistor dalam rangkaian
+    serta tidak mengalami distorsi.
+
+    \item Op-amp bekerja dengan prinsip perbandingan tegangan
+    antara dua terminal inputnya. Pada konfigurasi
+    inverting, sinyal keluaran berfasa terbalik 180 derajat
+    terhadap sinyal masukan, sedangkan pada non-
+    inverting, sinyal keluaran sefasa dengan sinyal
+    masukan. Kedua konfigurasi tersebut mampu
+    memperkuat amplitudo sinyal sesuai nilai resistor yang
+    digunakan dalam jalur umpan balik.
+
+    \item Hasil pengukuran dan perhitungan menunjukkan nilai penguatan (Gain) pada rangkaian inverting dan non-inverting 
+    belum sesuai dengan teori ($\text{Error}>>20\%$). Hal ini dapat terjadi karena adanya faktor error yang memengaruhi tegangan keluarannya seperti yang telah dijelaskan dalam Pembahasan.
+
+    \item Bentuk grafik hubungan antara tegangan masukan dan
+    tegangan keluaran menunjukkan bahwa pada rangkaian
+    inverting, gelombang output memiliki amplitudo lebih
+    besar namun berlawanan fase dengan input, sedangkan
+    pada rangkaian non-inverting, gelombang output
+    memiliki amplitudo yang lebih besar dan sefasa dengan
+    input. Grafik tersebut memperjelas bahwa perbedaan
+    utama kedua konfigurasi terletak pada pembalikan fase
+    dan besar penguatan yang dihasilkan.
+
+\end{enumerate}
+
+
+\vspace*{1em}
+\newpage
+\section*{LAMPIRAN}
+
+ %========================= TABEL =====================
+%=========== FIGURE
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Skema_E8_1.jpeg}
+    \caption{Skema Alat Praktikum}
+    \label{fig:skema1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Dalir_E8_1.jpeg}
+    \caption{Diagram Alir Pengukuran Rangkaian Op-Amp}
+    \label{fig:dalir1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Dalir_E8_2.jpeg}
+    \caption{Diagram Alir Pengukuran Rangkaian Op-Amp}
+    \label{fig:dalir2}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Grafik_E8_1.jpeg}
+    \caption{Grafik Keluaran Rangkaian Inverting}  
+    \label{fig:grafik1}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Grafik_E8_2.jpeg}
+    \caption{Grafik Keluaran Rangkaian Non-Inverting}
+    \label{fig:grafik2}
+\end{figure}
+
+
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+.
+
+\bibliography{bibliography}
+\bibliographystyle{unsrtnat}
+
+\newpage
+
+\end{document}
+
