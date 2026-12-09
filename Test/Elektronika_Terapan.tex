@@ -1,0 +1,236 @@
+%======Setup=====================
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[numbers, sort&compress]{natbib}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit}
+\usepackage[colorlinks=true, linkcolor=primary, citecolor=primary, urlcolor=primary]{hyperref}
+
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+
+\definecolor{primary}{RGB}{0, 74, 135}
+\definecolor{blockbg}{RGB}{240, 246, 252}
+
+
+\newcommand{\n}{\newline}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+\captionsetup[figure]{justification=centering}
+\captionsetup{font=footnotesize}
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Terapan Elektronika untuk Masa Depan {\_}5001251011{\_}(1 - 3)}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Rancang Bangun Konsep \textit{Smart Bio-Patch} Tanpa Baterai Berbasis \textit{Thermoelectric Generator} dan \textit{Ultra-Low-Power Op-Amp} untuk Pemantauan Kesehatan di Masa Depan\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+    Perkembangan teknologi elektronika di masa depan menuntut hadirnya perangkat medis \textit{wearable} yang ringkas, fleksibel, dan mampu beroperasi secara mandiri tanpa ketergantungan pada baterai konvensional. Laporan ini mengusulkan konsep \textit{Smart Bio-Patch} tanpa baterai (\textit{battery-free}) yang memanfaatkan energi panas tubuh manusia melalui \textit{Thermoelectric Generator} (TEG) untuk memantau sinyal biopotensial jantung (EKG) dan suhu kulit secara \textit{real-time}. 
+    Dasar teori yang mendasari sistem ini mencakup efek Seebeck pada material termoelektrik, konversi tegangan DC-DC \textit{boost} dengan pelacakan titik daya maksimum (MPPT), penguatan sinyal lemah menggunakan \textit{Operational Amplifier} (Op-Amp) dalam konfigurasi \textit{instrumentation amplifier}, serta komunikasi nirkabel \textit{ambient backscatter} berdaya ultra-rendah. 
+    Pembahasan difokuskan pada arsitektur sistem dan prinsip kerja dari setiap tahapan, mulai dari pemanenan energi termal, pengondisian sinyal analog, hingga transmisi data nirkabel. Konsep ini berpotensi menghilangkan limbah baterai litium sekaligus mendukung sistem pemantauan kesehatan preventif yang berkelanjutan di masa depan
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+\textit{Ambient Backscatter}, Elektronika Masa Depan, Op-Amp, \textit{Smart Bio-Patch}, \textit{Thermoelectric Generator}
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge P} ERKEMBANGAN ilmu pengetahuan dan teknologi elektronika dalam beberapa dekade terakhir telah mendorong pergeseran paradigma dari perangkat berukuran besar menuju sistem mikroelektronika yang ringkas, cerdas, dan terintegrasi langsung dengan aktivitas manusia. Salah satu bidang yang mengalami transformasi paling pesat adalah elektronika medis atau biomedis, khususnya melalui hadirnya perangkat \textit{wearable} untuk pemantauan kesehatan secara kontinu. Meskipun demikian, sebagian besar perangkat \textit{wearable} saat ini masih bergantung pada baterai litium-ion sebagai sumber energi utama. 
+Ketergantungan terhadap baterai menimbulkan berbagai keterbatasan, seperti ukuran perangkat yang tebal dan kaku, kebutuhan pengisian daya secara berkala, risiko kebocoran bahan kimia, serta peningkatan limbah elektronik (\textit{e-waste}) di masa mendatang.
+
+Sebagai solusi atas permasalahan tersebut, muncul gagasan penerapan elektronika masa depan berupa \textit{Smart Bio-Patch} tanpa baterai (\textit{battery-free}). Perangkat ini dirancang dalam bentuk plester elektronik tipis dan fleksibel yang ditempelkan langsung pada kulit untuk memantau parameter fisiologis penting, seperti sinyal elektrokardiogram (EKG) dan suhu tubuh, secara \textit{real-time}. Alih-alih menggunakan baterai, \textit{Smart Bio-Patch} memanfaatkan panas alami tubuh manusia sebagai sumber energi melalui pemanen energi termoelektrik (\textit{Thermoelectric Generator}/TEG), mengolah sinyal biopotensial yang sangat lemah menggunakan penguat operasional (\textit{Op-Amp}) berdaya ultra-rendah, serta mengirimkan data kesehatan ke perangkat penerima melalui teknologi komunikasi nirkabel \textit{ambient backscatter}. Dengan pendekatan ini, perangkat medis masa depan dapat beroperasi secara otonom sepanjang hari selama masih menempel pada tubuh pengguna.
+
+Pemanenan energi panas tubuh didasarkan pada efek Seebeck, yaitu munculnya gaya gerak listrik apabila dua material konduktor atau semikonduktor berbeda (tipe-$p$ dan tipe-$n$) disambungkan membentuk rangkaian tertutup dan kedua sambungannya berada pada suhu yang berbeda~\cite{snyder2008complex}.
+Besarnya tegangan terbuka ($V_{\text{oc}}$) yang dihasilkan oleh sebuah modul TEG yang terdiri atas $N$ pasang termokopel sebanding dengan gradien suhu ($\Delta T = T_{\text{tubuh}} - T_{\text{lingkungan}}$) dan koefisien Seebeck total ($\alpha$), sebagaimana dinyatakan pada Persamaan~\eqref{eq:seebeck}:
+\begin{equation}
+    V_{\text{oc}} = N \cdot (\alpha_p - \alpha_n) \cdot \Delta T = N \alpha \Delta T
+    \label{eq:seebeck}
+\end{equation}
+Efisiensi konversi material termoelektrik ditentukan oleh angka kelayakan tak berdimensi (\textit{figure of merit}) $zT = \frac{\alpha^2 \sigma}{\kappa} T$, di mana $\sigma$ adalah konduktivitas listrik, $\kappa$ adalah konduktivitas termal, dan $T$ adalah suhu mutlak~\cite{snyder2008complex}. Pada aplikasi \textit{wearable} di kulit manusia, selisih suhu $\Delta T$ umumnya relatif kecil, berkisar antara $1\text{--}5\,\text{K}$, sehingga tegangan keluaran TEG berada pada orde puluhan hingga ratusan milivolt~\cite{leonov2013thermoelectric}.
+
+Karena tegangan keluaran TEG terlalu rendah untuk langsung menyalakan rangkaian terpadu digital maupun analog, diperlukan rangkaian pengubah daya DC-DC \textit{boost converter} berdaya ultra-rendah. Berdasarkan hukum kekekalan energi pada rangkaian elektronika daya, konverter \textit{boost} menaikkan tegangan masukan rendah ke level tegangan teregulasi ($1{,}8\text{--}3{,}3\text{ V}$) dengan mengatur siklus kerja (\textit{duty cycle}, $D$) sakelar semikonduktor, sesuai dengan relasi ideal~\cite{alexander2021fundamentals}:
+\begin{equation}
+    V_{\text{out}} = \frac{V_{\text{in}}}{1 - D}
+    \label{eq:boost}
+\end{equation}
+Agar transfer daya dari TEG menuju beban mencapai nilai optimum, sistem menerapkan prinsip \textit{Maximum Power Point Tracking} (MPPT) yang mengacu pada teorema transfer daya maksimum, yaitu impedansi masukan konverter disesuaikan agar sama dengan resistansi internal modul TEG ($R_{\text{in}} = R_{\text{TEG}}$)~\cite{alexander2021fundamentals},~\cite{leonov2013thermoelectric}.
+
+Sinyal biopotensial jantung (EKG) yang terdeteksi di permukaan kulit memiliki amplitudo sangat kecil, berkisar antara $0{,}5\text{--}5\text{ mV}$, serta rentan terhadap derau interferensi jala-jala listrik ($50/60\text{ Hz}$)~\cite{webster2020medical}. Oleh karena itu, diperlukan tahap pengondisian sinyal analog (\textit{Analog Front-End}/AFE) berbasis penguat operasional (Op-Amp). Dalam model idealnya, Op-Amp memiliki penguatan lingkar terbuka tak hingga, impedansi masukan sangat tinggi, dan impedansi keluaran sangat rendah, sehingga penguatan rangkaian dapat dikendalikan secara presisi melalui jaringan umpan balik negatif~\cite{alexander2021fundamentals},~\cite{horowitzArtElectronics2015}.
+
+ntuk sinyal diferensial seperti EKG, konfigurasi yang paling efektif adalah \textit{Instrumentation Amplifier} (In-Amp) yang tersusun dari tiga Op-Amp. Konfigurasi ini memberikan impedansi masukan sangat tinggi agar tidak membebani elektroda kulit serta memiliki \textit{Common-Mode Rejection Ratio} (CMRR) tinggi untuk menolak sinyal derau fasa sama~\cite{horowitzArtElectronics2015},~\cite{webster2020medical}. Penguatan tegangan diferensial ($A_v$) pada In-Amp tiga Op-Amp dirumuskan pada Persamaan~\eqref{eq:inamp}:
+\begin{equation}
+    A_v = \frac{V_{\text{out}}}{V_2 - V_1} = \left(1 + \frac{2R_1}{R_{\text{gain}}}\right)\frac{R_3}{R_2}
+    \label{eq:inamp}
+\end{equation}
+
+Pemancar radio konvensional (seperti Wi-Fi atau Bluetooth klasik) memerlukan osilator frekuensi tinggi dan penguat daya RF yang mengonsumsi daya pada orde miliwatt, jauh melampaui kapasitas daya pemanen panas tubuh. Untuk mengatasi keterbatasan daya tersebut, digunakan prinsip \textit{ambient backscatter}~\cite{liu2013ambient}. Alih-alih membangkitkan gelombang pembawa RF sendiri, perangkat memodulasi data digital dengan cara mengubah impedansi antena secara bergantian antara kondisi reflektif dan non-reflektif terhadap gelombang RF lingkungan (seperti sinyal Wi-Fi atau seluler yang sudah ada di udara)~\cite{liu2013ambient}. Teknik ini menurunkan konsumsi daya transmisi hingga orde mikrowatt sehingga selaras dengan daya yang dihasilkan oleh modul TEG.
+
+\section{PEMBAHASAN}
+\subsection{\textit{Arsitektur dan Prinsip Kerja}}
+Secara keseluruhan, sistem \textit{Smart Bio-Patch} dirancang sebagai sebuah ekosistem elektronika terpadu yang bekerja dalam tiga subsistem utama yang saling terhubung: subsistem pemanenan dan manajemen daya, subsistem akuisisi dan penguatan sinyal biopotensial, serta subsistem pemrosesan dan transmisi data nirkabel. Diagram blok arsitektur dan aliran sinyal serta energi pada sistem ditunjukkan pada Gambar~\ref{fig:arsitektur}.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.55cm and 0.68cm,
+    block/.style={rectangle, draw=primary, thick, fill=blockbg, rounded corners=3pt, text width=2.2cm, align=center, minimum height=1.05cm, font=\footnotesize\bfseries},
+    subblock/.style={rectangle, draw=primary!80, thick, fill=white, rounded corners=2pt, text width=2.2cm, align=center, minimum height=0.85cm, font=\scriptsize},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick, draw=primary}
+]
+    % Baris Atas: Jalur Daya (Energy Harvesting)
+    \node[block] (teg) {Modul TEG\\(Panas Tubuh)};
+    \node[block, right=of teg] (boost) {DC-DC Boost\\\& MPPT};
+    \node[block, right=of boost] (cap) {Superkapasitor\\(Penyimpan)};
+
+    % Baris Bawah: Jalur Sinyal & Komunikasi
+    \node[subblock, below=0.85cm of teg] (elec) {Elektroda\\Biopotensial};
+    \node[block, right=of elec] (afe) {Op-Amp AFE\\(In-Amp \& Filter)};
+    \node[block, right=of afe] (mcu) {ULP MCU\\\& ADC};
+    \node[block, below=0.65cm of mcu] (rf) {Modulator\\Backscatter RF};
+
+    % Panah Jalur Daya
+    \draw[arrow] (teg) -- node[above, font=\tiny]{mV} (boost);
+    \draw[arrow] (boost) -- node[above, font=\tiny]{1.8 V} (cap);
+    \draw[arrow, dashed] (cap) -- node[right, font=\tiny]{$V_{DD}$} (mcu);
+    \draw[arrow, dashed] (cap.south west) |- (afe.north);
+
+    % Panah Jalur Sinyal
+    \draw[arrow] (elec) -- node[above, font=\tiny]{$\mu$V--mV} (afe);
+    \draw[arrow] (afe) -- node[above, font=\tiny]{Analog} (mcu);
+    \draw[arrow] (mcu) -- node[right, font=\tiny]{Bit Data} (rf);
+
+    % Antena di sebelah RF
+    \draw[thick, primary] (rf.west) -- ++(-0.5,0) -- ++(0,0.4) -- ++(-0.18,0.22) (rf.west) ++(-0.5,0.4) -- ++(0.18,0.22);
+    \node[left=0.65cm of rf, font=\scriptsize\itshape, align=center] {Gelombang\\RF Sekitar};
+\end{tikzpicture}%
+}
+\caption{Diagram blok arsitektur \textit{Smart Bio-Patch} tanpa baterai berbasis pemanen energi termal dan penguat Op-Amp.}
+\label{fig:arsitektur}
+\end{figure}
+
+
+Prinsip kerja sistem dimulai saat sisi bawah plester menempel langsung pada permukaan kulit pengguna (suhu sekitar $33\text{--}36\,^\circ\text{C}$), sedangkan sisi atasnya terpapar udara lingkungan (sekitar $22\text{--}28\,^\circ\text{C}$). Perbedaan suhu tersebut memicu aliran kalor melintasi susunan termopile TEG sehingga menghasilkan daya listrik secara terus-menerus. Energi listrik yang dipanen kemudian distabilkan oleh konverter daya untuk menyuplai rangkaian penguat sinyal Op-Amp, mikrokontroler berdaya ultra-rendah (\textit{Ultra-Low-Power Microcontroller Unit}/ULP MCU), dan sakelar antena \textit{backscatter}.
+
+\subsection{\textit{Tahap Pemanenan Energi Termal dan Manajemen Daya}}
+Pada tahap awal, modul TEG fleksibel yang terbuat dari material semikonduktor berbasis $\text{Bi}_2\text{Te}_3$ menghasilkan tegangan searah yang sangat kecil (orde $20\text{--}100\text{ mV}$) bergantung pada aktivitas fisik pengguna dan suhu ruangan~\cite{leonov2013thermoelectric}. Tegangan ini masuk ke rangkaian \textit{cold-start} pada konverter DC-DC \textit{boost} yang menggunakan osilator berbasis transformator atau kapasitor terhubung-silang agar mampu mulai beroperasi pada tegangan di bawah $50\text{ mV}$.
+
+Begitu konverter aktif, sirkuit MPPT secara berkala mengambil sampel tegangan rangkaian terbuka ($V_{\text{oc}}$) modul TEG dan mengatur impedansi masukan konverter agar titik operasi selalu berada pada setengah tegangan terbuka ($V_{\text{in}} \approx 0{,}5\,V_{\text{oc}}$). Energi hasil konversi yang telah dinaikkan menjadi $1{,}8\text{ V}$ kemudian disimpan ke dalam sebuah \textit{superkapasitor} film tipis. Penggunaan \textit{superkapasitor} berfungsi sebagai penyangga daya (\textit{power buffer}) sehingga apabila gradien suhu menurun sesaat---misalnya saat pengguna berpindah ke ruangan bersuhu tinggi---sistem tetap memiliki cadangan energi untuk menyelesaikan siklus pengukuran dan pengiriman data.
+
+\subsection{\textit{Tahap Akuisisi dan Penguatan Sinyal Biopotensial}}
+Bersamaan dengan aktifnya rel daya $1{,}8\text{ V}$, subsistem \textit{Analog Front-End} (AFE) mulai mengakuisisi sinyal listrik jantung melalui sepasang elektroda kering (\textit{dry electrodes}) berbahan polimer konduktif yang menempel pada kulit. Karena sinyal biopotensial sangat lemah dan bercampur dengan derau gerak maupun interferensi elektromagnetik dari lingkungan, sinyal tersebut terlebih dahulu dilewatkan ke penguat diferensial \textit{Instrumentation Amplifier} berbasis Op-Amp berdaya nanoampere.
+
+Prinsip kerja Op-Amp pada tahap ini memanfaatkan impedansi masukan yang sangat tinggi (orde $\text{G}\Omega$) sehingga hampir tidak ada arus yang ditarik dari elektroda kulit, menjaga bentuk gelombang EKG tetap utuh tanpa distorsi. Dengan mengatur resistor pengatur penguatan ($R_{\text{gain}}$) sesuai Persamaan~\eqref{eq:inamp}, sinyal masukan sebesar $1\text{ mV}$ dapat diperkuat hingga $500\text{--}1000$ kali menjadi rentang $0{,}5\text{--}1\text{ V}$ agar sesuai dengan rentang dinamis \textit{Analog-to-Digital Converter} (ADC). Selanjutnya, sinyal dilewatkan melalui filter lolos pita (\textit{band-pass filter}) aktif berbasis Op-Amp pada rentang frekuensi $0{,}5\text{--}150\text{ Hz}$ untuk membuang komponen DC akibat potensial kontak elektroda sekaligus meredam derau frekuensi tinggi~\cite{webster2020medical}.
+
+\subsection{\textit{Tahap Transmisi Data Nirkabel Ultra-Daya Rendah}}
+Sinyal analog yang telah bersih dan teramplifikasi kemudian dicuplik oleh ADC internal pada mikrokontroler ultra-daya rendah. Mikrokontroler ini beroperasi dengan metode \textit{duty-cycling}: sebagian besar waktu berada dalam mode tidur dalam (\textit{deep sleep}) yang hanya mengonsumsi arus orde nanoampere, dan hanya aktif selama beberapa milidetik untuk mengekstrak parameter penting seperti laju detak jantung (\textit{heart rate}) dan variabilitas detak jantung (HRV).
+
+Data digital yang telah dikompresi tidak dikirim menggunakan pemancar radio konvensional, melainkan dialirkan menuju pin kendali sakelar RF pada antena \textit{ambient backscatter}. Ketika bit bernilai ``1'' dikirim, sakelar transistor MOSFET menghubungkan antena ke impedansi refleksi tinggi sehingga gelombang RF dari pemancar Wi-Fi atau stasiun basis seluler di sekitar ruangan dipantulkan kembali. Sebaliknya, saat bit bernilai ``0'' dikirim, antena disesuaikan impedansinya agar menyerap sinyal RF. Perbedaan pola pantulan gelombang RF tersebut dideteksi oleh perangkat penerima---seperti ponsel pintar atau \textit{gateway} medis di rumah---untuk direkonstruksi menjadi data kesehatan pengguna secara \textit{real-time}~\cite{liu2013ambient}.
+
+\subsection{\textit{Prospek Penerapan dan Tantangan Masa Depan}}
+Integrasi antara pemanenan energi termal, penguatan sinyal berbasis Op-Amp ultra-daya rendah, dan komunikasi \textit{ambient backscatter} membuka peluang besar bagi layanan kesehatan preventif di masa depan. Pasien penyakit jantung kronis, lansia, maupun atlet dapat dipantau kondisi fisiologisnya selama 24 jam penuh tanpa perlu melepas perangkat untuk mengisi daya. Selain itu, ketiadaan baterai kimia secara langsung menekan biaya produksi jangka panjang dan mengurangi pencemaran limbah elektronik.
+
+Meskipun demikian, pengembangan konsep ini di masa mendatang masih menghadapi beberapa tantangan teknis, antara lain perlunya material termoelektrik fleksibel dengan nilai $zT$ yang lebih tinggi pada suhu ruang agar daya keluaran tetap stabil di iklim tropis dengan gradien suhu kecil, serta perancangan protokol keamanan enkripsi ringan agar data medis yang dipancarkan melalui \textit{backscatter} terlindungi dari penyadapan.
+
+\section{KESIMPULAN}
+\begin{enumerate}
+    \item Konsep \textit{Smart Bio-Patch} tanpa baterai menawarkan solusi elektronika medis masa depan yang mampu memantau parameter fisiologis seperti sinyal EKG dan suhu tubuh secara kontinu tanpa ketergantungan pada baterai konvensional.
+
+    \item Prinsip kerja sistem bertumpu pada pemanenan energi panas tubuh melalui modul \textit{Thermoelectric Generator} (TEG) berbasis efek Seebeck yang dinaikkan tegangannya oleh konverter \textit{boost} DC-DC dengan fitur \textit{Maximum Power Point Tracking} (MPPT) dan disimpan sementara pada \textit{superkapasitor}.
+
+    \item Tahap pengondisian sinyal memanfaatkan \textit{Operational Amplifier} (Op-Amp) dalam konfigurasi \textit{Instrumentation Amplifier} dan filter aktif lolos pita untuk memperkuat sinyal biopotensial beramplitudo milivolt secara linier serta meredam derau lingkungan sebelum dicuplik oleh ADC mikrokontroler.
+
+    \item Penggunaan teknik komunikasi nirkabel \textit{ambient backscatter} memungkinkan pengiriman data kesehatan hanya dengan memodulasi pantulan gelombang RF di lingkungan sekitar, sehingga konsumsi daya total sistem tetap terjaga pada orde mikrowatt dan selaras dengan kapasitas energi yang dipanen dari tubuh manusia.
+\end{enumerate}
+
+\vspace*{1em}
+\section*{LAMPIRAN}
+
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+.
+\begin{thebibliography}{9}
+
+\bibitem{snyder2008complex}
+G.~J. Snyder dan E.~S. Toberer, ``Complex thermoelectric materials,'' \textit{Nature Materials}, vol.~7, no.~2, hlm.~105--114, Feb. 2008.
+
+\bibitem{leonov2013thermoelectric}
+V.~Leonov, ``Thermoelectric Energy Harvesting of Human Body Heat for Wearable Sensors,'' \textit{IEEE Sensors Journal}, vol.~13, no.~6, hlm.~2284--2291, Jun. 2013.
+
+\bibitem{alexander2021fundamentals}
+C.~K. Alexander dan M.~N.~O. Sadiku, \textit{Fundamentals of Electric Circuits}, ed.~ke-7. New York, NY: McGraw-Hill Education, 2021.
+
+\bibitem{horowitzArtElectronics2015}
+P.~Horowitz dan W.~Hill, \textit{The Art of Electronics}, ed.~ke-3. Cambridge, UK: Cambridge University Press, 2015.
+
+\bibitem{webster2020medical}
+J.~G. Webster dan A.~J. Nimunkar, Ed., \textit{Medical Instrumentation: Application and Design}, ed.~ke-5. Hoboken, NJ: John Wiley \& Sons, 2020.
+
+\bibitem{liu2013ambient}
+V.~Liu, A.~Parks, V.~Talla, S.~Gollakota, D.~Wetherall, dan J.~R. Smith, ``Ambient Backscatter: Wireless Communication Out of Thin Air,'' \textit{ACM SIGCOMM Computer Communication Review}, vol.~43, no.~4, hlm.~39--50, Agu. 2013.
+
+\end{thebibliography}
+
+\end{document}
