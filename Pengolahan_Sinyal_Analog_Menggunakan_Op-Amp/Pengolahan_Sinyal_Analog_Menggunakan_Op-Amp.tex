@@ -1,0 +1,169 @@
+%======Setup=====================
+\documentclass[journal, fleqn ]{IEEEtran} % use the `journal` option for ITherm conference style
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[numbers]{natbib}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{supertabular}
+\usepackage[table]{xcolor}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{ltablex,booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{tabularx}
+% defined centered version of "X" column type:
+\keepXColumns
+\usepackage{caption}
+
+\newcommand{\n}{\newline}
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+\setlength{\extrarowheight}{1pt} % for a bit more open "look"
+\captionsetup[table]{justification=centering} % Caption tabel di tengah
+\captionsetup[figure]{justification=centering}
+\captionsetup{font=footnotesize}
+
+
+\renewcommand{\abstractname}{Abstrak}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}  % Mengubah "Kata Kunci" menjadi "Kata Kunci"
+% Atur margin
+\renewcommand{\refname}{REFERENSI}  % Mengubah "Abstract" menjadi "Abstrak"
+\renewcommand{\figurename}{Gambar}  % Mengubah "Gambar" menjadi "Gambar"
+\renewcommand{\tablename}{Tabel}
+\renewcommand{\thetable}{\arabic{table}}
+
+\geometry{
+    a4paper,
+    left=1.65cm,
+    right=1.65cm,
+    top=1.78cm,
+    bottom=1.78cm,
+}
+% The paper headers
+\markboth{Pengolahan Sinyal Analog Menggunakan Op-Amp (E9){\_}5001251011{\_}(1 - 7){\_}Kelompok 5}%
+{Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Pengolahan Sinyal Analog Menggunakan Op-Amp (E9)\\
+% delete or comment-out the following line before submission
+}
+
+\author{%%%% author names
+    \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
+    , \IEEEauthorblockN{Muhamad Ihsanul Fikri}% delete this line if not needed
+    , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
+    % duplicate the line above as many times as needed to list all authors
+    \\%%%% author affiliations
+    \IEEEauthorblockA{Departemen Fisika, Fakultas Sains dan Analitika Data, Institut Teknologi Sepuluh Nopember (ITS)}\\% first affiliation
+    \IEEEauthorblockA{Jl. Arief Rahman Hakim, Surabaya 60111 Indonesia}\\% delete this line if not needed
+    % duplicate the line above as many times as needed to list all affiliations
+    %%%% corresponding author contact details
+    \IEEEauthorblockA{\textit{e-mail:} 5001251011@student.its.ac.id}
+}
+
+\maketitle
+\begin{abstract}
+    Rangkaian Filter Pasif bertujuan untuk Rangkaian Filter Pasif merupakan percobaan yang
+bertujuan memahami prinsip kerja berbagai jenis filter pasif,
+menganalisis karakteristik HPF, LPF, BPF, dan BSF berbasis
+RC, serta membandingkan frekuensi cut-off hasil pengukuran
+dengan teori melalui diagram Bode. Prinsip kerja filter pasif
+bergantung pada reaktansi komponen yang berubah terhadap
+frekuensi sehingga sinyal tertentu dilewatkan, sementara
+lainnya dilemahkan sesuai konfigurasi rangkaiannya. Metodologi dilakukan dengan merangkai LPF dan HPF pada Project Board dan diukur respon tegangan untuk berbagai frekuensi tegangan dan untuk BPF dilakukan dengan mensimulasikannya dalam software Proteus dan dianalisis responsnya. Hasil pengamatan menunjukkan adanya ketidaksesuaian pada LPF dan HPF dan kesesuaian pada BPF. Perbandingan nilai frekuensi cut-off dapat teoritis dan hasil pengukuran tidak dapat terlihat pada rangkaian LPF dan HPF namun dapat terlihat pada rangkaian BPF. Secara umum, diagram Bode memberikan
+gambaran yang jelas mengenai perubahan gain terhadap
+frekuensi sehingga karakteristik masing-masing filter dapat
+dianalisis dengan baik, terutama pada BPF. Kesimpulannya, studi ini berhasil
+menunjukkan bahwa rangkaian RC mampu bekerja sebagai
+filter pasif yang efektif dalam memisahkan spektrum frekuensi,
+serta hubungan antara teori dan hasil eksperimen
+menunjukkan konsistensi yang baik.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Diagram Bode, Filter, Frekuensi, dan Reaktansi 
+\end{IEEEkeywords}
+
+\section{PENDAHULUAN}
+\noindent
+\raisebox{-1.5ex}{\Huge P} EMROSESAN sinyal dalam kehidupan sehari-hari sangat bergantung pada rangkaian filter pasif, mulai dari sistem audio dan perangkat komunikasi hingga sensor elektronik, yang memerlukan pemilihan frekuensi tertentu untuk memastikan sinyal yang diterima tetap jernih dan akurat. Untuk memahami fungsi-fungsi ini, kita perlu memahami dan menganalisis prinsip kerja berbagai jenis rangkaian filter pasif sehingga kita dapat memahami bagaimana komponen sederhana seperti resistor dan kapasitor dapat memengaruhi spektrum frekuensi.
+Filter high-pass (HPF) dalam rangkaian RC,
+misalnya, digunakan dalam perangkat audio untuk
+menghilangkan suara frekuensi rendah, sehingga karakteristik dan cara kerjanya perlu
+dianalisis secara mendalam. Demikian pula, filter low-pass (LPF) banyak digunakan dalam sistem antarmuka sensor untuk menekan gangguan frekuensi tinggi, sehingga analisis terhadap karakteristik dan cara kerjanya sangat penting. Selain itu, filter band-pass (BPF) dalam rangkaian RC juga berperan dalam berbagai aplikasi seperti komunikasi radio dan nirkabel, sehingga karakteristik serta mekanisme kerjanya perlu dipelajari secara mendalam.
+Dalam praktiknya, frekuensi batas dari hasil pengukuran sering kali dibandingkan dengan nilai teoretisnya untuk memastikan keakuratan dan keabsahan rancangan rangkaian.
+
+
+\section{METODOLOGI PENELITIAN}
+
+\subsection{\textit{Alat dan Bahan}}
+Alat dan bahan yang digunakan pada praktikum ini berupa Multimeter digital sebagai alat ukur utama, Osiloskop sebagai alat visualiasi keluaran sinyal,
+\textit{Function Generator} sebagai sumber sinyal dari praktikum, \textit{Project Board} sebagai tempat merakit dan memasang komponen, 
+Kabel penghubung sebagai penghubung antar komponen, Op-Amp LM741 sebagai objek utama dari praktikum dan sebagai pengolah sinyal, Resistor $1k\Omega$, $2k\Omega$, dan $10k\Omega$ sebagai hambatan pasif dari rangkaian,
+kapasitor $10\mu F$ sebagai kapasitansi dari rangkaian, Potensiometer $10k\Omega$ sebagai hambatan aktif yang dapat diatur, LED sebagai penguji tegangan yang masuk, dan terakhir Laptop yang telah terinstal \textit{Proteus} untuk menjalankan simulasi pada rangkaian Integrator dan Diferensiator. 
+
+\subsection{\textit{Skema Alat}}
+Berikut ini adalah skema alat dari praktikum ini yang diberikan pada gambar \dots
+
+
+\subsection{\textit{Langkah Kerja}}
+
+
+\subsection{\textit{Diagram Alir}}
+
+
+\subsection{\textit{Persamaan yang Digunakan}}
+
+
+\section{HASIL DAN PEMBAHASAN}
+\subsection{\textit{Analisis Data}}
+
+
+\subsection{\textit{Analisis Perhitungan}}
+
+
+\subsection{\textit{Grafik}}
+
+
+\subsection{Pembahasan}
+
+
+
+\section{KESIMPULAN}
+
+Kesimpulan dari praktikum Rangkaian Filter Pasif ini yaitu:
+\renewcommand{\labelenumi}{\theenumi.}
+\begin{enumerate}
+    \item ...
+\end{enumerate}
+
+
+\vspace*{1em}
+\newpage
+\section*{LAMPIRAN}
+
+
+\section*{UCAPAN TERIMAKASIH}
+Penulis A. A. C. Mengucapkan rasa syukur Alhamdulillah kepada Allah SWT karena berkat dan rahmat-Nya penulis dapat menyelesaikan laporan resmi ini dengan tepat waktu. Kemudian, penulis juga mengucapkan banyak terima kasih kepada orang tua penulis yang telah memberikan fasilitas belajar yang memumpuni, memberikan pengorbanan yang tidak ternilai harganya, serta menjadi \textit{support system} penulis selama pengerjaan laporan praktikum ini, dan kepada ibu Lim Fatimah sebagai dosen pengampu mata kuliah Elektronika yang telah memberikan tenaganya untuk membimbing kelas Elektronika penulis. Selanjutnya, tidak lupa penulis ucapkan terima kasih untuk Asisten Laboratorium Fisika Laboratorium I yang telah bersedia meluangkan waktu serta tenaganya untuk membimbing penulis dalam praktikum ini di Laboratorium Fisika Madya.
+.
+
+\bibliography{bibliography}
+\bibliographystyle{unsrtnat}
+
+\newpage
+
+\end{document}
