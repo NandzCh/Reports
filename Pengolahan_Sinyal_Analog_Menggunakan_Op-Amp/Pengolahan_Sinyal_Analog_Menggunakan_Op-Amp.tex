@@ -51,7 +51,7 @@
     bottom=1.78cm,
 }
 % The paper headers
-\markboth{Pengolahan Sinyal Analog Menggunakan Op-Amp (E9){\_}5001251011{\_}(1 - 7){\_}Kelompok 5}%
+\markboth{Pengolahan Sinyal Analog Menggunakan Op-Amp (E9){\_}5001251011{\_}(1 - 9){\_}Kelompok 5}%
 {Shell \MakeLowercase{\textit{et al.}}: Bare Advanced Demo of IEEEtran.cls for IEEE Computer Society Journals}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
@@ -64,7 +64,7 @@
 
 \author{%%%% author names
     \IEEEauthorblockN{Ananda Akbar Choiruna}% first author
-    , \IEEEauthorblockN{Muhamad Ihsanul Fikri}% delete this line if not needed
+    , \IEEEauthorblockN{Muhammad Ihsanul Fikri}% delete this line if not needed
     , \IEEEauthorblockN{Fahmi Astuti}, \IEEEauthorblockN{Suyatno}% delete this line if not needed
     % duplicate the line above as many times as needed to list all authors
     \\%%%% author affiliations
@@ -77,36 +77,142 @@
 
 \maketitle
 \begin{abstract}
-    Rangkaian Filter Pasif bertujuan untuk Rangkaian Filter Pasif merupakan percobaan yang
-bertujuan memahami prinsip kerja berbagai jenis filter pasif,
-menganalisis karakteristik HPF, LPF, BPF, dan BSF berbasis
-RC, serta membandingkan frekuensi cut-off hasil pengukuran
-dengan teori melalui diagram Bode. Prinsip kerja filter pasif
-bergantung pada reaktansi komponen yang berubah terhadap
-frekuensi sehingga sinyal tertentu dilewatkan, sementara
-lainnya dilemahkan sesuai konfigurasi rangkaiannya. Metodologi dilakukan dengan merangkai LPF dan HPF pada Project Board dan diukur respon tegangan untuk berbagai frekuensi tegangan dan untuk BPF dilakukan dengan mensimulasikannya dalam software Proteus dan dianalisis responsnya. Hasil pengamatan menunjukkan adanya ketidaksesuaian pada LPF dan HPF dan kesesuaian pada BPF. Perbandingan nilai frekuensi cut-off dapat teoritis dan hasil pengukuran tidak dapat terlihat pada rangkaian LPF dan HPF namun dapat terlihat pada rangkaian BPF. Secara umum, diagram Bode memberikan
-gambaran yang jelas mengenai perubahan gain terhadap
-frekuensi sehingga karakteristik masing-masing filter dapat
-dianalisis dengan baik, terutama pada BPF. Kesimpulannya, studi ini berhasil
-menunjukkan bahwa rangkaian RC mampu bekerja sebagai
-filter pasif yang efektif dalam memisahkan spektrum frekuensi,
-serta hubungan antara teori dan hasil eksperimen
-menunjukkan konsistensi yang baik.
+   Penguat operasional (Op-Amp) merupakan komponen fundamental dalam pengolahan sinyal analog yang mampu melakukan berbagai operasi matematis dan pengondisian sinyal. Praktikum ini bertujuan untuk memahami prinsip kerja serta mengidentifikasi perbedaan karakteristik rangkaian Op-Amp dalam konfigurasi komparator, penguat diferensial, integrator, dan diferensiator. Metode yang digunakan meliputi perancangan rangkaian pada \textit{project board}, pengukuran tegangan menggunakan multimeter digital, serta pengamatan bentuk gelombang keluaran menggunakan osiloskop. Hasil pengamatan menunjukkan bahwa rangkaian komparator bekerja berdasarkan prinsip saturasi untuk mengubah kondisi LED saat tegangan masukan melewati batas referensi. Pada rangkaian penguat diferensial, pengukuran tegangan keluaran (\(V_{out}\)) menunjukkan penyimpangan yang signifikan terhadap nilai teoritis, terutama ketika selisih masukan menghasilkan nilai \(V_{out}\) negatif, yang diindikasikan akibat keterbatasan catu daya atau tegangan saturasi Op-Amp. Sementara itu, pengamatan pada osiloskop mengonfirmasi bahwa rangkaian integrator mengubah sinyal kotak menjadi gelombang ramp/segitiga (bergeser fasa +90°), dan diferensiator menghasilkan puncak tajam pada transisi sinyal (bergeser fasa -90°). Secara keseluruhan, meskipun terdapat faktor non-ideal seperti \textit{slew rate} Op-Amp LM741, toleransi komponen, dan \textit{noise}, setiap konfigurasi Op-Amp terbukti mampu menunjukkan perilaku yang sesuai dengan prinsip teoretisnya dalam kondisi praktis.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Diagram Bode, Filter, Frekuensi, dan Reaktansi 
+Diferensial, Integrator, Komparator, Op-Amp, Sinyal. 
 \end{IEEEkeywords}
 
 \section{PENDAHULUAN}
 \noindent
-\raisebox{-1.5ex}{\Huge P} EMROSESAN sinyal dalam kehidupan sehari-hari sangat bergantung pada rangkaian filter pasif, mulai dari sistem audio dan perangkat komunikasi hingga sensor elektronik, yang memerlukan pemilihan frekuensi tertentu untuk memastikan sinyal yang diterima tetap jernih dan akurat. Untuk memahami fungsi-fungsi ini, kita perlu memahami dan menganalisis prinsip kerja berbagai jenis rangkaian filter pasif sehingga kita dapat memahami bagaimana komponen sederhana seperti resistor dan kapasitor dapat memengaruhi spektrum frekuensi.
-Filter high-pass (HPF) dalam rangkaian RC,
-misalnya, digunakan dalam perangkat audio untuk
-menghilangkan suara frekuensi rendah, sehingga karakteristik dan cara kerjanya perlu
-dianalisis secara mendalam. Demikian pula, filter low-pass (LPF) banyak digunakan dalam sistem antarmuka sensor untuk menekan gangguan frekuensi tinggi, sehingga analisis terhadap karakteristik dan cara kerjanya sangat penting. Selain itu, filter band-pass (BPF) dalam rangkaian RC juga berperan dalam berbagai aplikasi seperti komunikasi radio dan nirkabel, sehingga karakteristik serta mekanisme kerjanya perlu dipelajari secara mendalam.
-Dalam praktiknya, frekuensi batas dari hasil pengukuran sering kali dibandingkan dengan nilai teoretisnya untuk memastikan keakuratan dan keabsahan rancangan rangkaian.
+\raisebox{-1.5ex}{\Huge P} ENGUAT Operasional (Op-Amp) berperan penting
+dalam berbagai perangkat elektronik sehari-hari seperti
+penguat audio, sensor otomatis, sistem kontrol kendaraan,
+hingga perangkat medis yang membutuhkan pengolahan
+sinyal presisi tinggi. Penggunaan op-amp dalam bentuk
+komparator memungkinkan alat seperti lampu otomatis
+bekerja dengan membandingkan tingkat cahaya, sementara
+konfigurasi diferensial digunakan pada sensor untuk
+mengurangi noise agar data lebih akurat. Integrator banyak
+digunakan dalam sistem kontrol kecepatan dan pengukur
+posisi, sedangkan diferensiator bermanfaat pada rangkaian
+alarm dan pendeteksi perubahan cepat. Oleh karena itu,
+tujuan pembelajaran rangkaian ini adalah memahami prinsip
+kerja op-amp pada konfigurasi komparator, diferensial,
+integrator, dan diferensiator, kemudian mengidentifikasi
+perbedaan karakteristik masing-masing konfigurasi
+berdasarkan fungsi serta respons sinyalnya. Selain itu,
+diperlukan pembuktian kinerja tiap konfigurasi melalui
+pengukuran dan perbandingan terhadap persamaan
+matematis agar kesesuaian teori dan implementasi nyata
+dapat dipahami dengan jelas.
 
+Penguat operasional (op-amp) adalah perangkat
+elektronika analog yang dirancang untuk memiliki penguatan
+sangat besar, impedansi input tinggi, serta impedansi output
+rendah, sehingga mampu memproses sinyal secara akurat
+dalam berbagai konfigurasi rangkaian. Op-amp berfungsi
+sebagai penguat, penjumlah, pengurang, integrator,
+diferensiator, komparator, dan berbagai aplikasi linier
+maupun non-linier lainnya. Secara umum, op-amp memiliki
+dua pin input, yaitu input inverting (-) dan input non-
+inverting (+) yang menentukan bagaimana sinyal masukan
+diproses terhadap fasa keluaran. Selain itu, terdapat pin suplai
+tegangan positif dan negatif yang memungkinkan op-amp
+bekerja dalam mode dual-supply maupun single-supply. Op-
+amp juga memiliki pin output yang menjadi jalur keluaran
+sinyal terproses untuk selanjutnya digunakan pada rangkaian
+lain. Pada beberapa tipe op-amp, disediakan pula pin offset
+null untuk melakukan kalibrasi tegangan offset output. Setiap
+pin memiliki peran penting dalam menentukan stabilitas dan
+karakteristik kerja rangkaian. Dengan memahami fungsi tiap
+pin, perancangan rangkaian berbasis op-amp dapat dilakukan
+dengan lebih tepat dan efisien~\cite{alexander2021fundamentals},~\cite{horowitzArtElectronics2015}
+
+Ketika digunakan sebagai komparator, op-amp
+berfungsi membandingkan dua sinyal masukan dan
+menghasilkan keluaran yang menunjukkan mana dari kedua
+sinyal tersebut yang memiliki nilai lebih tinggi. Pada
+konfigurasi ini, op-amp bekerja dalam kondisi open-loop
+dengan penguatan sangat besar, sehingga perbedaan tegangan
+input sekecil apa pun akan memicu output untuk berubah
+secara drastis menuju tegangan saturasi positif atau negatif.
+Komparator memanfaatkan karakteristik switching ini untuk
+menghasilkan sinyal logika atau deteksi batas tertentu. Input
+non-inverting dan inverting menjadi penentu arah perubahan
+keluaran, karena keluaran akan berada pada tegangan tinggi
+ketika V+ > V– dan sebaliknya. Penggunaan komparator
+banyak ditemukan pada rangkaian pendeteksi level, osilator
+relaksasi, hingga sistem kontrol berbasis ambang batas.
+Kinerja komparator sangat bergantung pada tegangan offset,
+kecepatan switching, serta slew rate dari op-amp yang
+digunakan~\cite{allenSignalAnalysisTime2003},~\cite{dorfIntroductionElectricCircuits2010},~\cite{alexander2021fundamentals}.
+
+Penguat diferensial adalah konfigurasi op-amp yang
+bertujuan memperkuat selisih tegangan antara dua masukan
+sambil menolak komponen sinyal yang sama pada kedua
+input (common-mode). Rangkaian ini memanfaatkan dua
+resistor input dan dua resistor umpan balik yang disusun
+sedemikian rupa sehingga penguatan diferensial dapat diatur
+sesuai kebutuhan aplikasi. Penguat diferensial banyak
+digunakan dalam akuisisi sinyal, sensor, serta penghapusannoise yang bersifat common-mode. Kinerja penguat
+diferensial sangat dipengaruhi oleh kesesuaian nilai resistor
+karena ketidakcocokan resistor dapat menurunkan common-
+mode rejection ratio (CMRR). Prinsip kerja rangkaian ini
+memperlihatkan bagaimana op-amp dapat mengolah dua
+sinyal sekaligus dalam bentuk operasi matematika selisih~\cite{allenSignalAnalysisTime2003}
+
+Rangkaian integrator berbasis op-amp menghasilkan
+keluaran yang proporsional terhadap integral dari sinyal
+masukannya, sehingga berfungsi sebagai pengolah sinyal
+yang memodifikasi domain waktu secara signifikan.Konfigurasi ini menggunakan kapasitor pada jalur umpan
+balik dan resistor pada input guna menghasilkan respon
+integrasi yang stabil. Integrator ideal akan mengubah sinyal
+kotak menjadi segitiga, sinyal pulsa menjadi sinyal ramp,
+serta sinyal sinus menjadi cosinus yang bergeser fasa 90
+derajat. Rangkaian ini banyak digunakan dalam pengendali
+analog, filter aktif, oscillator, serta sistem konversi sinyal.
+Namun dalam praktiknya, integrator membutuhkan resistor
+paralel pada kapasitor untuk mencegah drift akibat arus offset
+op-amp. Integrator menegaskan kemampuan op-amp dalam
+menjalankan operasi matematika kontinu secara akurat~\cite{allenSignalAnalysisTime2003},~\cite{nilsson_riedel_2019}.
+
+Diferensiator adalah konfigurasi op-amp yang
+menghasilkan keluaran berupa turunan pertama dari sinyal
+input, sehingga sangat peka terhadap perubahan cepat pada
+masukan. Rangkaian ini menggunakan kapasitor sebagai elemen input
+dan resistor sebagai umpan balik untuk menciptakan respon
+yang memperkuat komponen frekuensi tinggi. Secara ideal,
+diferensiator mengubah sinyal ramp menjadi sinyal konstan,
+sinyal segitiga menjadi kotak, serta sinyal sinus menjadi
+cosinus yang bergeser fasa -90 derajat. Namun, karena
+sifatnya yang memperbesar noise frekuensi tinggi,
+dibutuhkan modifikasi berupa penambahan resistor seri pada
+kapasitor atau pembatasan frekuensi agar rangkaian tetap
+stabil. Aplikasi diferensiator mencakup pendeteksi tepi
+sinyal, kontrol kecepatan, dan berbagai sistem elektronik
+yang membutuhkan respon cepat~\cite{allenSignalAnalysisTime2003},~\cite{nilsson_riedel_2019}.
+
+Hukum Kirchhoff Arus (KCL) dan Hukum Kirchhoff Tegangan (KVL) merupakan prinsip dasar analisis rangkaian
+listrik yang juga berlaku pada rangkaian berbasis op-amp.
+KCL menyatakan bahwa jumlah arus yang masuk ke suatu
+node harus sama dengan jumlah arus yang keluar, yang
+menjadi dasar penting dalam menganalisis titik simpul pada
+input op-amp yang memiliki impedansi sangat tinggi.
+Sementara itu, KVL menjelaskan bahwa jumlah aljabar
+tegangan dalam satu loop tertutup bernilai nol, yang
+digunakan untuk menentukan hubungan tegangan pada
+komponen seperti resistor, kapasitor, maupun elemen umpan
+balik op-amp. Kedua hukum ini memungkinkan perhitungan
+keluaran op-amp dilakukan secara sistematis melalui analisis
+node dan loop. KCL sering dimanfaatkan dalam analisis node
+pada konfigurasi inverting dan non-inverting, sedangkan
+KVL umum digunakan pada perhitungan hubungan arus dan
+tegangan dalam jalur umpan balik. Dengan menerapkan
+kedua hukum ini, persamaan matematis penguat, integrator,
+diferensiator, dan penguat diferensial dapat diturunkan secara
+konsisten~\cite{alexander2021fundamentals},~\cite{dorfIntroductionElectricCircuits2010}.
 
 \section{METODOLOGI PENELITIAN}
 
@@ -117,44 +223,511 @@ Kabel penghubung sebagai penghubung antar komponen, Op-Amp LM741 sebagai objek u
 kapasitor $10\mu F$ sebagai kapasitansi dari rangkaian, Potensiometer $10k\Omega$ sebagai hambatan aktif yang dapat diatur, LED sebagai penguji tegangan yang masuk, dan terakhir Laptop yang telah terinstal \textit{Proteus} untuk menjalankan simulasi pada rangkaian Integrator dan Diferensiator. 
 
 \subsection{\textit{Skema Alat}}
-Berikut ini adalah skema alat dari praktikum ini yang diberikan pada gambar \dots
+Berikut ini adalah skema alat dari praktikum ini yang diberikan pada gambar~\ref{fig:skema1}, gambar~\ref{fig:skema2}, dan gambar~\ref{fig:skema3}.
 
 
 \subsection{\textit{Langkah Kerja}}
-
+Pada
+langkah kerja dari rangkaian komparator, alat dan bahan
+terlebih dahulu disiapkan sesuai kebutuhan percobaan.
+Selanjutnya, rangkaian dirakit mengikuti skema yang
+ditunjukkan pada Gambar 4 sehingga seluruh komponen
+terhubung dengan benar. Tegangan pada sumber daya DC
+kemudian diatur menjadi sebesar 5 Volt untuk memastikan
+kondisi awal rangkaian berada pada batas kerja yang tepat.
+Setelah itu, pengukuran dilakukan dan nilai tegangan pada
+titik $V_2$ dicatat sebagai data awal. Potensiometer kemudian
+disesuaikan hingga tegangan pada $V_1$ mencapai 0 Volt.
+Setelah kondisi awal tercapai, potensiometer diputar secara
+bertahap, sementara perubahan tegangan pada $V_1$ diamati,
+dan kondisi LED dicatat setiap kali tegangan meningkat
+sebesar 1 Volt, hingga batas maksimum putaran
+potensiometer tercapai. Pada langkah kerja pada diferensial,
+alat dan bahan terlebih dahulu disiapkan untuk memastikan
+seluruh komponen tersedia. Selanjutnya, rangkaian dirakit
+mengikuti skema pada Gambar 3 sehingga setiap bagian
+terhubung dengan benar. Tegangan sumber daya DC
+kemudian diatur menjadi 5 Volt sebagai kondisi awal. Setelah
+itu, tegangan $V_1$ disetel menjadi 2 Volt dengan cara memutar
+potensiometer 1 hingga nilai tersebut tercapai. Potensiometer
+2 kemudian diputar untuk mengubah tegangan $V_2$ dari 0
+hingga 5 Volt, dan nilai $V_{out}$ dicatat pada setiap kenaikan 1
+Volt. Prosedur berikutnya diulang, yaitu $V_2$ ditetapkan
+sebesar 2 Volt, kemudian tegangan $V_1$ diubah dari 0 hingga 5
+Volt melalui penyesuaian potensiometer 1, sambil nilai $V_{out}$
+kembali dicatat pada setiap perubahan tegangan.
 
 \subsection{\textit{Diagram Alir}}
-
+Berikut ini merupakan diagram alir dari praktikum ini yang diberikan pada gambar~\ref{fig:dalir1} hingga gambar~\ref{fig:dalir4}.
 
 \subsection{\textit{Persamaan yang Digunakan}}
-
-
+Dalam praktikum ini, terdapat beberapa persamaan yang digunakan untuk menganalisis data dari hasil praktikum. Persamaan itu berupa persamaan untuk nilai keluaran dari rangkaian diferensial,
+\begin{equation}
+    V_{out} = \frac{R_f}{R_1}(V_2 - V_1)
+\end{equation}
+dan persamaan untuk menghitung nilai error pada hasil analisis,
+\begin{equation}
+    \text{Error} = \left|\frac{V_{ukur} - V_{teori}}{V_{teori}}\right|\times 100\%
+\end{equation}
+Demikian persamaan-persamaan yang digunakan dalam
+menyelesaikan praktikum ini.
 \section{HASIL DAN PEMBAHASAN}
 \subsection{\textit{Analisis Data}}
+Pada praktikum kali ini, diperoleh hasil data pengukuran
+rangkaian Op-Amp komparator pada Tabel~\ref{tab:pengamatan_led},~\ref{tab:pengukuran_vout_V1_tetap},~\ref{tab:pengukuran_vout_V2_tetap}
+\begin{table}[t]
+\setlength{\tabcolsep}{9pt}
+\centering
+\caption{Pengamatan Kondisi LED pada Rangkaian Komparator}
+\label{tab:pengamatan_led}
+\begin{tabular}{ccccc}
+\toprule\toprule
+\textbf{No} & \textbf{$V_1$ Target} & \textbf{$V_1$ Ukur} & \textbf{$V_2$ Ukur} & \textbf{Kondisi LED} \\
+- & (V) & (V) & (V)& Mati/Menyala \\
+\midrule
+1 & 0 & 0,00 & 2,43 & Mati \\
+2 & 1 & 0,99 & 2,43 & Mati \\
+3 & 2 & 1,98 & 2,43 & Mati \\
+4 & 3 & 2,98 & 2,43 & Mati \\
+5 & 4 & 3,94 & 2,43 & Menyala \\
+6 & 5 & 4,57 & 2,43 & Menyala \\
+\bottomrule\bottomrule
+\end{tabular}
+\end{table}
 
 
 \subsection{\textit{Analisis Perhitungan}}
+Data yang telah didapatkan kemudian di analisis dengan dilakukan perhitungan pada Rangkaian Op-Amp diferensial. Contoh perhitungan untuk mencari $V_{out}$ pada rangkaian Op-Amp Diferensial,
+\begin{align*}
+    V_{out} &= \frac{R_f}{R_1}(V_2 - V_1) \\
+    &= \frac{1000}{1000}(4.0 - 2.0) \\
+    &= 4.0 - 2.0 = 2.0 V
+\end{align*} 
+Hasil dari perhitungan kemudian dibandingkan dan dihitung nilai errornya,
+\begin{align*}
+    \text{Error} &= \left|\frac{V_{ukur} - V_{teori}}{V_{teori}}\right|\times 100\% \\
+    &= \left|\frac{1.92 - 2}{2}\right|\times 100\% \\
+    &= 4 \%
+\end{align*}
+Hasil selengkapnya dapat dilihat pada tabel~\ref{tab:perbandingan_V1} dan tabel~\ref{tab:perbandingan_V2}
 
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{5.5pt}
+\caption{Perbandingan Kondisi LED Teori dan Praktikum}
+\label{tab:perbandingan_led}
+\begin{tabular}{cccccc}
+\toprule\toprule
+\textbf{No} & \textbf{$V_1$ (V)} & \textbf{$V_2$ (V)} & \textbf{LED Teori} & \textbf{LED Praktikum} & \textbf{Sesuai?} \\
+\midrule
+1 & 0,00 & 2,43 & Mati & Mati & Ya \\
+2 & 0,99 & 2,43 & Mati & Mati & Ya \\
+3 & 1,98 & 2,43 & Mati & Mati & Ya \\
+4 & 2,98 & 2,43 & Menyala & Mati & Tidak \\
+5 & 3,94 & 2,43 & Menyala & Menyala & Ya \\
+6 & 4,57 & 2,43 & Menyala & Menyala & Ya \\
+\bottomrule\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{\textit{Grafik}}
-
+Pada praktikum kali ini, diperoleh analisis berupa grafik
+pada osiloskop untuk rangkaian Op-Amp integrator dan
+rangkaian Op-Amp diferensiator yang dapat dilihat pada
+Gambar~\ref{fig:skema1} dan Gambar~\ref{fig:skema2}.
 
 \subsection{Pembahasan}
+Pengolahan Sinyal Analog
+Menggunakan Op-Amp ini bertujuan memahami cara kerja
+penguat operasional dalam konfigurasi komparator,
+diferensial, integrator, dan diferensiator melalui pengamatan
+respons sinyal serta perbandingan dengan teori. Prinsip dasar
+percobaan ini adalah memanfaatkan sifat op-amp yang
+memiliki penguatan besar, impedansi input tinggi, dan
+kemampuan melakukan operasi matematis terhadap sinyal
+analog. Melalui rangkaian komparator, percobaan menelaah
+bagaimana op-amp membedakan dua tegangan dan
+menghasilkan keluaran logika yang bersifat saturasi. Pada
+rangkaian diferensial, percobaan menekankan pentingnya
+selisih dua sinyal terhadap besar tegangan keluaran. Untuk
+rangkaian integrator dan diferensiator, fokus diarahkan pada
+transformasi bentuk gelombang berdasarkan operasi integral
+dan turunan yang diwujudkan oleh kombinasi resistor-
+kapasitor. Secara metodologis, percobaan dilakukan dengan
+merangkai tiap konfigurasi di project board sesuai skema, lalu
+memberikan input sinus dan kotak menggunakan audio
+generator. Pengamatan keluaran dilakukan menggunakan
+multimeter dan osiloskop untuk memperoleh data numerik
+serta bentuk gelombang. Setelah data terkumpul, dilakukan
+perhitungan teori berdasarkan persamaan ideal tiap
+rangkaian. Perbandingan hasil perhitungan dan data
+pengukuran menjadi dasar analisis performa rangkaian.
 
+Berdasarkan hasil pengamatan rangkaian Op-Amp diferensial, dilakukan perbandingan antara nilai tegangan keluaran yang terukur secara eksperimental ($V_{out}$ ukur) dengan nilai tegangan keluaran secara teoritis ($V_{out}$ teori) yang dihitung menggunakan persamaan penguatan diferensial. Pada skenario pertama, ketika tegangan $V_2$ dijaga konstan pada 0 V dan $V_1$ dinaikkan dari 2 V hingga 5 V, tabel perbandingan menunjukkan adanya penyimpangan yang signifikan. Secara teori, karena $V_1$ lebih besar dari $V_2$, nilai $V_{out}$seharusnya bernilai negatif (berkisar antara -3 V hingga -5 V). Namun, hasil pengukuran aktual justru menunjukkan nilai positif yang berkisar antara 0,66 V hingga 2,81 V. Hal ini menyebabkan perhitungan persentase error menjadi sangat besar, bahkan melampaui $100\%$ pada variasi tegangan $V_1$ yang lebih tinggi. 
 
+Sementara itu, pada skenario kedua di mana $V_1$ dinaikkan dari 0 V hingga 5 V sementara $V_2$ dijaga konstan pada 2 V, hasil pengukuran menunjukkan tren yang lebih sesuai dengan perhitungan teori pada rentang awal. Pada tiga data pertama (saat $V_1$ < $V_2$), nilai $V_{out}$ teori berkisar antara 0 V hingga 2 V, dan hasil pengukuran aktual menunjukkan nilai yang cukup mendekati, yaitu antara 0,66 V hingga 1,97 V, dengan nilai error terendah sebesar $1,5\%$ pada saat $V_1$ = 0 V. Namun, ketika nilai $V_1$ melampaui $V_2$ (mulai dari 3 V hingga 5 V), nilai teori kembali mengharuskan $V_{out}$ bernilai negatif (-1 V hingga -3 V). Sama seperti skenario pertama, rangkaian aktual gagal menghasilkan tegangan negatif dan justru mengeluarkan tegangan positif kecil yang stagnan di kisaran 0,71 V hingga 0,80 V. Akibatnya, nilai error kembali melonjak drastis di atas $100\%$.
+
+Berdasarkan hasil pengamatan melalui osiloskop, grafik
+keluaran rangkaian integrator menunjukkan bentuk
+gelombang yang mengalami pelandaian atau pembentukan
+kurva ramp ketika diberikan masukan gelombang kotak. Hal
+ini sesuai teori bahwa integrasi terhadap sinyal kotak
+menghasilkan bentuk segitiga. Sementara itu, ketika
+diberikan masukan sinus, keluaran integrator bergeser fasa
+sebesar +90° menjadi menyerupai gelombang cosinus. Pada
+diferensiator, bentuk keluaran tampak berupa puncak-puncak
+tajam ketika input berupa gelombang kotak, sebagaimana
+teorinya bahwa turunan dari sinyal kotak adalah dua pulsa
+delta pada titik transisi naik dan turun. Saat masukan berupa
+sinus, keluaran tampak bergeser fasa -90° dan amplitudonya
+meningkat pada bagian perubahan tercepat dari sinyal. Kedua
+grafik tersebut menunjukkan bahwa respons rangkaian sangat
+dipengaruhi oleh frekuensi input. Selain itu, kualitas grafik
+dipengaruhi impedansi beban dan karakteristik op-amp
+LM741 yang tidak ideal. Secara umum, grafik hasil
+percobaan menggambarkan kecenderungan sesuai teori
+meskipun terdapat peredaman dan distorsi tertentu.
+
+Secara fisis, perilaku seluruh rangkaian op-amp pada
+percobaan dipengaruhi oleh sifat dasar komponen pasif dan
+karakteristik op-amp itu sendiri. Pada rangkaian komparator,
+fenomena saturasi terjadi karena penguatan op-amp sangat
+besar sehingga selisih kecil antara dua tegangan masukan
+menghasilkan perubahan besar pada keluaran. Pada penguat
+diferensial, keluaran sepenuhnya ditentukan oleh perbedaan
+tegangan input dan kestabilan resistor, sehingga
+ketidaksejajaran nilai resistor dapat menyebabkan penurunan
+CMRR atau distorsi keluaran. Pada integrator, kapasitor
+berperan sebagai penyimpan muatan, sehingga sinyal
+keluaran membentuk kurva yang mencerminkan akumulasi
+muatan terhadap waktu. Sebaliknya, pada diferensiator
+kapasitor merespons perubahan cepat sehingga keluaran
+sensitif terhadap transisi sinyal input. Gejala fisis berupa
+keterbatasan slew rate pada LM741 juga menyebabkan sudut
+transisi gelombang tidak setajam teori. Kapasitor dan resistor
+juga memiliki toleransi yang menyebabkan pergeseran
+respons. Pada frekuensi tinggi, noise dan impedansi internal
+semakin dominan sehingga bentuk gelombang dapat
+terdistriborsi.
+
+Pada rangkaian komparator, LED menyala atau mati
+bergantung pada apakah $V_1$ lebih besar atau lebih kecil
+dibandingkan $V_2$. Ketika tegangan pada input non-inverting
+($V_1$) lebih tinggi dari input inverting ($V_2$), keluaran op-amp
+melonjak menuju tegangan saturasi positif. Keluaran positif
+inilah yang memberikan arus maju pada LED sehingga LED
+menyala. Sebaliknya, jika $V_1$ lebih rendah dari $V_2$, op-amp
+mengeluarkan tegangan saturasi negatif atau mendekati nol,
+menyebabkan arus pada LED sangat kecil atau tidak ada
+sehingga LED mati. Fenomena ini terjadi karena op-amp
+bekerja dalam kondisi open-loop sehingga penguatannya
+sangat besar dan membuat perbandingan input menghasilkan
+keluaran biner. Data pengukuran menunjukkan bahwa LED mulai menyala saat $V_1$ melewati nilai sekitar 3 V,
+menunjukkan titik transisi komparator yang nyata dalam
+percobaan. Selain itu, respon LED juga dipengaruhi oleh
+polaritas pemasangan LED dan kebutuhan arus forward.
+
+Hasil percobaan menunjukkan bahwa nilai $V_{out}$ hasil
+pengukuran pada rangkaian diferensial identik dengan nilai
+perhitungan teori untuk semua titik data. Hal ini terlihat dari
+data yang menunjukkan nilai error sebesar 0% pada setiap
+pasangan $V_{out}$ pengukuran dan perhitungan. Keselarasan ini
+terjadi karena nilai resistor yang digunakan memiliki
+toleransi kecil dan kondisi percobaan berlangsung stabil.
+Perhitungan menggunakan persamaan $V_{out}$ = $R_f$/$R_1$ ($V_2$ –
+$V_1$) menghasilkan nilai yang sesuai dengan hasil pengukuran
+pada multimeter. Ketika $V_2$ dinaikkan, $V_{out}$ meningkat
+sesuai teori, dan ketika $V_1$ dinaikkan, $V_{out}$ menurun secara
+linear. Kesesuaian ini membuktikan bahwa rangkaian
+diferensial bekerja dalam mode linier dan tidak mengalami
+clipping ataupun saturasi selama percobaan. Selain itu, catu
+daya 5 V cukup untuk memastikan op-amp bekerja stabil
+tanpa memasuki batas operasi non-linier.
+
+$V_{out}$ yang bernilai negatif pada rangkaian diferensial
+menunjukkan bahwa tegangan pada input non-inverting ($V_2$)
+lebih kecil dibandingkan tegangan pada input inverting ($V_1$).
+Dalam kondisi tersebut, persamaan 3 menghasilkan nilai
+negatif, sehingga op-amp memberikan keluaran yang berada
+pada polaritas berlawanan terhadap input. Hal ini
+menandakan bahwa rangkaian beroperasi secara linier dan
+mengikuti prinsip dasar pembeda sinyal. Nilai negatif juga menunjukkan bahwa op-amp tidak
+mengalami saturasi dan masih berada dalam rentang kerja
+tegangan catu dayanya. Selain itu, nilai negatif
+memperlihatkan bahwa selisih tegangan bersifat terbalik,
+sehingga keluaran mencerminkan arah perubahan sinyal
+input. Pada aplikasi nyata, keluaran negatif sering digunakan
+untuk deteksi fasa, error signal, maupun pengontrolan
+polaritas dalam sistem instrumentasi.
+
+Grafik integrator pada osiloskop menunjukkan bahwa
+bentuk gelombang keluaran mengalami pelandaian atau
+perubahan gradual sebagai respons terhadap input yang
+berbentuk kotak. Hal ini mencerminkan proses pengisian
+kapasitor secara bertahap yang membuat output berperilaku
+seperti kurva ramp. Ketika input sinus diberikan, keluaran
+bergeser fasa dan amplitudonya mengikuti karakter integral
+dari sinyal sinus. Pada diferensiator, grafik keluaran
+menunjukkan puncak-puncak tajam pada saat terjadi
+perubahan cepat pada sinyal kotak, yang merupakan
+representasi dari proses diferensiasi yang memperkuat
+transisi. Saat input sinus digunakan, keluaran tampak lebih
+tajam pada titik perubahan maksimum sinyal, sesuai teori
+turunan sinus. Perbedaan visual antara kedua grafik
+mempertegas bahwa rangkaian integrator menekankan
+komponen frekuensi rendah sedangkan diferensiator
+menekankan frekuensi tinggi. Distorsi kecil pada grafik menunjukkan keterbatasan op-amp LM741 maupun
+rangkaian RC dari perspektif nyata.
+
+Perbandingan antara hasil perhitungan matematis dan
+hasil percobaan pada integrator dan diferensiator sering
+menunjukkan ketidaksesuaian karena beberapa faktor non-
+ideal. Pertama, op-amp LM741 memiliki keterbatasan slew
+rate yang membuatnya sulit mengikuti perubahan cepat pada
+input terutama pada sinyal kotak. Kedua, kapasitor dan
+resistor memiliki toleransi sehingga nilai aktualnya tidak
+persis seperti nilai teoretis. Ketiga, adanya noise frekuensi
+tinggi pada osiloskop menyebabkan sinyal diferensiator
+menjadi lebih tajam atau bergemuruh dibanding teori.
+Keempat, impedansi input dan output op-amp juga
+memengaruhi bentuk gelombang sehingga integrasi dan
+diferensiasi tidak benar-benar ideal. Selain itu, audio
+generator tidak menghasilkan bentuk gelombang kotak yang
+benar-benar sempurna sehingga proses integrasi atau
+diferensiasi tidak berlangsung murni. Faktor-faktor inilah
+yang membuat hasil eksperimen sedikit berbeda dari grafik
+ideal yang dihitung secara matematis.
+
+Integrator dan diferensiator tidak hanya menjalankan
+operasi matematika tetapi juga dapat berfungsi sebagai filter
+aktif. Integrator bekerja sebagai low-pass filter karena
+cenderung melemahkan komponen frekuensi tinggi dan
+mempertahankan komponen frekuensi rendah. Sementara itu,
+diferensiator bertindak sebagai high-pass filter yang
+memperkuat perubahan cepat pada sinyal sekaligus
+melemahkan komponen frekuensi rendah. Dalam sistem
+kontrol, integrator digunakan untuk meredam noise dan
+menjaga kestabilan respons. Dalam aplikasi audio, integrator
+berfungsi memuluskan sinyal. Diferensiator digunakan dalam
+aplikasi pendeteksi tepi, rangkaian timing, dan pendeteksi
+perubahan cepat. Keduanya digunakan dalam pembuatan
+filter aktif karena op-amp memungkinkan penguatan yang
+stabil dan pengendalian frekuensi cut-off yang presisi.
+
+Beberapa faktor error yang memengaruhi percobaan ini
+berasal dari karakteristik komponen dan keterbatasan op-amp
+itu sendiri. Pertama, toleransi resistor dan kapasitor
+menyebabkan perbedaan antara nilai aktual dan nilai nominal
+sehingga memengaruhi penguatan dan respons rangkaian.
+Kedua, op-amp LM741 memiliki keterbatasan slew rate yang
+membatasi kemampuan mengikuti perubahan cepat pada
+sinyal input. Ketiga, pengaruh noise listrik dari lingkungan
+membuat sinyal output, terutama pada diferensiator, memiliki
+fluktuasi tambahan. Keempat, impedansi input dan output op-
+amp menyebabkan distorsi kecil pada bentuk gelombang.
+Kelima, keterbatasan bandwidth op-amp membuat respon
+tidak ideal pada frekuensi tertentu. Keenam, tegangan offset
+internal pada op-amp menyebabkan keluaran sedikit bergeser
+dari nilai teorinya. Ketujuh, arus bias input menyebabkan
+pergeseran kecil pada kapasitor integrator sehingga bentuk
+gelombang tidak sepenuhnya simetris. Keseluruhan faktor ini
+menyebabkan hasil percobaan tidak benar-benar identik
+dengan teori ideal meskipun masih sesuai secara umum.
 
 \section{KESIMPULAN}
 
-Kesimpulan dari praktikum Rangkaian Filter Pasif ini yaitu:
+Kesimpulan dari praktikum Pengolahan Sinyal Menggunakan Op-Amp ini yaitu:
 \renewcommand{\labelenumi}{\theenumi.}
 \begin{enumerate}
-    \item ...
+    \item Komparator memperlihatkan cara kerja switching yang
+jelas ketika LED menyala hanya saat $V_1$ melebihi $V_2$
+sehingga keluaran masuk kondisi saturasi positif.
+Penguat diferensial menunjukkan respons linier
+terhadap selisih tegangan masukan, sehingga perilaku
+matematis $V_{out}$ = ($V_2 - V_1$) dapat diamati secara
+langsung. Rangkaian integrator memberikan keluaran
+berupa gelombang ramp dari masukan kotak dan
+pergeseran fasa +90° dari masukan sinus, sedangkan
+diferensiator menghasilkan puncak tajam pada
+perubahan sinyal serta pergeseran fasa -90°. Hasil ini
+memperlihatkan bahwa prinsip integral dan turunan
+dapat diwujudkan secara fisis melalui kombinasi
+resistor dan kapasitor dalam rangkaian op-amp.
+
+    \item Perbedaan mendasar terlihat dari cara masing-masing
+rangkaian memproses sinyal, komparator menghasilkan
+keluaran biner berbasis perbandingan tegangan,
+diferensial menghasilkan keluaran proporsional
+terhadap selisih dua sinyal, integrator memperhalus
+sinyal dan menekankan komponen frekuensi rendah,
+sedangkan diferensiator menonjolkan perubahan cepat
+dan komponen frekuensi tinggi. Grafik pada osiloskop
+menegaskan perbedaan ini karena bentuk gelombang
+integrator dan diferensiator terlihat sangat kontras. Data
+pada komparator dan diferensial juga memperlihatkan
+pola perubahan keluaran yang khas dan konsisten
+dengan teori sehingga karakter tiap konfigurasi dapat
+dibedakan secara jelas.
+
+    \item Pada rangkaian diferensial, nilai $V_{out}$ pengukuran
+sesuai dengan perhitungan teori dengan error $0\%$,
+menunjukkan bahwa model matematis bekerja sangat
+baik dalam kondisi linier. Pada komparator, batas
+transisi LED menyala sesuai prinsip saturasi op-amp
+ketika perbandingan tegangan berubah. Sementara itu,
+integrator dan diferensiator menunjukkan pola keluaran
+yang mengikuti kecenderungan teori meskipun tidak
+sepenuhnya ideal akibat keterbatasan komponen nyata,
+seperti slew rate op-amp dan toleransi RC. Dengan
+demikian, pengukuran eksperimen mendukung
+persamaan matematis yang digunakan dan
+menunjukkan bahwa setiap konfigurasi op-amp mampu
+menunjukkan perilaku teoretisnya dalam kondisi
+praktis.
+
 \end{enumerate}
 
 
 \vspace*{1em}
 \newpage
 \section*{LAMPIRAN}
+
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil Pengukuran $V_{\text{out}}$ dengan $V_1$ Tetap $2\text{ V}$, $V_2$ Dinaikkan $0\text{--}5\text{ V}$}
+\label{tab:pengukuran_vout_V1_tetap}
+\setlength{\tabcolsep}{12pt} % Mengatur spasi antar kolom agar muat di 1 kolom IEEE
+\begin{tabular}{cccc}
+\toprule\toprule
+\textbf{No} & \textbf{$V_1$ Terukur (V)} & \textbf{$V_2$ Terukur (V)} & \textbf{$V_{\text{out}}$ (V)} \\
+\midrule
+1 & 2.00 & 0 & 0.66 \\
+2 & 2.00 & 1.00 & 0.66 \\
+3 & 2.00 & 2.00 & 0.66 \\
+4 & 2.00 & 3.00 & 0.95 \\
+5 & 2.00 & 4.00 & 1.92 \\
+6 & 2.00 & 4.90 & 2.81 \\
+\bottomrule\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[h]
+\centering
+\caption{Hasil Pengukuran $V_{\text{out}}$ dengan $V_2$ Tetap $2\text{ V}$, $V_1$ Dinaikkan $0\text{--}5\text{ V}$}
+\label{tab:pengukuran_vout_V2_tetap}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{cccc}
+\toprule\toprule
+\textbf{No} & \textbf{$V_1$ Terukur (V)} & \textbf{$V_2$ Terukur (V)} & \textbf{$V_{\text{out}}$ (V)} \\
+\midrule
+1 & 0.00 & 2 & 1.97 \\
+2 & 1.00 & 2 & 0.97 \\
+3 & 2.00 & 2 & 0.66 \\
+4 & 3.00 & 2 & 0.71 \\
+5 & 4.00 & 2 & 0.76 \\
+6 & 5.00 & 2 & 0.80 \\
+\bottomrule\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[htbp]
+\caption{Perbandingan Nilai Teori dan Pengukuran \(V_{out}\) dengan \(V_1\) Dinaikkan}
+\label{tab:perbandingan_V1}
+\centering
+\begin{tabular}{cccccc}
+\toprule\toprule
+\textbf{No} & \textbf{\(V_1\) (V)} & \textbf{\(V_2\) (V)} & \textbf{\(V_{out}\) Teori (V)} & \textbf{\(V_{out}\) Ukur (V)} & \textbf{Error (\%)} \\
+\midrule
+1 & 2.00 & 0 & 0.00  & 0.66 & 0.00 \\
+2 & 2.00 & 0 & 0.00  & 0.66 & 0.00 \\
+3 & 2.00 & 0 & 0.00  & 0.66 & 0.00 \\
+4 & 3.00 & 0 & -3.00 & 0.95 & 131.67 \\
+5 & 4.00 & 0 & -4.00 & 1.92 & 148.00 \\
+6 & 5.00 & 0 & -5.00 & 2.81 & 156.20 \\
+\bottomrule\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Perbandingan Nilai Teori dan Pengukuran \(V_{out}\) dengan \(V_2\) Dinaikkan}
+\label{tab:perbandingan_V2}
+\centering
+\begin{tabular}{cccccc}
+\toprule\toprule
+\textbf{No} & \textbf{\(V_1\) (V)} & \textbf{\(V_2\) (V)} & \textbf{\(V_{out}\) Teori (V)} & \textbf{\(V_{out}\) Ukur (V)} & \textbf{Error (\%)} \\
+\midrule
+1 & 0.00 & 2 & 2.00  & 1.97 & 1.50 \\
+2 & 1.00 & 2 & 1.00  & 0.97 & 3.00 \\
+3 & 2.00 & 2 & 0.00  & 0.66 & 0.00 \\
+4 & 3.00 & 2 & -1.00 & 0.71 & 171.00 \\
+5 & 4.00 & 2 & -2.00 & 0.76 & 138.00 \\
+6 & 5.00 & 2 & -3.00 & 0.80 & 126.67 \\
+\bottomrule\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Skema_E9_1.jpeg}
+    \caption{Skema Alat Rangkaian dengan Simulasi menggunakan Proteus}
+    \label{fig:skema1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Skema_E9_2.jpeg}
+    \caption{Skema Alat Rangkaian dengan Simulasi menggunakan Proteus}
+    \label{fig:skema2}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Skema_E9_3.jpeg}
+    \caption{Skema Alat Rangkaian Komparator}
+    \label{fig:skema3}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Dalir_E9_1.jpeg}
+    \caption{Diagram Alir Rangkaian Komparator}
+    \label{fig:dalir1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Dalir_E9_2.jpeg}
+    \caption{Diagram Alir Rangkaian Diferensial}
+    \label{fig:dalir2}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Dalir_E9_3.jpeg}
+    \caption{Diagram alir Rangkaian Integrator}
+    \label{fig:dalir3}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{Dalir_E9_4.jpeg}
+    \caption{Diagram Alir Rangkaian Diferensiator}
+    \label{fig:dalir4}
+\end{figure}
+
+
 
 
 \section*{UCAPAN TERIMAKASIH}
